@@ -4,6 +4,7 @@ const core=require('./core');
 const recovery=require('./recovery');
 const erase=require('./erase');
 const catalog=require('./volume-catalog');
+const metadata=require('./metadata');
 const downloaderModule=require('./downloader');
 const downloader=downloaderModule.createDownloader();
 const PORT=Number(process.env.NETMD_PORT||17892),origin=`http://127.0.0.1:${PORT}`,token=crypto.randomBytes(24).toString('hex');
@@ -26,7 +27,24 @@ const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application
 const server=http.createServer(async(req,res)=>{
   try{
     if(req.headers.host!==`127.0.0.1:${PORT}`){res.writeHead(403);return res.end('Invalid host')}
-    if(req.method==='GET'&&req.url==='/'){res.writeHead(200,{'Content-Type':'text/html','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",'Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('__WALKMAN_SVG__',fs.readFileSync(path.join(__dirname,'walkman-vector.svg'),'utf8')).replace('__MINIDISC_SVG__',fs.readFileSync(path.join(__dirname,'minidisc-80-vector.svg'),'utf8')).replace('__WALKMAN_LOGO_SVG__',fs.readFileSync(path.join(__dirname,'walkman-logo.svg'),'utf8')).replace('__TOKEN__',token).replace('__QUEUE_SYNC__',fs.readFileSync(path.join(__dirname,'queue-sync.js'),'utf8')).replace('__VOLUME_CATALOG__',fs.readFileSync(path.join(__dirname,'catalog-ui.js'),'utf8')).replace('__DOWNLOAD_UI__',fs.readFileSync(path.join(__dirname,'download-ui.js'),'utf8')));}
+    if(req.method==='GET'&&req.url==='/'){res.writeHead(200,{'Content-Type':'text/html','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: https://*.mzstatic.com https://coverartarchive.org https://archive.org https://*.archive.org; connect-src 'self'; frame-ancestors 'none'",'Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('__WALKMAN_SVG__',fs.readFileSync(path.join(__dirname,'walkman-vector.svg'),'utf8')).replace('__MINIDISC_SVG__',fs.readFileSync(path.join(__dirname,'minidisc-80-vector.svg'),'utf8')).replace('__WALKMAN_LOGO_SVG__',fs.readFileSync(path.join(__dirname,'walkman-logo.svg'),'utf8')).replace('__TOKEN__',token).replace('__QUEUE_SYNC__',fs.readFileSync(path.join(__dirname,'queue-sync.js'),'utf8')).replace('__VOLUME_CATALOG__',fs.readFileSync(path.join(__dirname,'catalog-ui.js'),'utf8')).replace('__DOWNLOAD_UI__',fs.readFileSync(path.join(__dirname,'download-ui.js'),'utf8')).replace('__RETRO_PLAYER__',fs.readFileSync(path.join(__dirname,'retro-player.js'),'utf8')).replace('__WINAMP_FS__',fs.readFileSync(path.join(__dirname,'winamp-fullscreen.js'),'utf8')));}
+    if(req.method==='GET'&&req.url.startsWith('/api/artwork?')){
+      const url=new URL(req.url,origin);
+      if(url.searchParams.get('token')!==token)return json(res,403,{error:'Invalid session'});
+      const artPath=metadata.getArtworkPath(url.searchParams.get('id'));
+      if(!artPath){res.writeHead(404);return res.end('Not found')}
+      const ext=path.extname(artPath).toLowerCase();
+      const ct=ext==='.png'?'image/png':ext==='.webp'?'image/webp':'image/jpeg';
+      res.writeHead(200,{'Content-Type':ct,'Cache-Control':'no-cache'});
+      return fs.createReadStream(artPath).pipe(res);
+    }
+    if(req.method==='GET'&&req.url.startsWith('/api/local-cover?')){
+      const url=new URL(req.url,origin);
+      if(url.searchParams.get('token')!==token)return json(res,403,{error:'Invalid session'});
+      const coverPath=await metadata.extractLocalCover(url.searchParams.get('file'));
+      res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'max-age=3600'});
+      return fs.createReadStream(coverPath).pipe(res);
+    }
     if(req.method==='GET'&&req.url.startsWith('/api/audio?')){
       const url=new URL(req.url,origin);
       if(url.searchParams.get('token')!==token)return json(res,403,{error:'Invalid session'});
@@ -48,6 +66,9 @@ const server=http.createServer(async(req,res)=>{
     let body='';for await(const chunk of req){body+=chunk;if(body.length>1000000)throw Error('Request too large')}
     const data=JSON.parse(body||'{}');
     if(req.url==='/api/catalog')return json(res,200,catalog.saveSnapshot(data));
+    if(req.url==='/api/metadata/search')return json(res,200,await metadata.searchMetadata(data));
+    if(req.url==='/api/metadata/apply-cover')return json(res,200,await metadata.applyRemoteCover(data));
+    if(req.url==='/api/metadata/apply-local-cover')return json(res,200,await metadata.applyLocalCover(data));
     if(req.url==='/api/download/folder')return json(res,200,downloader.loadFolder(data.folder));
     if(req.url==='/api/download/save-urls')return json(res,200,downloader.saveUrls(data.folder,data.rawUrls));
     if(req.url==='/api/download/preview'){const opts=downloaderModule.validateOptions(data.options||{});const parsed=downloaderModule.parseUrls(data.rawUrls||'');return json(res,200,{command:downloaderModule.formatCommandPreview({folder:data.folder,opts,urlsCount:parsed.urls.length}),urlsCount:parsed.urls.length,invalid:parsed.invalid});}

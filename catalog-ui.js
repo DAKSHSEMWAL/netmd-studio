@@ -14,7 +14,8 @@ const icons={
   refresh:'M20 4v6h-6 M20 10a8 8 0 1 0-1 7',
   play:'M7 4l12 8-12 8z', close:'M6 6l12 12 M18 6L6 18',
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
-  save:'M5 3h14v18l-7-5-7 5z', list:'M4 6h1 M9 6h11 M4 12h1 M9 12h11 M4 18h1 M9 18h11'
+  save:'M5 3h14v18l-7-5-7 5z', list:'M4 6h1 M9 6h11 M4 12h1 M9 12h11 M4 18h1 M9 18h11',
+  image:'M4 5h16v14H4z M8 10h.01 M4 16l5-5 4 4 3-3 4 4'
 };
 function ico(k){
   const el=node('span',undefined,'ico');el.setAttribute('aria-hidden','true');
@@ -120,7 +121,42 @@ window.__netmdIcon=ico;
 device.onclick=()=>openView('Walkman');device.title='Walkman controls';
 const hero=one('.hero'),contents=one('.disc-list'),log=one('.logbox');
 main.prepend($('notice'),$('status'));contents.open=log.open=true;
-views.Record.append(one('.workspace'),diffPanel,one('.bottom'));
+const recDiscBar=node('div',undefined,'rec-disc-bar'),recDiscInfo=node('div',undefined,'rec-disc-info');
+const recLcd=node('div',undefined,'rec-lcd'),recLcdTop=node('div','NET MD · LP2','rec-lcd-top'),recLcdVp=node('div',undefined,'rec-lcd-vp'),recLcdTrack=node('div',undefined,'rec-lcd-track'),recLcdMain=node('span','NO DISC','rec-lcd-main'),recLcdCopy=node('span','','rec-lcd-main');
+recLcdCopy.hidden=true;recLcdTrack.append(recLcdMain,recLcdCopy);recLcdVp.append(recLcdTrack);recLcd.append(recLcdTop,recLcdVp);
+const recDiscDot=node('span',undefined,'rec-disc-dot'),recDiscText=node('span','No disc connected');
+const recDiscActions=node('div',undefined,'row');recDiscActions.style.gap='8px';
+const recConnectBtn=node('button','Connect / reload disc','primary');recConnectBtn.type='button';recConnectBtn.onclick=()=>act('inspect');
+const recDisconnectBtn=node('button','Disconnect','ghost');recDisconnectBtn.type='button';recDisconnectBtn.onclick=()=>act('disconnect');
+recDiscInfo.append(recLcd,recDiscDot,recDiscText);
+recDiscActions.append(recConnectBtn,recDisconnectBtn);
+recDiscBar.append(recDiscInfo,recDiscActions);
+views.Record.append(recDiscBar,one('.workspace'),diffPanel,one('.bottom'));
+let lastRecLcdKey='';
+function updateRecLcd(){
+  const mode=($('mode')?.value||'lp2').toUpperCase();
+  const top=disc?(disc.disc.trackCount+' TRK · '+fmt(disc.disc.left/512)):'NET MD · '+mode;
+  const main=disc?((disc.disc.title||'UNTITLED').trim().toUpperCase()):'NO DISC';
+  recLcdTop.textContent=top;
+  if(main===lastRecLcdKey)return;
+  lastRecLcdKey=main;
+  recLcdTrack.classList.remove('marquee');
+  recLcdMain.textContent=main;
+  recLcdCopy.textContent=main;
+  recLcdCopy.hidden=true;
+  requestAnimationFrame(()=>{
+    const vpW=recLcdVp.clientWidth||220;
+    const w=recLcdMain.getBoundingClientRect().width;
+    if(w>vpW-4){
+      const gap=32,shift=Math.ceil(w+gap);
+      recLcdCopy.style.marginLeft=gap+'px';
+      recLcdCopy.hidden=false;
+      recLcdTrack.style.setProperty('--rec-shift','-'+shift+'px');
+      recLcdTrack.style.setProperty('--rec-dur',Math.max(5.5,(shift/26)+1.6).toFixed(2)+'s');
+      recLcdTrack.classList.add('marquee');
+    }
+  });
+}
 views.Walkman.append(hero,playback,contents);views.Sessions.append(recoveryPanel,log);
 $('title').placeholder='Enter disc title';$('inspect').classList.add('primary');
 one('.hero p').textContent='Close other NetMD apps before connecting via USB.';
@@ -132,20 +168,98 @@ const panel=views.Collection,head=node('div',undefined,'collection-head'),search
 search.type='search';search.placeholder='Search collection';search.setAttribute('aria-label','Search collection');searchWrap.append(ico('search'),search);
 const save=button('Save disc','save',saveDisc),refresh=button('Refresh catalog','refresh',loadCatalog,'square');
 save.id='catalogSave';save.disabled=true;head.append(node('h2','Collection'),searchWrap,refresh,save);
-const feedback=node('p','','muted'),feature=node('section',undefined,'feature'),split=node('div',undefined,'split'),vols=node('div',undefined,'volumes'),detail=node('section',undefined,'detail');
-feedback.setAttribute('role','status');split.append(vols,detail);panel.append(head,feedback,feature,split);
-let rows=[],current=null,active=null,libraryRef=null,queueButton=null;
+const feedback=node('p','','muted'),feature=node('section',undefined,'feature'),artDrawer=node('section',undefined,'art-drawer'),split=node('div',undefined,'split'),vols=node('div',undefined,'volumes'),detail=node('section',undefined,'detail');
+artDrawer.hidden=true;
+feedback.setAttribute('role','status');split.append(vols,detail);panel.append(head,feedback,feature,artDrawer,split);
+let rows=[],current=null,active=null,libraryRef=null,queueButton=null,artOpenFor=null,artVersion=Date.now();
+function coverUrl(v){return v&&v.coverFile?'/api/artwork?token='+encodeURIComponent(token)+'&id='+encodeURIComponent(v.id)+'&v='+artVersion:''}
+function renderArtDrawer(v,localFiles){
+  artDrawer.replaceChildren();
+  if(artOpenFor!==v.id){artDrawer.hidden=true;return}
+  artDrawer.hidden=false;
+  const top=node('div',undefined,'row');top.style.justifyContent='space-between';
+  top.append(node('h3','Fetch album art & metadata'),button('Close','close',()=>{artOpenFor=null;artDrawer.hidden=true},'ghost'));
+  const form=node('div',undefined,'row');form.style.gap='8px';
+  const input=node('input');input.type='search';input.style.flex='1 1 240px';input.placeholder='Artist, album, or track name';
+  const first=v.tracks[0];
+  input.value=first?(first.artist&&first.song?first.artist+' '+first.song:first.title):clean(v.title);
+  const searchBtn=node('button','Search','primary');searchBtn.type='button';
+  const status=node('small','Searches iTunes first, then MusicBrainz / Cover Art Archive. Saved locally for offline use.','muted');
+  const resultsBox=node('div',undefined,'art-grid');
+  form.append(input,searchBtn);
+  if(localFiles.length){
+    const embedBtn=node('button','Use embedded track art','ghost');embedBtn.type='button';
+    embedBtn.onclick=async()=>{
+      embedBtn.disabled=true;status.textContent='Extracting cover from '+localFiles[0].name+'…';
+      try{
+        const res=await api('metadata/apply-local-cover',{volumeId:v.id,file:localFiles[0].file});
+        rows=res.catalog;artVersion=Date.now();artOpenFor=null;render();
+        feedback.textContent='Saved embedded cover art for '+v.title+'.';
+      }catch(e){status.textContent=e.message;embedBtn.disabled=false}
+    };
+    form.append(embedBtn);
+  }
+  async function runSearch(){
+    const q=input.value.trim();if(!q)return;
+    searchBtn.disabled=true;status.textContent='Searching album metadata…';resultsBox.replaceChildren();
+    try{
+      const data=await api('metadata/search',{query:q});
+      if(!data.results?.length){status.textContent='No matching covers found. Try a shorter artist or album name.';return}
+      status.textContent=data.results.length+' match'+(data.results.length===1?'':'es')+' found.';
+      for(const r of data.results){
+        const card=node('div',undefined,'art-card');
+        const img=node('img');img.src=r.artworkUrl;img.alt=r.album||r.title||'Album cover';img.loading='lazy';
+        img.onerror=()=>{img.style.visibility='hidden'};
+        const meta=[r.artist,r.year,r.source].filter(Boolean).join(' · ');
+        const useBtn=node('button','Use cover');useBtn.type='button';
+        useBtn.onclick=async()=>{
+          useBtn.disabled=true;useBtn.textContent='Saving…';
+          try{
+            const res=await api('metadata/apply-cover',{volumeId:v.id,artworkUrl:r.artworkUrl,source:r.source,album:r.album,artist:r.artist,year:r.year});
+            rows=res.catalog;artVersion=Date.now();artOpenFor=null;render();
+            feedback.textContent='Saved album art for '+v.title+'.';
+          }catch(e){status.textContent=e.message;useBtn.disabled=false;useBtn.textContent='Use cover'}
+        };
+        card.append(img,node('strong',r.album||r.title||'Untitled'),node('small',meta),useBtn);
+        resultsBox.append(card);
+      }
+    }catch(e){status.textContent=e.message}finally{searchBtn.disabled=false}
+  }
+  searchBtn.onclick=runSearch;
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();runSearch()}};
+  artDrawer.append(top,form,status,resultsBox);
+}
 const clean=s=>s.replace(/^\d+\s*[-–—]\s*/,'').trim();
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s*[-–—]\s*unknown artist$/,'').replace(/[^\p{L}\p{N}]/gu,'');
 const total=v=>v.tracks.every(t=>Number.isFinite(t.duration))?v.tracks.reduce((s,t)=>s+t.duration,0):NaN;
 const runtime=v=>{const t=Math.round(total(v)/60)*60;return !Number.isFinite(t)?'':(t>=3600?Math.floor(t/3600)+'h ':'')+Math.floor(t%3600/60)+'m'};
 const count=(n,word='track')=>n+' '+word+(n===1?'':'s');
-function findFile(t){
+function findFile(t,volumeTitle,trackIdx){
   const parts=t.title.split(/\s+[-–—]\s+/),keys=[norm(t.title)];
-  if(parts.length===2)keys.push(norm(parts.reverse().join(' ')));
-  const hits=library.filter(l=>keys.includes(norm(l.name))||keys.includes(norm(clean(l.name))));return hits.length===1?hits[0]:null
+  if(parts.length===2)keys.push(norm(parts[1]+' '+parts[0]));
+  if(t.song)keys.push(norm(t.song));
+  const exact=library.filter(l=>keys.includes(norm(l.name))||keys.includes(norm(clean(l.name))));
+  if(exact.length===1)return exact[0];
+  if(volumeTitle){
+    const folderKey=norm(clean(volumeTitle));
+    const inFolder=library.filter(l=>norm(clean(l.folder))===folderKey);
+    const hit=inFolder.filter(l=>keys.includes(norm(l.name))||keys.includes(norm(clean(l.name))));
+    if(hit.length===1)return hit[0];
+    if(t.song){
+      const songKey=norm(t.song);
+      const songHit=inFolder.filter(l=>norm(clean(l.name)).includes(songKey));
+      if(songHit.length===1)return songHit[0];
+    }
+    if(Number.isInteger(trackIdx)){
+      const prefix=String(trackIdx+1).padStart(2,'0');
+      const numHit=inFolder.filter(l=>new RegExp('^0*'+String(trackIdx+1)+'\\s*[-._\\s]').test(l.name)&&!inFolder.some(x=>x!==l&&x.name.startsWith(prefix+' ')));
+      if(numHit.length===1)return numHit[0];
+    }
+  }
+  return null;
 }
-function preview(t,f){
+function preview(t,f,playlist){
+  if(Array.isArray(playlist)&&playlist.length)window.__netmdActivePlaylist=playlist;
   previewLabel.textContent=t.title;audio.src='/api/audio?token='+encodeURIComponent(token)+'&file='+encodeURIComponent(f.file);audio.play().catch(e=>{if(e.name!=='AbortError')notice(e.message)})
 }
 async function enqueue(files){
@@ -181,16 +295,22 @@ function render(){
   for(const v of filtered){
     const i=rows.indexOf(v),card=node('button',undefined,'volume'),label=node('span',undefined,'vlabel');
     label.append(node('strong',clean(v.title)),node('small',count(v.tracks.length)+' · '+runtime(v)));
-    card.append(artwork(i,'cover'),label,node('span',String(i+1).padStart(2,'0'),'index'));
+    const thumb=coverUrl(v)?(()=>{const box=node('div',undefined,'cover'),img=node('img');img.src=coverUrl(v);img.alt='';box.append(img);return box})():artwork(i,'cover');
+    card.append(thumb,label,node('span',String(i+1).padStart(2,'0'),'index'));
     card.setAttribute('aria-label','Open '+v.title);card.setAttribute('aria-pressed',String(active===v));
-    card.onclick=()=>{current=v.id;render()};vols.append(card)
+    card.onclick=()=>{current=v.id;if(artOpenFor&&artOpenFor!==v.id)artOpenFor=null;render()};vols.append(card)
   }
   revealVolume();
   const v=active,i=rows.indexOf(v),copy=node('div',undefined,'copy'),actions=node('div',undefined,'row');
-  const tracks=v.tracks.map((t,i)=>({t,i,file:findFile(t)})),local=tracks.filter(r=>r.file).map(r=>r.file);
+  const tracks=v.tracks.map((t,idx)=>({t,i:idx,file:findFile(t,v.title,idx)})),local=tracks.filter(r=>r.file).map(r=>r.file);
+  const localPlaylist=tracks.filter(r=>r.file).map(r=>({file:r.file.file,title:r.t.title}));
   const eyebrow=node('div','VOL. '+String(i+1).padStart(2,'0')+'  ·  '+(v.kind==='disc'?'Saved disc':'Playlist'),'eyebrow');
   copy.append(eyebrow,node('h2',clean(v.title)),node('div',[count(tracks.length),runtime(v),local.length+' on this PC'].filter(Boolean).join('   ·   '),'meta'));
-  queueButton=button('Queue '+local.length+' local '+(local.length===1?'track':'tracks'),'plus',()=>enqueue(local),'primary');
+  if(localPlaylist.length){
+    const playAllBtn=button('Play','play',()=>preview({title:localPlaylist[0].title},{file:localPlaylist[0].file},localPlaylist),'primary');
+    actions.append(playAllBtn);
+  }
+  queueButton=button('Queue '+local.length+' local '+(local.length===1?'track':'tracks'),'plus',()=>enqueue(local),localPlaylist.length?'glass':'primary');
   queueButton.disabled=busy||adding||!local.length;
   if(local.length)actions.append(queueButton);
   const importBtn=button('Import URLs','Fetch',()=>{
@@ -198,8 +318,14 @@ function render(){
     else openView('Fetch');
   },v.kind==='playlist'&&!local.length?'primary':'glass');
   actions.append(importBtn);
+  actions.append(button('Album art','image',()=>{artOpenFor=artOpenFor===v.id?null:v.id;renderArtDrawer(v,local)},'glass'));
   actions.append(button('Export list','download',()=>download(v),'glass'));copy.append(actions);
   feature.append(artwork(i,'panorama'),copy);
+  if(coverUrl(v)){
+    const hc=node('div',undefined,'hero-cover'),img=node('img');
+    img.src=coverUrl(v);img.alt=clean(v.title)+' cover art';hc.append(img);feature.append(hc);
+  }
+  renderArtDrawer(v,local);
   const dh=node('div',undefined,'sectionhead'),legend=node('span','On this PC','legend');
   dh.append(node('h3','Tracklist'),legend);detail.append(dh);
   const table=node('div',undefined,'tracklist'),th=node('div',undefined,'columns');
@@ -212,7 +338,7 @@ function render(){
     const artist=t.artist||(parts.length>1?(reverse?parts.pop():parts.shift()):''),name=t.song||parts.join(' - ');
     const song=node('span',name,'songtitle');song.title=t.title;
     tr.append(node('span',String(i+1).padStart(2,'0'),'index'));
-    if(file){tr.classList.add('local');song.append(button('Play '+t.title+' on PC','play',()=>preview(t,file),'square listen'))}
+    if(file){tr.classList.add('local');song.append(button('Play '+t.title+' on PC','play',()=>preview(t,file,localPlaylist),'square listen'))}
     tr.append(song,node('span',artist||'—','artist'),node('span',fmt(Math.round(t.duration)),'time'));table.append(tr)
   }
   detail.append(table)
@@ -237,6 +363,18 @@ function updateStatus(){ $('status').hidden=!busy&&!$('status').classList.contai
 const oldStats=stats;stats=function(){
   oldStats();save.disabled=busy||!disc;
   device.classList.toggle('online',!!disc);device.textContent=disc?.device||'Connect Walkman';
+  recDiscBar.classList.toggle('online',!!disc);
+  recConnectBtn.disabled=busy;
+  recConnectBtn.className=disc?'':'primary';
+  recDisconnectBtn.hidden=!disc;
+  recDisconnectBtn.disabled=busy||!disc;
+  if(disc){
+    const d=disc.disc;
+    recDiscText.replaceChildren(node('strong',d.title||'Untitled MiniDisc'),document.createTextNode(' · '+d.trackCount+' track'+(d.trackCount===1?'':'s')+' · '+fmt(d.left/512)+' SP remaining'));
+  }else{
+    recDiscText.textContent='No disc connected';
+  }
+  updateRecLcd();
   if(library!==libraryRef){libraryRef=library;if(rows.length)render()}
   if(queueButton)queueButton.disabled=busy||adding;
   updateStatus();

@@ -41,7 +41,7 @@ async function main(job){
     for(const t of job.tracks){if(stop)break;const dir=path.join(__dirname,'cache','prepare-'+Date.now());try{const p=await core.probe(t.file);await core.encoded(p,job.mode,dir,hit=>emit('progress',{message:(hit?'Using cached audio: ':'Encoding locally: ')+p.title,phase:'encoding'}));count++;}finally{fs.rmSync(dir,{recursive:true,force:true})}}
     emit('result',{message:`${count} song(s) prepared in the local encoding cache. No disc was accessed.`});return;
   }
-  const usb=new WebUSB({allowedDevices:DevicesIds.map(x=>({vendorId:x.vendorId,productId:x.deviceId})),deviceTimeout:15000});
+  const usb=new WebUSB({allowedDevices:DevicesIds.map(x=>({vendorId:x.vendorId,productId:x.deviceId})),deviceTimeout:60000});
   emit('progress',{message:'Connecting to Walkman…'});
   let device;
   try{device=await timeout(usb.requestDevice({filters:DevicesIds.map(x=>({vendorId:x.vendorId,productId:x.deviceId}))}),15000)}catch(e){throw Error('Cannot access the Walkman. Close the Web MiniDisc website and other NetMD apps, then reconnect USB and reload the disc. '+e.message)}

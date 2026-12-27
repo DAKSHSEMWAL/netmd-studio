@@ -19,3 +19,4 @@ test-recording-session.json*
 *.zip
 *.exe
 .env*
+artwork/
