@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 252" role="img" aria-label="Sony 80 Minute Recordable MiniDisc">
+  <defs>
+    <clipPath id="mdShellClip">
+      <rect x="10" y="10" width="244" height="232" rx="11"/>
+    </clipPath>
+    <linearGradient id="mdShell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f5f1" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#e5e2dc" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d2cdc4" stop-opacity="0.62"/>
+    </linearGradient>
+    <radialGradient id="mdDisc" cx="46%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#e7e4de"/>
+      <stop offset="28%" stop-color="#d9cbb0"/>
+      <stop offset="56%" stop-color="#c9b497"/>
+      <stop offset="82%" stop-color="#a8938b"/>
+      <stop offset="100%" stop-color="#7c757a"/>
+    </radialGradient>
+    <linearGradient id="mdIridescent" x1="0" y1="0.1" x2="1" y2="0.9">
+      <stop offset="0%" stop-color="#f4dc7a" stop-opacity="0.55"/>
+      <stop offset="24%" stop-color="#9ad0c4" stop-opacity="0.36"/>
+      <stop offset="50%" stop-color="#f0c9b8" stop-opacity="0.22"/>
+      <stop offset="76%" stop-color="#9ba4e8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#e9c87a" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="mdShutter" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#e5d9bc"/>
+      <stop offset="35%" stop-color="#d2c29d"/>
+      <stop offset="72%" stop-color="#bfb08b"/>
+      <stop offset="100%" stop-color="#d9caaa"/>
+    </linearGradient>
+    <radialGradient id="mdHub" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#f5f4f0"/>
+      <stop offset="52%" stop-color="#c6c2bb"/>
+      <stop offset="100%" stop-color="#75716c"/>
+    </radialGradient>
+    <filter id="mdShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#1a1917" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#mdShadow)">
+    <!-- Clear acrylic outer shell base -->
+    <rect x="10" y="10" width="244" height="232" rx="11" fill="#e6e2da" stroke="#aca598" stroke-width="1.2"/>
+
+    <!-- Interior optical disc + holographic wedges -->
+    <g clip-path="url(#mdShellClip)">
+      <circle cx="118" cy="126" r="102" fill="url(#mdDisc)" stroke="#9b9488" stroke-width="0.9"/>
+      <circle cx="118" cy="126" r="102" fill="url(#mdIridescent)"/>
+      <!-- Subtle crisp prismatic sheen wedges -->
+      <polygon points="118,126 14,96 42,46" fill="#d9e89a" opacity="0.34"/>
+      <polygon points="118,126 24,186 68,224" fill="#8f83d9" opacity="0.32"/>
+      <polygon points="118,126 184,34 218,74" fill="#f5e396" opacity="0.3"/>
+      <polygon points="118,126 164,218 206,184" fill="#f2d594" opacity="0.28"/>
+      <!-- Fine optical grooves -->
+      <circle cx="118" cy="126" r="96" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/>
+      <circle cx="118" cy="126" r="68" fill="none" stroke="#7d7569" stroke-width="0.5" opacity="0.25"/>
+      <circle cx="118" cy="126" r="46" fill="none" stroke="#302e2c" stroke-width="5" opacity="0.35"/>
+
+      <!-- Central metallic spindle hub -->
+      <circle cx="118" cy="126" r="35" fill="url(#mdHub)" stroke="#7f7a72" stroke-width="1"/>
+      <circle cx="118" cy="126" r="24" fill="none" stroke="#5b5852" stroke-width="1.2" opacity="0.65"/>
+      <circle cx="118" cy="126" r="16" fill="#d8d4cd" stroke="#858078" stroke-width="0.9"/>
+      <circle cx="118" cy="126" r="4.8" fill="#46423d" stroke="#bdb7ad" stroke-width="1"/>
+
+      <!-- Clear acrylic shell overlay & molded internal ribs -->
+      <rect x="10" y="10" width="244" height="232" rx="11" fill="url(#mdShell)"/>
+      <!-- Left & bottom internal frame ribs -->
+      <rect x="18" y="18" width="228" height="216" rx="7" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.55"/>
+      <line x1="154" y1="14" x2="154" y2="238" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+      <line x1="156" y1="14" x2="156" y2="238" stroke="#999286" stroke-width="0.8" opacity="0.55"/>
+      <!-- Horizontal shutter slot highlight -->
+      <rect x="14" y="104" width="136" height="72" rx="4" fill="#ffffff" opacity="0.1"/>
+      <line x1="14" y1="104" x2="148" y2="104" stroke="#ffffff" stroke-width="1.1" opacity="0.65"/>
+      <line x1="14" y1="176" x2="148" y2="176" stroke="#8a847a" stroke-width="0.9" opacity="0.4"/>
+      <!-- Corner molded blocks -->
+      <rect x="16" y="218" width="12" height="14" rx="2" fill="none" stroke="#9e988d" stroke-width="0.9" opacity="0.65"/>
+      <rect x="16" y="16" width="12" height="16" rx="2" fill="none" stroke="#9e988d" stroke-width="0.9" opacity="0.65"/>
+    </g>
+
+    <!-- Shell outer rim highlight -->
+    <rect x="10" y="10" width="244" height="232" rx="11" fill="none" stroke="#9a9387" stroke-width="1.1"/>
+
+    <!-- Top center black insertion arrow -->
+    <polygon points="122,12 132,12 127,22" fill="#1d1b18"/>
+
+    <!-- Bold "80" capacity mark -->
+    <text x="160" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.8" fill="#1b1a17">80</text>
+
+    <!-- MiniDisc boxed logo -->
+    <g transform="translate(192 31)">
+      <rect x="0" y="0" width="44" height="36" rx="4" fill="none" stroke="#1b1a17" stroke-width="1.5"/>
+      <text x="22" y="14.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="-0.4" fill="#1b1a17">Mini</text>
+      <!-- Dotted track bar -->
+      <g fill="#1b1a17">
+        <rect x="8" y="17.3" width="3.2" height="2.4"/>
+        <rect x="13" y="17.3" width="3.2" height="2.4"/>
+        <rect x="18" y="17.3" width="3.2" height="2.4"/>
+        <rect x="23" y="17.3" width="3.2" height="2.4"/>
+        <rect x="28" y="17.3" width="3.2" height="2.4"/>
+        <rect x="33" y="17.3" width="3.2" height="2.4"/>
+      </g>
+      <text x="22" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="-0.4" fill="#1b1a17">Disc</text>
+    </g>
+    <text x="214" y="79" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="650" fill="#2d2b27">Recordable MD</text>
+
+    <!-- Champagne-gold brushed metal sliding shutter -->
+    <g>
+      <rect x="160" y="102" width="96" height="76" rx="4" fill="url(#mdShutter)" stroke="#9b8d70" stroke-width="1.1"/>
+      <rect x="163" y="105" width="90" height="70" rx="2.5" fill="none" stroke="#f2ead4" stroke-width="1" opacity="0.72"/>
+      <!-- Embossed SONY wordmark on shutter -->
+      <text x="208" y="145" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="14.5" font-weight="700" letter-spacing="2.4" fill="#f7f2e4" opacity="0.9">SONY</text>
+      <text x="208" y="145.9" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="14.5" font-weight="700" letter-spacing="2.4" fill="#8b7d5e" opacity="0.62">SONY</text>
+    </g>
+  </g>
+</svg>

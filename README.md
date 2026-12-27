@@ -1,3 +1,5 @@
+> **Live preview & overview:** https://dakshsemwal.github.io/netmd-studio/
+
 # NetMD Studio
 
 A local app for recording audio to NetMD MiniDisc players. Includes a music library, editable recording queue, disc comparison, local encoding cache, recovery checkpoints, and Walkman playback controls.
@@ -47,3 +49,12 @@ Run `npm test` after setup. Tests cover queue synchronization, metadata matching
 ## Dependencies and licenses
 
 Application code: MIT. Third-party projects retain their own licenses: [netmd-js](https://github.com/cybercase/netmd-js), [node-usb](https://github.com/node-usb/node-usb), [FFmpeg](https://ffmpeg.org/legal.html), and [atracdenc](https://github.com/dcherednik/atracdenc). Their binaries and source are not bundled here.
+
+
+## Fetch audio (`yt-dlp`)
+
+The **Fetch** tab imports playlists from `urls.txt` (paste, load from folder, or choose/drag any `.txt` file) with serial/optional 1–3 parallel pacing, cooldowns, `downloaded.txt` archive skipping, cookie source selection, and automatic official artist / `- Topic` matching for search URLs. Rate-limit, bot-check, and cookie-lock errors auto-pause the queue cleanly.
+
+## Walkman MZ-N920 hardware vectors
+
+Includes inline vector illustrations for the Sony NetMD MZ-N920 (`walkman-vector.svg`), clear 80-minute MiniDisc (`minidisc-80-vector.svg`), and Walkman mark (`walkman-logo.svg`), with a live scrolling LCD marquee showing the connected disc title.

@@ -3,6 +3,9 @@ const {fork}=require('child_process');
 const core=require('./core');
 const recovery=require('./recovery');
 const erase=require('./erase');
+const catalog=require('./volume-catalog');
+const downloaderModule=require('./downloader');
+const downloader=downloaderModule.createDownloader();
 const PORT=Number(process.env.NETMD_PORT||17892),origin=`http://127.0.0.1:${PORT}`,token=crypto.randomBytes(24).toString('hex');
 let child=null,job={state:'idle',message:'Ready. Load a disc to begin.',events:[]},disc=null;
 const cache=new Map();
@@ -16,14 +19,14 @@ function start(data){
   current.on('message',m=>{job.events.push({...m,time:new Date().toISOString()});job.events=job.events.slice(-150);if(m.message)job.message=m.message;if(m.type==='progress')Object.assign(job,m,{state:'working'});if(m.type==='stalled')job.state='stalled';if(m.type==='track')job.completed.push(m.file);if(m.type==='result'){if(m.disc)disc=m;else if(disc)Object.assign(disc,{status:m.status});job.state='done';}if(m.type==='error'){disc=null;job.state='error';}});
   current.stderr.on('data',d=>{job.diagnostic=String(d).slice(-4000)});
   current.on('error',e=>{job.state='error';job.message=e.message});
-  current.on('exit',()=>{if(child===current)child=null;if(['working','stalled'].includes(job.state)){job.state='error';job.message='Device client ended without confirmation. Check the Walkman.';}});
+  current.on('exit',()=>{if(child===current)child=null;if(['working','stalled'].includes(job.state)){job.state='error';const diag=(job.diagnostic||'').split(/\r?\n/).find(l=>/Error:|Cannot find module/i.test(l));job.message=diag?diag.trim():'Device client ended without confirmation. Check the Walkman.';}});
   current.send(data);
 }
 const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))};
 const server=http.createServer(async(req,res)=>{
   try{
     if(req.headers.host!==`127.0.0.1:${PORT}`){res.writeHead(403);return res.end('Invalid host')}
-    if(req.method==='GET'&&req.url==='/'){res.writeHead(200,{'Content-Type':'text/html','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",'Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('__TOKEN__',token).replace('__QUEUE_SYNC__',fs.readFileSync(path.join(__dirname,'queue-sync.js'),'utf8')));}
+    if(req.method==='GET'&&req.url==='/'){res.writeHead(200,{'Content-Type':'text/html','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",'Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('__WALKMAN_SVG__',fs.readFileSync(path.join(__dirname,'walkman-vector.svg'),'utf8')).replace('__MINIDISC_SVG__',fs.readFileSync(path.join(__dirname,'minidisc-80-vector.svg'),'utf8')).replace('__WALKMAN_LOGO_SVG__',fs.readFileSync(path.join(__dirname,'walkman-logo.svg'),'utf8')).replace('__TOKEN__',token).replace('__QUEUE_SYNC__',fs.readFileSync(path.join(__dirname,'queue-sync.js'),'utf8')).replace('__VOLUME_CATALOG__',fs.readFileSync(path.join(__dirname,'catalog-ui.js'),'utf8')).replace('__DOWNLOAD_UI__',fs.readFileSync(path.join(__dirname,'download-ui.js'),'utf8')));}
     if(req.method==='GET'&&req.url.startsWith('/api/audio?')){
       const url=new URL(req.url,origin);
       if(url.searchParams.get('token')!==token)return json(res,403,{error:'Invalid session'});
@@ -35,12 +38,23 @@ const server=http.createServer(async(req,res)=>{
       const stream=fs.createReadStream(file,{start,end});stream.on('error',()=>res.destroy());res.on('close',()=>stream.destroy());return stream.pipe(res);
     }
     if(req.headers['x-app-token']!==token)return json(res,403,{error:'Invalid session'});
-    if(req.method==='GET'&&req.url==='/api/state')return json(res,200,{job,disc,busy:!!child,savedSession:!!recovery.load(),eraseFingerprint:disc?erase.fingerprint(disc.disc):null});
+    if(req.method==='GET'&&req.url==='/api/state'){const dl=downloader.getState();return json(res,200,{job,disc,busy:!!child,savedSession:!!recovery.load(),eraseFingerprint:disc?erase.fingerprint(disc.disc):null,downloadBusy:dl.busy,downloadStatus:dl.status});}
     if(req.method==='GET'&&req.url==='/api/library')return json(res,200,library());
+    if(req.method==='GET'&&req.url==='/api/catalog')return json(res,200,catalog.load());
+    if(req.method==='GET'&&req.url==='/api/download/env')return json(res,200,downloader.getEnv());
+    if(req.method==='GET'&&req.url==='/api/download/state')return json(res,200,downloader.getState());
     if(req.method!=='POST')return json(res,404,{error:'Not found'});
     if(req.headers.origin&&req.headers.origin!==origin)return json(res,403,{error:'Invalid origin'});
     let body='';for await(const chunk of req){body+=chunk;if(body.length>1000000)throw Error('Request too large')}
     const data=JSON.parse(body||'{}');
+    if(req.url==='/api/catalog')return json(res,200,catalog.saveSnapshot(data));
+    if(req.url==='/api/download/folder')return json(res,200,downloader.loadFolder(data.folder));
+    if(req.url==='/api/download/save-urls')return json(res,200,downloader.saveUrls(data.folder,data.rawUrls));
+    if(req.url==='/api/download/preview'){const opts=downloaderModule.validateOptions(data.options||{});const parsed=downloaderModule.parseUrls(data.rawUrls||'');return json(res,200,{command:downloaderModule.formatCommandPreview({folder:data.folder,opts,urlsCount:parsed.urls.length}),urlsCount:parsed.urls.length,invalid:parsed.invalid});}
+    if(req.url==='/api/download/start')return json(res,202,downloader.start(data));
+    if(req.url==='/api/download/pause')return json(res,200,downloader.pause());
+    if(req.url==='/api/download/stop')return json(res,200,downloader.stop());
+    if(req.url==='/api/download/retry-failed')return json(res,202,downloader.retryFailed());
     if(req.url==='/api/probe'){const result=[];if(!Array.isArray(data.files)||data.files.length>255)throw Error('Select up to 255 audio files');for(const f of data.files){const key=String(f),stat=fs.statSync(path.resolve(core.ROOT,key));let t=cache.get(key);if(!t||t.stamp!==stat.mtimeMs){t={...(await core.probe(key)),stamp:stat.mtimeMs};cache.set(key,t)}result.push(t)}return json(res,200,result)}
     if(req.url==='/api/disconnect'){
       if(child)return json(res,409,{error:'Wait for the active device operation to finish before disconnecting.'});

@@ -1,69 +1,714 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NetMD Studio</title>
 <style>
-:root{font-family:Segoe UI,Arial,sans-serif;color:#e9ecee;background:#111618;color-scheme:dark;--muted:#91a2a7;--mint:#9ce6c7;--line:#2a3438}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#222c30;color:inherit;border-radius:8px;padding:10px 15px}button:hover{border-color:var(--mint)}button:disabled{opacity:.4;cursor:default}input,select{background:#151d20;color:inherit;border:1px solid #39464c;padding:10px;border-radius:7px}input:focus,select:focus{outline:2px solid var(--mint)}header{height:83px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px}h1{font-size:22px;letter-spacing:-.6px;margin:0}h1 span{font-weight:400;color:var(--muted)}.tag{font-size:11px;letter-spacing:2px;color:var(--mint)}main{max-width:1400px;margin:auto;padding:30px 36px}.hero{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;margin-bottom:28px}.disc{width:215px;height:155px;border-radius:9px;background:linear-gradient(135deg,#687c80,#34464e);border:1px solid #819498;padding:15px;position:relative;overflow:hidden;box-shadow:0 12px 25px #0004}.disc:before{content:'';display:block;width:112px;height:112px;box-sizing:border-box;border-radius:50%;background:repeating-conic-gradient(#9cb8bc 0 12deg,#789699 12deg 25deg);position:absolute;right:12px;top:18px;border:13px solid #2f424a;opacity:.8}.disc:after{content:'MD';position:absolute;right:29px;bottom:12px;font-weight:700;font-size:13px}.label{position:relative;background:#d6e8db;color:#273a35;padding:8px;width:110px;font-size:11px;line-height:1.6;border-radius:2px}.hero h2{font-size:29px;font-weight:500;margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.primary{background:var(--mint);color:#14261f;border-color:var(--mint);font-weight:600}.status{padding:16px 20px;background:#1c2928;border:1px solid #355249;border-radius:10px;margin-bottom:24px}.status.error,.status.stalled{background:#382625;border-color:#835749}.status strong{font-weight:500;font-size:14px}progress{display:block;width:100%;height:5px;accent-color:var(--mint);margin-top:12px}.workspace{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(410px,1.15fr);gap:22px}.panel{background:#192125;border:1px solid var(--line);border-radius:12px;overflow:hidden}.panelhead{padding:20px;border-bottom:1px solid var(--line)}h3{font-size:16px;font-weight:500;margin:0 0 15px}.tools{display:flex;gap:8px}.tools input,.tools select{min-width:0;flex:1}.library{height:420px;overflow:auto}.song{display:flex;gap:12px;padding:12px 20px;border-bottom:1px solid #273136;align-items:center}.song:hover{background:#202c30}.song label{flex:1;cursor:pointer}.song small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.song input[type=checkbox]{accent-color:var(--mint);width:16px;height:16px}.footer{padding:15px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.queue{height:340px;overflow:auto}.empty{padding:75px 30px;text-align:center;color:var(--muted);line-height:1.8}.track{display:flex;gap:8px;align-items:center;padding:9px 15px;border-bottom:1px solid var(--line)}.track .number{color:var(--muted);font:12px monospace;width:20px}.track input{min-width:80px;flex:1;padding:8px;font-size:13px}.track button{padding:5px 7px;font-size:12px}.time{font:12px monospace;color:var(--muted)}.capacity{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:17px 20px;background:#151d20}.capacity small{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.capacity b{font-size:20px;font-weight:400}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:20px}.bottom .muted{max-width:600px}.disc-list{margin-top:24px}.disc-list summary{cursor:pointer;font-size:13px;color:var(--muted);padding:12px 0}.disc-list li{font-size:13px;padding:5px;color:#b6c4c8}#notice{color:#ffcba9;margin-top:12px;font-size:13px}.pill{border:1px solid #455d56;border-radius:20px;padding:5px 10px;color:var(--mint);font-size:12px}.log{max-height:180px;overflow:auto;font:11px/1.7 Consolas,monospace;color:var(--muted);white-space:pre-wrap}details.logbox{margin-top:20px}details.logbox summary{font-size:12px;color:var(--muted);cursor:pointer}.alert{color:#ffcba9}@media(max-width:900px){.workspace{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.disc{display:none}header,main{padding-left:20px;padding-right:20px}}
+:root{
+  font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;
+  color:#1a1917;
+  background:#f6f4ef;
+  color-scheme:light;
+  --bg:#f6f4ef;
+  --surface:#fbfaf7;
+  --sheet:#ffffff;
+  --ink:#1a1917;
+  --muted:#6d675c;
+  --faint:#9a9386;
+  --line:#e3ddd1;
+  --line-strong:#cbc3b3;
+  --accent:#c84b31;
+  --accent-hover:#ad3d26;
+  --accent-soft:#f7e9e4;
+  --ok:#2c6b4f;
+  --ok-soft:#e8f1ec;
+  --warn:#9a6518;
+  --warn-soft:#f8f0e0;
+  --danger:#b23128;
+  --danger-soft:#f8e6e4;
+  --width:1220px;
+  --gutter:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,pre{margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:96px;
+  -webkit-font-smoothing:antialiased;
+}
+body,button,input,select,textarea{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+
+/* Form controls */
+button,select,input,textarea{
+  font-size:13.5px;
+  color:var(--ink);
+  max-width:100%;
+  border:1px solid var(--line-strong);
+  background:var(--sheet);
+  border-radius:6px;
+  padding:7px 12px;
+  min-width:0;
+  line-height:1.4;
+}
+button,select,summary{cursor:pointer}
+button{
+  font-weight:550;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+  transition:background .12s,border-color .12s,color .12s;
+}
+button:hover:enabled{background:#efece5;border-color:#b6ad9b}
+button:disabled{opacity:.38;cursor:default}
+button:active:enabled{transform:translateY(1px)}
+button.primary{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#faf8f4;
+}
+button.primary:hover:enabled{background:var(--accent);border-color:var(--accent);color:#fff}
+button.accent{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+button.accent:hover:enabled{background:var(--accent-hover);border-color:var(--accent-hover)}
+button.danger{
+  background:transparent;
+  border-color:#dfbab5;
+  color:var(--danger);
+}
+button.danger:hover:enabled{background:var(--danger-soft);border-color:var(--danger)}
+button.warn{
+  background:var(--warn-soft);
+  border-color:#dfc99b;
+  color:var(--warn);
+}
+button.warn:hover:enabled{background:#f2e5cb}
+button.ghost{
+  background:transparent;
+  border-color:transparent;
+  color:var(--muted);
+}
+button.ghost:hover:enabled{background:#eae6dc;color:var(--ink);border-color:transparent}
+button.link{
+  background:transparent;
+  border:0;
+  padding:0;
+  color:var(--accent);
+  font-weight:550;
+}
+button.link:hover:enabled{text-decoration:underline;background:transparent}
+button.square{padding:0;width:34px;height:34px;flex:none}
+button.icon-sm{padding:0;width:26px;height:26px;border-radius:5px;border-color:transparent;background:transparent;color:var(--muted);font-size:13px}
+button.icon-sm:hover:enabled{background:#ebe7de;color:var(--ink);border-color:transparent}
+input,select,textarea{background:var(--sheet);border-color:var(--line-strong)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 2px #1a191714}
+textarea{width:100%;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.6;padding:12px 14px;background:var(--sheet)}
+input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;margin:0;cursor:pointer;flex:none}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+nav button:focus-visible{outline:none;color:var(--ink);background:#efece4}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden],p:empty,#notice:empty{display:none!important}
+
+.ico,.ico svg{display:block;width:15px;height:15px;flex:none}
+.muted,small,.time,.index,.artist,.legend{color:var(--muted)}
+.muted,small,.time,.index,.legend{font-size:12.5px}
+.time,.index,.meta,.capacity,.eyebrow{font-variant-numeric:tabular-nums}
+h2{font-size:30px;line-height:1.12;font-weight:700;letter-spacing:-.8px;color:var(--ink)}
+h3{font-size:15px;font-weight:650;letter-spacing:-.15px;color:var(--ink)}
+
+/* Header: single calm hairline rule */
+header{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:0 max(var(--gutter),calc((100vw - var(--width))/2));
+  height:62px;
+  background:#f6f4eff2;
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+h1{
+  display:flex;align-items:center;gap:4px;
+  font-size:18px;font-weight:750;letter-spacing:-.6px;white-space:nowrap;color:var(--ink);
+}
+h1>span:last-child{font-weight:400;color:var(--muted)}
+h1 .ico,h1 svg{width:20px!important;height:20px!important;color:var(--accent);margin-right:5px}
+nav{display:flex;align-self:stretch;gap:clamp(14px,2.4vw,30px);align-items:stretch}
+nav button{
+  position:relative;border:0;border-radius:0;padding:0 2px;
+  background:transparent;color:var(--muted);font-weight:500;font-size:14px;
+}
+nav button:hover:enabled{background:transparent;color:var(--ink);border:0}
+nav button[aria-pressed=true]{color:var(--ink);font-weight:650;background:transparent}
+nav button[aria-pressed=true]:after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);
+}
+nav button .nav-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:4px;
+}
+.device{
+  flex:none;border:0;background:transparent;padding:6px 0;
+  color:var(--muted);font-size:12.5px;font-weight:500;gap:7px;white-space:nowrap;
+}
+.device:hover:enabled{background:transparent;color:var(--ink);border:0}
+.device:before{
+  content:"";width:7px;height:7px;border-radius:50%;background:#c2baa9;display:inline-block;flex:none;
+}
+.device.online{color:var(--ink)}
+.device.online:before{background:var(--ok)}
+
+/* Status / Notice */
+main{width:min(var(--width),100% - 2 * var(--gutter));margin:34px auto 0}
+.status,#notice{
+  padding:11px 0;margin-bottom:22px;border:0;border-bottom:1px solid var(--line);
+  border-radius:0;background:transparent;font-size:13.5px;
+}
+.status strong{font-weight:550}
+.status.working,.status.running{color:var(--ink);border-color:var(--ink)}
+.status.error,#notice,.alert{color:var(--danger)}
+.status.error,#notice{border-color:#dfaead}
+progress{
+  width:100%;height:3px;display:block;margin-top:8px;border:0;border-radius:99px;
+  background:#e4ded2;accent-color:var(--accent);
+}
+progress::-webkit-progress-bar{background:#e4ded2;border-radius:99px}
+progress::-webkit-progress-value{background:var(--accent);border-radius:99px}
+
+/* Shared row helpers */
+.view-head,.collection-head,.row,.sectionhead,.footer,.bottom,.tools,.legend,.player{display:flex;align-items:center;gap:10px}
+.row,.footer,.bottom,.tools{flex-wrap:wrap}
+button{flex-shrink:0}
+.view-head,.collection-head{margin-bottom:24px;flex-wrap:wrap;align-items:flex-end}
+.view-head h2,.collection-head h2{margin-right:auto}
+.view-sub{color:var(--muted);font-size:13.5px;margin-top:4px;font-weight:400}
+.finder{position:relative;width:clamp(190px,22vw,260px)}
+.finder input{width:100%;padding-left:34px;border-color:transparent;border-bottom:1px solid var(--line-strong);border-radius:0;background:transparent}
+.finder input:focus{box-shadow:none;border-bottom-color:var(--ink)}
+.finder .ico{position:absolute;top:50%;transform:translateY(-50%);left:8px;color:var(--muted)}
+.pill{
+  font-size:12px;font-weight:500;color:var(--muted);padding:0;border:0;background:transparent;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.pill.ok{color:var(--ok)}
+.pill.warn{color:var(--warn)}
+.pill.danger{color:var(--danger)}
+
+/* Collection view: editorial warm Tokyo harbour banner */
+.feature{
+  border-radius:10px;position:relative;overflow:hidden;isolation:isolate;
+  background:#2a2538;min-height:clamp(210px,22vw,264px);display:flex;align-items:center;
+}
+.panorama{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.panorama svg,.cover svg{display:block;filter:hue-rotate(var(--shift)) saturate(.92);height:100%}
+.panorama svg{position:absolute;right:0;width:88%}
+.feature:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#1f1c2e 4%,#231f33f2 24%,#2a2334bf 44%,#2a23341f 68%,transparent 85%);
+}
+.copy{padding:32px clamp(26px,3.6vw,48px);max-width:66%}
+.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:600;color:#f3d6c8;text-transform:uppercase}
+.copy h2{font-size:clamp(32px,4.1vw,50px);letter-spacing:-.035em;line-height:1.1;margin:8px 0 10px;color:#fbf8f3;overflow-wrap:anywhere}
+.meta{font-size:13.5px;color:#e7dfd8}
+.copy .row{margin-top:22px;flex-wrap:wrap;gap:10px}
+.copy button.primary{background:#faf6f0;border-color:#faf6f0;color:#1b1917}
+.copy button.primary:hover:enabled{background:var(--accent);border-color:var(--accent);color:#fff}
+.glass{background:#ffffff18;border-color:#ffffff47;color:#fbf8f3}
+.glass:hover:enabled{background:#ffffff2e;border-color:#ffffff70;color:#fff}
+
+.split{display:grid;grid-template-columns:minmax(240px,28%) minmax(0,1fr);gap:clamp(28px,4vw,54px);margin-top:34px}
+.sectionhead{height:28px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sectionhead h3{font-size:13px;letter-spacing:.3px;text-transform:uppercase;font-weight:650;color:var(--muted)}
+.badge{font-size:12px;color:var(--faint);font-weight:500;font-variant-numeric:tabular-nums}
+.legend{margin-left:auto;gap:6px;font-size:12px}
+.legend:before,.songtitle i{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:none}
+.volume{
+  display:flex;width:100%;text-align:left;justify-content:flex-start;margin:0;gap:12px;
+  border:0;border-bottom:1px solid transparent;padding:10px 8px;border-radius:6px;background:transparent;white-space:normal;
+}
+.volume:hover:enabled{background:#ece8df;border-color:transparent}
+.volume[aria-pressed=true]{background:var(--sheet);box-shadow:inset 3px 0 0 var(--accent)}
+.volume[aria-pressed=true] .index,.volume[aria-pressed=true] strong{color:var(--ink)}
+.cover{position:relative;flex:none;width:44px;height:44px;border-radius:5px;overflow:hidden}
+.cover svg{position:absolute;left:var(--crop);transform:translateX(calc(-1 * var(--crop)));width:300%}
+.vlabel{min-width:0;flex:1}
+.vlabel strong,.vlabel small{display:block}
+.vlabel strong{font-size:13.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.vlabel small{margin-top:2px;font-size:12px;color:var(--muted);font-weight:400}
+.volume .index{margin-left:auto;color:var(--faint);font-size:11.5px;font-weight:500}
+
+.tracklist{background:transparent}
+.songline,.columns{display:grid;grid-template-columns:34px minmax(0,1.4fr) minmax(0,1fr) 48px;gap:12px;align-items:center;padding:0 8px}
+.columns{font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);height:32px;font-weight:600;border-bottom:1px solid var(--line-strong)}
+.columns .ico,.columns svg{width:13px;height:13px}
+.columns .ico,.songline .time{justify-self:end}
+.songline{min-height:46px;font-size:13.5px;padding-block:9px;border-bottom:1px solid var(--line);transition:background .1s}
+.songline:hover{background:#efece4}
+.songtitle{font-weight:500;color:var(--ink);display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.artist{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.listen.square{width:22px;height:22px;background:var(--accent-soft);color:var(--accent);border:0;border-radius:50%;flex:none}
+.listen.square:hover:enabled{background:var(--accent);color:#fff}
+.listen svg{fill:currentColor;width:10px;height:10px}
+
+/* Fetch view: calm, minimal two-column workflow */
+.fetch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.2vw,56px);align-items:start}
+.fetch-col{display:grid;gap:20px}
+.field{display:grid;gap:6px}
+.field label,.field-label{font-size:12.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.segmented{
+  display:inline-flex;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;background:var(--surface);width:100%;
+}
+.segmented button{
+  flex:1;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;
+  color:var(--muted);font-weight:550;font-size:13px;padding:7px 10px;
+}
+.segmented button:last-child{border-right:0}
+.segmented button:hover:enabled{background:#ece8de;color:var(--ink)}
+.segmented button[aria-pressed=true]{background:var(--ink);color:#faf8f4}
+.check-grid{display:flex;flex-wrap:wrap;gap:10px 20px}
+.check-item{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);cursor:pointer;user-select:none}
+.how-line{
+  font-size:12.5px;line-height:1.55;color:var(--muted);
+  border-left:2px solid var(--accent);padding:2px 0 2px 12px;
+}
+.dl-status-bar{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dl-status-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dl-status-top strong{font-size:14px;font-weight:600}
+.dl-status-bar.cooldown strong{color:var(--warn)}
+.dl-status-bar.error strong{color:var(--danger)}
+.dl-counts{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}
+.dl-queue{max-height:420px;overflow:auto;scrollbar-width:thin;scrollbar-color:#cfc7b8 transparent}
+.dl-item{
+  display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:baseline;
+  padding:10px 4px;border-bottom:1px solid var(--line);
+}
+.dl-item.downloading{background:var(--accent-soft);margin-inline:-8px;padding-inline:12px;border-radius:5px}
+.dl-item-title{font-size:13.5px;font-weight:500;overflow-wrap:anywhere}
+.dl-item-sub{font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.dl-item-sub.err{color:var(--danger)}
+.dl-state-text{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);white-space:nowrap}
+.dl-state-text.done,.dl-state-text.saved{color:var(--ok)}
+.dl-state-text.archived{color:var(--muted)}
+.dl-state-text.downloading{color:var(--accent)}
+.dl-state-text.failed,.dl-state-text.unavailable{color:var(--danger)}
+.cmd-preview{
+  margin-top:8px;background:#efece4;border-radius:6px;padding:12px 14px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;line-height:1.6;
+  color:#2d2a25;overflow-x:auto;white-space:pre;
+}
+
+/* Record Workspace */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,3.5vw,44px)}
+.panel{background:transparent;border:0;border-radius:0}
+.panelhead{padding:0 0 12px;border-bottom:1px solid var(--line-strong)}
+.panelhead-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tools{margin-top:12px;gap:8px;flex-wrap:wrap}
+.tools>*{flex:1 1 130px}
+.library,.queue{height:clamp(290px,46vh,520px);overflow:auto;scrollbar-width:thin;scrollbar-color:#cfc7b8 transparent}
+.song{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.song:hover{background:#efece4}
+.song label{flex:1;cursor:pointer;overflow-wrap:anywhere;font-size:13.5px;font-weight:500}
+.song small{display:block;margin-top:1px;font-weight:400;font-size:12px}
+.track{
+  display:grid;align-items:center;gap:8px;
+  grid-template-columns:26px minmax(0,1fr) 44px auto;
+  padding:8px 4px;border-bottom:1px solid var(--line);
+}
+.track:hover{background:#efece4}
+.track input{padding:5px 8px;font-size:13px;background:transparent;border-color:transparent;border-radius:4px}
+.track input:hover,.track input:focus{background:var(--sheet);border-color:var(--line-strong)}
+.track .track-actions{display:flex;align-items:center;gap:2px;flex:none}
+.track .time{text-align:right}
+.number{color:var(--faint);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.empty{white-space:pre-line;text-align:center;padding:56px 16px;color:var(--muted);line-height:1.7;font-size:13.5px}
+.capacity-wrap{padding:16px 0 12px;border-top:1px solid var(--line-strong)}
+.capacity-bar{height:5px;border-radius:99px;background:#e3ddd1;overflow:hidden;margin-bottom:12px}
+.capacity-fill{height:100%;width:0%;background:var(--ink);transition:width .25s ease,background .2s}
+.capacity-fill.warn{background:var(--warn)}
+.capacity-fill.over{background:var(--danger)}
+.capacity{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.capacity small{display:block;font-size:11px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;font-weight:600}
+.capacity b{display:block;font-size:19px;margin-top:2px;font-weight:650}
+.footer{padding:12px 0 0;border-top:1px solid var(--line);justify-content:space-between;flex-wrap:wrap}
+.bottom{justify-content:space-between;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bottom p{flex:1 1 360px}
+
+/* Sections (Compare, Recovery, Walkman) */
+.card-section{margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
+.card-section>p{margin:6px 0 14px;font-size:13.5px;max-width:72ch}
+.diff-list{margin-top:12px;max-height:240px;overflow:auto}
+.diff-row{display:flex;align-items:baseline;gap:12px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.chip{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;min-width:76px;color:var(--muted)}
+.chip.missing{color:var(--ok)}
+.chip.present{color:var(--muted)}
+.chip.review,.chip.queue-duplicate{color:var(--warn)}
+
+/* Walkman hero: clean Braun/Sony minimalist deck with vector hardware art */
+.hero{
+  display:flex;align-items:center;gap:40px;padding:18px 0 30px;
+  border-bottom:1px solid var(--line);
+}
+.hero .row{gap:8px;align-items:center}
+.hero .row+.row{margin-top:10px}
+.hero input{flex:1 1 180px;max-width:260px;min-width:150px}
+.hardware-art{
+  display:inline-flex;align-items:center;flex:none;max-width:100%;
+}
+.wm-vec{position:relative;z-index:2;width:214px;flex:none;display:block}
+.wm-vec svg{display:block;width:100%;height:auto}
+.md-vec{
+  position:relative;z-index:1;width:152px;flex:none;margin-left:-18px;
+  transform:rotate(5deg);transition:transform .25s ease;display:block;
+}
+.md-vec svg{display:block;width:100%;height:auto}
+.hardware-art:hover .md-vec{transform:rotate(8deg) translateX(10px)}
+/* Authentic Walkman LCD marquee */
+@keyframes wmLcdMarquee{
+  0%,16%{transform:translateX(0)}
+  92%,100%{transform:translateX(var(--wm-scroll,0px))}
+}
+#wmLcdTrack.marquee{animation:wmLcdMarquee var(--wm-dur,8s) linear infinite}
+.wm-vec:hover #wmLcdTrack.marquee{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#wmLcdTrack.marquee{animation:none}}
+.wm-brand-row{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px}
+.wm-logo-mark{width:104px;height:auto;color:var(--ink);display:block;flex:none;overflow:visible}
+.wm-logo-mark svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:900px){.hero{flex-direction:column;align-items:flex-start;gap:22px}}
+.hero h2{margin-top:6px;overflow-wrap:anywhere}
+.hero>div{min-width:0;flex:1}
+.hero p{margin:6px 0 16px;font-size:13.5px}
+.hero input{flex:1 1 180px;max-width:300px}
+.transport-deck{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.transport-deck button.play-main{padding:8px 20px}
+.disc-table{margin-top:12px}
+.disc-table-row{
+  display:grid;grid-template-columns:34px minmax(0,1fr) 52px auto;gap:12px;align-items:center;
+  padding:9px 4px;border-bottom:1px solid var(--line);font-size:13.5px;
+}
+.disc-table-row:hover{background:#efece4}
+
+/* Details & Logs */
+details{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+summary{font-weight:600;font-size:13.5px;color:var(--ink);list-style-position:inside}
+pre.log{
+  margin-top:10px;padding:12px 14px;border-radius:6px;background:#efece4;
+  max-height:280px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;line-height:1.6;color:#3d3932;
+}
+.dl-notice{
+  font-size:13px;color:var(--danger);padding:8px 0 12px;border-bottom:1px solid #dfaead;margin-bottom:18px;
+}
+
+/* Floating minimal player */
+.player{
+  position:fixed;z-index:30;bottom:16px;left:50%;transform:translateX(-50%);
+  padding:10px 16px;width:min(780px,94vw);background:var(--sheet);
+  border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 12px 34px #1a19171e;
+}
+.player p{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink);font-weight:550;font-size:13px}
+.player audio{max-width:56%;height:34px}
+
+/* Responsive */
+@media(max-width:980px){
+  .workspace,.fetch-grid{grid-template-columns:1fr;gap:32px}
+  .library,.queue{height:310px}
+}
+@media(max-width:860px){
+  nav .ico{display:none}
+  nav{gap:16px}
+  .split{grid-template-columns:220px minmax(0,1fr);gap:24px}
+  .volume .index{display:none}
+  .field-row-3{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  header{height:auto;flex-wrap:wrap;padding-top:12px;gap:10px}
+  nav{order:3;width:100%;height:42px;justify-content:space-between;gap:6px}
+  nav button{font-size:13px}
+  main{margin-top:22px}
+  .finder{order:4;width:100%}
+  .feature{min-height:220px;align-items:end}
+  .panorama svg{width:700px;right:-70px}
+  .feature:before{background:linear-gradient(0deg,#1f1c2ef5 0%,#262033b5 54%,transparent 100%)}
+  .copy{padding:22px;max-width:100%;padding-top:68px}
+  .copy h2{font-size:32px}
+  .split{display:block;margin-top:22px}
+  .volumes{display:flex;overflow-x:auto;gap:8px;position:relative;padding-top:38px;padding-bottom:6px;scrollbar-width:thin}
+  .volumes .sectionhead{position:absolute;top:0;left:0;pointer-events:none;border:0;transform:translateX(var(--scroll,0px))}
+  .volume{flex:none;width:200px;background:var(--sheet)}
+  .detail{margin-top:18px}
+  .hero{flex-direction:column;align-items:flex-start;gap:18px}
+  .wm-vec{width:176px}
+  .md-vec{width:128px;margin-left:-14px}
+  .field-row{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .columns{display:none}
+  .songline{grid-template-columns:28px minmax(0,1fr) 42px;gap:2px 8px}
+  .songline>*:first-child,.songline .time{grid-row:1/3}
+  .artist{grid-column:2;font-size:12px}
+  .songline .time{grid-column:3}
+  .track{grid-template-columns:22px minmax(0,1fr) 40px;row-gap:6px}
+  .track .track-actions{grid-column:2/4;justify-content:flex-start}
+  .player{flex-wrap:wrap}.player audio{order:3;max-width:100%}
+}
 </style></head><body>
-<header><h1>◉ NetMD <span>Studio</span></h1><span class="tag">LOCAL AUDIO · REAL DISCS</span></header>
-<main><section class="hero"><div class="disc" aria-hidden="true"><div class="label">YOUR NEXT MIX<br>NET MD / LP2<br>──────────<br>YOUR NEXT SIDE</div></div><div><span class="pill" id="device">USB Walkman</span><h2 id="discTitle">Make room for the next mix.</h2><p class="muted">Your Music folder, encoded on this PC. Close Web MiniDisc before connecting.</p><div class="row"><button id="inspect">Connect / reload disc</button><input id="title" aria-label="Disc title" placeholder="My MiniDisc" maxlength="120"><button id="rename">Rename disc</button></div><div id="notice" role="alert"></div></div></section>
-<section class="status" id="status" aria-live="polite"><strong id="message">Ready. Load a disc to begin.</strong><progress id="progress" value="0" max="100" hidden></progress></section>
-<div class="workspace"><section class="panel"><div class="panelhead"><h3>Music library <span class="muted" id="libraryCount"></span></h3><div class="tools"><select id="folder" aria-label="Music folder"><option value="">All folders</option></select><input id="search" type="search" placeholder="Find a song…" aria-label="Search songs"></div></div><div class="library" id="library"></div><div class="footer"><button id="selectAll">Select shown</button><button id="add">Add to queue →</button></div></section>
-<section class="panel"><div class="panelhead"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Recording queue <span class="muted" id="queueCount"></span></h3><select id="mode" aria-label="Recording mode"><option value="lp2">LP2 · local ATRAC3</option><option value="sp">SP · Walkman encoder</option></select></div></div><div id="queue" class="queue"></div><div class="capacity"><div><small>QUEUED AUDIO</small><b id="duration">0:00</b></div><div><small>AVAILABLE IN THIS MODE</small><b id="available">—</b></div><div><small>ESTIMATED AFTER</small><b id="remaining">—</b></div></div><div class="footer"><button id="clear">Clear queue</button><div class="row"><button id="stop" disabled>Stop after track</button><button id="burn" class="primary" disabled>Record to MiniDisc</button></div></div></section></div>
-<div class="bottom"><p class="muted">LP2 uses the bundled open-source atracdenc encoder. Keep stable power connected while recording. Leave the lid closed until TOC Edit / Data Save finishes.</p><span class="pill">Offline encoding</span></div>
-<details class="disc-list"><summary id="discSummary">Disc contents</summary><ol id="discTracks"></ol></details><details class="logbox"><summary>Operation log</summary><pre id="log" class="log"></pre></details>
-</main><script>
+<header><h1>◉ NetMD <span>Studio</span></h1><span class="tag">LOCAL AUDIO</span></header>
+<main>
+  <section class="hero">
+    <div class="hardware-art" aria-label="Sony NetMD Walkman and 80-minute Recordable MiniDisc">
+      <div class="wm-vec">__WALKMAN_SVG__</div>
+      <div class="md-vec">__MINIDISC_SVG__</div>
+    </div>
+    <div>
+      <div class="wm-brand-row">
+        <span class="wm-logo-mark" aria-hidden="true">__WALKMAN_LOGO_SVG__</span>
+        <span class="pill" id="device">USB Walkman</span>
+      </div>
+      <h2 id="discTitle">Make room for the next mix.</h2>
+      <p class="muted">Close Web MiniDisc and other NetMD apps before connecting via USB.</p>
+      <div class="row">
+        <button id="inspect" class="primary">Connect / reload disc</button>
+      </div>
+      <div class="row">
+        <input id="title" aria-label="Disc title" placeholder="Enter disc title" maxlength="120">
+        <button id="rename">Rename disc</button>
+      </div>
+      <div id="notice" role="alert"></div>
+    </div>
+  </section>
+  <section class="status" id="status" aria-live="polite"><strong id="message">Ready. Load a disc to begin.</strong><progress id="progress" value="0" max="100" hidden></progress></section>
+  <div class="workspace">
+    <section class="panel">
+      <div class="panelhead">
+        <div class="panelhead-top"><h3>Music library <span class="muted" id="libraryCount"></span></h3></div>
+        <div class="tools"><select id="folder" aria-label="Music folder"><option value="">All folders</option></select><input id="search" type="search" placeholder="Find a song…" aria-label="Search songs"></div>
+      </div>
+      <div class="library" id="library"></div>
+      <div class="footer"><button id="selectAll" class="ghost">Select shown</button><button id="add" class="primary">Add to queue →</button></div>
+    </section>
+    <section class="panel">
+      <div class="panelhead">
+        <div class="panelhead-top"><h3 style="margin:0">Recording queue <span class="muted" id="queueCount"></span></h3><select id="mode" aria-label="Recording mode"><option value="lp2">LP2 · local ATRAC3</option><option value="sp">SP · Walkman encoder</option></select></div>
+      </div>
+      <div id="queue" class="queue"></div>
+      <div class="capacity-wrap">
+        <div class="capacity-bar" aria-hidden="true"><div class="capacity-fill" id="capacityFill"></div></div>
+        <div class="capacity">
+          <div><small>Queued audio</small><b id="duration">0:00</b></div>
+          <div><small>Available in mode</small><b id="available">—</b></div>
+          <div><small>Remaining after</small><b id="remaining">—</b></div>
+        </div>
+      </div>
+      <div class="footer"><button id="clear" class="ghost">Clear queue</button><div class="row"><button id="stop" disabled>Stop after track</button><button id="burn" class="accent" disabled>Record to MiniDisc</button></div></div>
+    </section>
+  </div>
+  <div class="bottom"><p class="muted">LP2 encodes locally with atracdenc. Keep stable power connected while recording until TOC Edit / Data Save finishes.</p></div>
+  <details class="disc-list"><summary id="discSummary">Disc contents</summary><div id="discTracks" class="disc-table"></div></details>
+  <details class="logbox"><summary>Operation log</summary><pre id="log" class="log"></pre></details>
+</main>
+<script>
 __QUEUE_SYNC__
 
-const token='__TOKEN__',$=id=>document.getElementById(id);let library=[],selected=new Set(),queue=JSON.parse(localStorage.getItem('netmd-queue')||'[]'),disc=null,busy=false,adding=false;
+const token='__TOKEN__',$=id=>document.getElementById(id);
+let library=[],selected=new Set(),queue=JSON.parse(localStorage.getItem('netmd-queue')||'[]'),disc=null,busy=false,adding=false;
 const fmt=s=>{if(!Number.isFinite(s))return '—';s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 async function api(url,data){const r=await fetch('/api/'+url,{method:data?'POST':'GET',headers:{'X-App-Token':token,'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});const v=await r.json();if(!r.ok)throw Error(v.error||'Request failed');return v}
 function notice(s){$('notice').textContent=s||''}
 function visible(){const q=$('search').value.toLowerCase(),f=$('folder').value;return library.filter(t=>(!f||t.folder===f)&&t.name.toLowerCase().includes(q))}
-function renderLibrary(){const box=$('library');box.replaceChildren();for(const t of visible()){const row=node('div',undefined,'song'),input=node('input');input.type='checkbox';input.checked=selected.has(t.file);input.id='f'+library.indexOf(t);input.onchange=()=>input.checked?selected.add(t.file):selected.delete(t.file);const label=node('label',t.name);label.htmlFor=input.id;label.append(node('small',t.folder));row.append(input,label);box.append(row)}$('libraryCount').textContent='('+library.length+')'}
+function renderLibrary(){
+  const box=$('library');box.replaceChildren();
+  const rows=visible();
+  if(!rows.length){box.append(node('div',library.length?'No songs match this filter.':'No audio files yet.\nImport links in Fetch or drop FLAC/MP3 files into your Music folder.','empty'))}
+  for(const t of rows){
+    const row=node('div',undefined,'song'),input=node('input');
+    input.type='checkbox';input.checked=selected.has(t.file);input.id='f'+library.indexOf(t);
+    input.onchange=()=>input.checked?selected.add(t.file):selected.delete(t.file);
+    const label=node('label',t.name);label.htmlFor=input.id;label.append(node('small',t.folder));
+    row.append(input,label);box.append(row);
+  }
+  $('libraryCount').textContent='('+library.length+')';
+}
 function persist(){localStorage.setItem('netmd-queue',JSON.stringify(queue));renderQueue()}
-function renderQueue(){const box=$('queue');box.replaceChildren();if(!queue.length)box.append(node('div','Choose a folder and add songs.\nEdit titles and arrange your running order here.','empty'));queue.forEach((t,i)=>{const row=node('div',undefined,'track'),input=node('input');input.value=t.title;input.maxLength=120;input.disabled=busy;input.setAttribute('aria-label','Title for track '+(i+1));input.onchange=()=>{t.title=input.value;persist()};row.append(node('span',String(i+1).padStart(2,'0'),'number'),input,node('span',fmt(t.duration),'time'));for(const [label,delta]of [['↑',-1],['↓',1],['×',0]]){const b=node('button',label);b.setAttribute('aria-label',delta?'Move track '+(i+1)+(delta<0?' up':' down'):'Remove track '+(i+1));b.disabled=busy||(delta!==0&&(i+delta<0||i+delta>=queue.length));b.onclick=()=>{if(delta)[queue[i],queue[i+delta]]=[queue[i+delta],queue[i]];else queue.splice(i,1);persist()};row.append(b)}box.append(row)});stats()}
-function stats(){const mode=$('mode').value,factor=mode==='lp2'?2:1,total=queue.reduce((n,t)=>n+t.duration,0),need=queue.reduce((n,t)=>n+Math.ceil(t.duration*44100/1024)*1024/44100/factor+2,0),left=disc?.disc.left/512;const fits=Number.isFinite(left)&&need<=left;$('duration').textContent=fmt(total);$('available').textContent=fmt(left*factor);$('remaining').textContent=fmt((left-need)*factor);$('remaining').className=fits?'':'alert';$('queueCount').textContent='('+queue.length+')';$('burn').disabled=busy||!queue.length||!fits||!disc?.disc.writable||disc?.disc.writeProtected;$('inspect').disabled=busy;$('rename').disabled=busy||!disc;$('mode').disabled=busy;$('clear').disabled=busy;$('add').disabled=busy||adding;$('stop').disabled=!busy}
+function renderQueue(){
+  const box=$('queue');box.replaceChildren();
+  if(!queue.length)box.append(node('div','Choose a folder and add songs.\nEdit titles and arrange your running order here.','empty'));
+  queue.forEach((t,i)=>{
+    const row=node('div',undefined,'track'),input=node('input');
+    input.value=t.title;input.maxLength=120;input.disabled=busy;
+    input.setAttribute('aria-label','Title for track '+(i+1));
+    input.onchange=()=>{t.title=input.value;persist()};
+    const actions=node('div',undefined,'track-actions');
+    const playBtn=node('button','▶','icon-sm');
+    playBtn.title='Listen on PC';playBtn.setAttribute('aria-label','Listen on PC: '+t.title);
+    playBtn.onclick=()=>{previewLabel.textContent=t.title+' — local source file';audio.src='/api/audio?token='+encodeURIComponent(token)+'&file='+encodeURIComponent(t.file);audio.play().catch(e=>notice(e.message))};
+    actions.append(playBtn);
+    for(const [label,delta] of [['↑',-1],['↓',1],['×',0]]){
+      const b=node('button',label,'icon-sm');
+      b.title=delta?(delta<0?'Move up':'Move down'):'Remove';
+      b.setAttribute('aria-label',delta?'Move track '+(i+1)+(delta<0?' up':' down'):'Remove track '+(i+1));
+      b.disabled=busy||(delta!==0&&(i+delta<0||i+delta>=queue.length));
+      b.onclick=()=>{if(delta)[queue[i],queue[i+delta]]=[queue[i+delta],queue[i]];else queue.splice(i,1);persist()};
+      actions.append(b);
+    }
+    row.append(node('span',String(i+1).padStart(2,'0'),'number'),input,node('span',fmt(t.duration),'time'),actions);
+    box.append(row);
+  });
+  stats();
+}
+function stats(){
+  const mode=$('mode').value,factor=mode==='lp2'?2:1;
+  const total=queue.reduce((n,t)=>n+t.duration,0);
+  const need=queue.reduce((n,t)=>n+Math.ceil(t.duration*44100/1024)*1024/44100/factor+2,0);
+  const left=disc?.disc.left/512;
+  const fits=Number.isFinite(left)&&need<=left;
+  $('duration').textContent=fmt(total);
+  $('available').textContent=fmt(left*factor);
+  $('remaining').textContent=fmt((left-need)*factor);
+  $('remaining').className=Number.isFinite(left)&&!fits?'alert':'';
+  const fill=$('capacityFill');
+  if(fill){
+    if(Number.isFinite(left)&&left>0){
+      const ratio=Math.min(100,Math.max(0,(need/left)*100));
+      fill.style.width=ratio.toFixed(1)+'%';
+      fill.className='capacity-fill'+(ratio>100||!fits?' over':ratio>85?' warn':'');
+    } else {
+      fill.style.width='0%';fill.className='capacity-fill';
+    }
+  }
+  $('queueCount').textContent='('+queue.length+')';
+  $('burn').disabled=busy||!queue.length||!fits||!disc?.disc.writable||disc?.disc.writeProtected;
+  $('inspect').disabled=busy;
+  $('rename').disabled=busy||!disc;
+  $('mode').disabled=busy;
+  $('clear').disabled=busy;
+  $('add').disabled=busy||adding;
+  $('stop').disabled=!busy;
+}
 async function act(name,data={}){try{notice('');await api(name,data);busy=true;stats()}catch(e){notice(e.message)}}
 $('folder').onchange=renderLibrary;$('search').oninput=renderLibrary;$('mode').onchange=stats;
-$('selectAll').onclick=()=>{const rows=visible(),all=rows.every(t=>selected.has(t.file));for(const t of rows)all?selected.delete(t.file):selected.add(t.file);renderLibrary()};
+$('selectAll').onclick=()=>{const rows=visible(),all=rows.length>0&&rows.every(t=>selected.has(t.file));for(const t of rows)all?selected.delete(t.file):selected.add(t.file);renderLibrary()};
 $('add').onclick=async()=>{try{adding=true;stats();notice('Reading selected audio…');const files=library.filter(t=>selected.has(t.file)&&!queue.some(q=>q.file===t.file)).map(t=>t.file);if(!files.length){notice('Select songs that are not already queued.');return}queue.push(...await api('probe',{files}));selected.clear();notice('');persist();renderLibrary()}catch(e){notice(e.message)}finally{adding=false;stats()}};
 $('inspect').onclick=()=>act('inspect');$('rename').onclick=()=>{const title=$('title').value.trim();if(title)act('rename',{title});else notice('Enter a disc title first.')};
 $('clear').onclick=()=>{queue=[];persist()};$('stop').onclick=()=>act('stop');
 $('burn').onclick=()=>{if(confirm('Record '+queue.length+' tracks in '+$('mode').value.toUpperCase()+' to the inserted disc? Existing tracks will be kept.'))act('burn',{tracks:queue,mode:$('mode').value})};
-async function poll(){try{const s=await api('state'),changed=busy!==s.busy;busy=s.busy;disc=s.disc;eraseFingerprint=s.eraseFingerprint;updateRecovery(s);updateDiff(s);$('message').textContent=s.job.message;$('status').className='status '+s.job.state;$('progress').hidden=!busy;$('progress').value=s.job.percent||0;if(busy&&s.job.phase==='encoding')$('progress').removeAttribute('value');if(disc){$('device').textContent=disc.device||'NetMD Walkman';$('discTitle').textContent=disc.disc.title||'Untitled MiniDisc';$('discSummary').textContent=disc.disc.trackCount+' tracks on disc · '+fmt(disc.disc.left/512)+' SP remaining';$('discTracks').replaceChildren(...disc.disc.groups.flatMap(g=>g.tracks.map(t=>discRow(t))))}else{$('discTitle').textContent='Connect a readable MiniDisc.';$('device').textContent='USB Walkman';$('discSummary').textContent='Disc contents';$('discTracks').replaceChildren()}const done=new Set(s.job.completed||[]);if(queue.some(t=>done.has(t.file))){queue=queue.filter(t=>!done.has(t.file));persist()}if(changed)renderQueue();stats();$('log').textContent=s.job.events.map(e=>e.time+' '+(e.message||e.title||e.type)).join('\n')}catch(e){notice('App connection lost. Keep the Walkman powered if it is saving. Reopen the launcher to reconnect.')}setTimeout(poll,1200)}
+let lastLcdTitle=null;
+function updateWalkmanLcd(discObj){
+  const lcdTop=$('wmLcdTop'),lcdMain=$('wmLcdMain'),lcdCopy=$('wmLcdMainCopy'),track=$('wmLcdTrack');
+  if(!lcdTop||!lcdMain||!track)return;
+  if(discObj){
+    const raw=(discObj.title||'UNTITLED').trim();
+    const display=raw.toUpperCase();
+    lcdTop.textContent=discObj.trackCount+' TRK · '+fmt(discObj.left/512);
+    if(display===lastLcdTitle)return; // keep marquee scrolling smoothly across polls
+    lastLcdTitle=display;
+    track.classList.remove('marquee');
+    lcdMain.textContent=display;
+    if(lcdCopy){lcdCopy.textContent=display;lcdCopy.setAttribute('hidden','')}
+    const avail=94; // visible LCD glass width inside clipPath (55..157 minus margins)
+    let len=0;
+    try{len=lcdMain.getComputedTextLength()}catch(_){len=0}
+    if(!len)len=display.length*7.4;
+    if(len>avail){
+      const gap=28;
+      const shift=Math.ceil(len+gap);
+      if(lcdCopy){
+        lcdCopy.setAttribute('x',String(58+shift));
+        lcdCopy.removeAttribute('hidden');
+      }
+      track.style.setProperty('--wm-scroll','-'+shift+'px');
+      // Authentic calm Walkman scroll speed (~26 px/sec + brief hold)
+      track.style.setProperty('--wm-dur',Math.max(5.5,(shift/26)+1.6).toFixed(2)+'s');
+      void track.getBoundingClientRect();
+      track.classList.add('marquee');
+    }else{
+      track.style.removeProperty('--wm-scroll');
+      track.style.removeProperty('--wm-dur');
+    }
+  }else{
+    lcdTop.textContent='NET MD · '+$('mode').value.toUpperCase();
+    if(lastLcdTitle==='__NO_DISC__')return;
+    lastLcdTitle='__NO_DISC__';
+    track.classList.remove('marquee');
+    lcdMain.textContent='NO DISC';
+    if(lcdCopy){lcdCopy.textContent='';lcdCopy.setAttribute('hidden','')}
+    track.style.removeProperty('--wm-scroll');
+    track.style.removeProperty('--wm-dur');
+  }
+}
+window.__netmdRefreshLcd=()=>{lastLcdTitle=null;updateWalkmanLcd(disc?.disc||null)};
+async function poll(){
+  try{
+    const s=await api('state'),changed=busy!==s.busy;busy=s.busy;disc=s.disc;eraseFingerprint=s.eraseFingerprint;
+    updateRecovery(s);updateDiff(s);
+    if(typeof window.__netmdUpdateDownloadBadge==='function')window.__netmdUpdateDownloadBadge(s.downloadBusy);
+    $('message').textContent=s.job.message;
+    $('status').className='status '+s.job.state;
+    $('progress').hidden=!busy;
+    $('progress').value=s.job.percent||0;
+    if(busy&&s.job.phase==='encoding')$('progress').removeAttribute('value');
+    if(disc){
+      $('device').textContent=disc.device||'NetMD Walkman';
+      $('discTitle').textContent=disc.disc.title||'Untitled MiniDisc';
+      $('discSummary').textContent=disc.disc.trackCount+' tracks on disc · '+fmt(disc.disc.left/512)+' SP remaining';
+      $('discTracks').replaceChildren(...disc.disc.groups.flatMap(g=>g.tracks.map(t=>discRow(t))));
+    } else {
+      $('discTitle').textContent='Connect a readable MiniDisc.';
+      $('device').textContent='USB Walkman';
+      $('discSummary').textContent='Disc contents';
+      $('discTracks').replaceChildren(node('div','Connect a Walkman to inspect tracks on the inserted disc.','empty'));
+    }
+    updateWalkmanLcd(disc?.disc||null);
+    const done=new Set(s.job.completed||[]);
+    if(queue.some(t=>done.has(t.file))){queue=queue.filter(t=>!done.has(t.file));persist()}
+    if(changed)renderQueue();
+    stats();
+    $('log').textContent=s.job.events.map(e=>e.time+' '+(e.message||e.title||e.type)).join('\n');
+  }catch(e){notice('App connection lost. Keep the Walkman powered if it is saving. Reopen the launcher to reconnect.')}
+  setTimeout(poll,1200);
+}
 
-function discRow(t){const row=node('li'),play=node('button','▶ Play on Walkman');play.disabled=busy;play.style.marginRight='12px';play.onclick=()=>act('playback',{command:'play',track:t.index});row.append(play,node('span',(t.title||'Untitled')+' · '+fmt(t.duration/512)));return row}
-const playback=node('section',undefined,'panel');playback.style.marginTop='24px';playback.style.padding='20px';
-playback.append(node('h3','Play from the disc · Walkman output'));
-const transport=node('div',undefined,'row');const transportButtons=[];
-for(const [label,command] of [['⏮ Previous','previous'],['▶ Play','play'],['Ⅱ Pause','pause'],['■ Stop','stop'],['Next ⏭','next']]){const b=node('button',label);b.onclick=()=>act('playback',{command});transport.append(b);transportButtons.push(b)}
-playback.append(transport,node('p',"Disc playback comes from the Walkman's headphone output. Select a track below to play it directly.",'muted'));
-playback.append(node('h3','Listen on this PC · local file'));
-const previewLabel=node('p','Use “Listen on PC” beside a queued song. This plays the source file, not audio read from the disc.','muted');
+function discRow(t){
+  const row=node('div',undefined,'disc-table-row');
+  const play=node('button','Play','ghost');play.disabled=busy;
+  play.onclick=()=>act('playback',{command:'play',track:t.index});
+  row.append(node('span',String(t.index+1).padStart(2,'0'),'index'),node('span',t.title||'Untitled'),node('span',fmt(t.duration/512),'time'),play);
+  return row;
+}
+const playback=node('section',undefined,'card-section');
+playback.append(node('h3','Walkman transport'));
+const transport=node('div',undefined,'transport-deck');const transportButtons=[];
+for(const [label,command] of [['Prev','previous'],['Play','play'],['Pause','pause'],['Stop','stop'],['Next','next']]){
+  const b=node('button',label,command==='play'?'primary play-main':'');
+  b.onclick=()=>act('playback',{command});
+  transport.append(b);transportButtons.push(b);
+}
+playback.append(transport,node('p',"Audio plays through the Walkman's headphone output. Pick a track below to jump directly.",'muted'));
+const previewLabel=node('p','Select a track to preview on this PC.','muted');
 const audio=node('audio');audio.controls=true;audio.preload='none';audio.style.width='100%';audio.setAttribute('aria-label','Local audio preview');
 audio.onerror=()=>notice('This file could not be played by the browser. Disc playback is a separate control.');
-playback.append(previewLabel,audio);document.querySelector('.disc-list').before(playback);
-const originalRenderQueue=renderQueue;
-renderQueue=function(){originalRenderQueue();document.querySelectorAll('#queue .track').forEach((row,i)=>{const b=node('button','Listen on PC');b.onclick=()=>{const t=queue[i];previewLabel.textContent=t.title+' — local source file';audio.src='/api/audio?token='+encodeURIComponent(token)+'&file='+encodeURIComponent(t.file);audio.play().catch(e=>notice(e.message))};row.append(b)})};
-const disconnectButton=node('button','Disconnect');disconnectButton.id='disconnect';disconnectButton.onclick=()=>act('disconnect');$('inspect').after(disconnectButton);
-let eraseFingerprint=null;const eraseButton=node('button','Erase disc');eraseButton.style.color='#ffcba9';$('rename').after(eraseButton);eraseButton.onclick=()=>{if(busy||!disc)return;const confirmation=prompt('Erase ALL '+disc.disc.trackCount+' tracks from “'+(disc.disc.title||'Untitled disc')+'”? This cannot be undone. Keep power connected until TOC Edit / Data Save finishes. Type ERASE to confirm.');if(confirmation==='ERASE')act('erase',{confirmation,expectedDisc:eraseFingerprint});};
+document.querySelector('.disc-list').before(playback);
+const disconnectButton=node('button','Disconnect','ghost');disconnectButton.id='disconnect';disconnectButton.onclick=()=>act('disconnect');$('inspect').after(disconnectButton);
+let eraseFingerprint=null;const eraseButton=node('button','Erase disc','danger');$('rename').after(eraseButton);
+eraseButton.onclick=()=>{if(busy||!disc)return;const confirmation=prompt('Erase ALL '+disc.disc.trackCount+' tracks from “'+(disc.disc.title||'Untitled disc')+'”? This cannot be undone. Keep power connected until TOC Edit / Data Save finishes. Type ERASE to confirm.');if(confirmation==='ERASE')act('erase',{confirmation,expectedDisc:eraseFingerprint})};
 const originalStats=stats;stats=function(){originalStats();for(const b of transportButtons)b.disabled=busy||!disc;disconnectButton.disabled=busy||!disc};
 
-
-const recoveryPanel=node('section',undefined,'panel');recoveryPanel.style.marginTop='24px';recoveryPanel.style.padding='20px';recoveryPanel.append(node('h3','Recover a recording session'));
+const recoveryPanel=node('section',undefined,'card-section');recoveryPanel.append(node('h3','Recover a recording session'));
 const recoveryInfo=node('p','Progress is saved for recordings started with this version. Restore power, let the Walkman finish reading, then check the saved session.','muted');
-const recoveryRow=node('div',undefined,'row'),checkResume=node('button','Check saved session'),resumeButton=node('button','Resume remaining songs','primary'),forgetButton=node('button','Discard saved progress');let hasSavedSession=false,resumePlan=null;
+const recoveryRow=node('div',undefined,'row'),checkResume=node('button','Check saved session'),resumeButton=node('button','Resume remaining songs','primary'),forgetButton=node('button','Discard saved progress','danger');let hasSavedSession=false,resumePlan=null;
 checkResume.onclick=()=>{resumePlan=null;act('resume-check')};
 resumeButton.onclick=()=>{if(!resumePlan)return;const text=resumePlan.review.length?'Listen to disc track(s) '+resumePlan.review.join(', ')+'. Confirm only if they play correctly through the end. Continue with the remaining songs?':'Resume '+resumePlan.remaining.length+' remaining song(s)? Songs already present will be skipped; an absent interrupted song starts from its beginning.';if(confirm(text))act('resume',{reviewed:resumePlan.review.length>0})};
 forgetButton.onclick=async()=>{if(confirm('Discard only the saved recovery session? Songs on the disc and the queue will be kept.')){try{await api('forget-session',{});resumePlan=null;hasSavedSession=false;recoveryInfo.textContent='Saved recovery progress discarded. Disc contents were kept.';stats()}catch(e){notice(e.message)}}};
 recoveryRow.append(checkResume,resumeButton,forgetButton);recoveryPanel.append(recoveryInfo,recoveryRow);playback.before(recoveryPanel);
 const preRecoveryStats=stats;stats=function(){preRecoveryStats();checkResume.disabled=busy||!hasSavedSession;forgetButton.disabled=busy||!hasSavedSession;resumeButton.disabled=busy||!resumePlan||!resumePlan.remaining.length};
-function updateRecovery(s){hasSavedSession=s.savedSession;if(s.busy)resumePlan=null;const p=s.disc?.recovery;if(p&&s.job.state==='done'){resumePlan=p;recoveryInfo.textContent=p.completed+' of '+p.total+' songs found on disc. '+p.remaining.length+' remaining. '+p.message}else if(s.job.state==='error'||s.job.state==='disconnected'||!hasSavedSession)resumePlan=null;}
+function updateRecovery(s){hasSavedSession=s.savedSession;if(s.busy)resumePlan=null;const p=s.disc?.recovery;if(p&&s.job.state==='done'){resumePlan=p;recoveryInfo.textContent=p.completed+' of '+p.total+' songs found on disc. '+p.remaining.length+' remaining. '+p.message}else if(s.job.state==='error'||s.job.state==='disconnected'||!hasSavedSession)resumePlan=null}
 
-
-const diffPanel=node('section',undefined,'panel');diffPanel.style.marginTop='24px';diffPanel.style.padding='20px';diffPanel.append(node('h3','Compare queue with disc'));
-const diffInfo=node('p','Compare titles and durations before recording. This checks metadata, not an audio fingerprint.','muted'),diffList=node('div'),diffControls=node('div',undefined,'row');
-const compareButton=node('button','Compare with disc'),missingButton=node('button','Keep only missing'),prepareButton=node('button','Prepare / cache queue');let diffPlan=null,diffSignature='';
+const diffPanel=node('section',undefined,'card-section');diffPanel.append(node('h3','Compare with disc & pre-encode'));
+const diffInfo=node('p','Check which songs are already on the disc using metadata, or pre-encode audio into the local cache without connecting the Walkman.','muted'),diffList=node('div',undefined,'diff-list'),diffControls=node('div',undefined,'row');
+const compareButton=node('button','Compare with disc'),missingButton=node('button','Keep only missing'),prepareButton=node('button','Prepare / cache queue','ghost');let diffPlan=null,diffSignature='';
 const queueSignature=()=>JSON.stringify(queue.map(t=>[t.file,t.title,t.duration]));
 compareButton.onclick=()=>{diffPlan=null;diffSignature=queueSignature();act('diff',{tracks:queue,mode:$('mode').value})};
 missingButton.onclick=()=>{if(!diffPlan)return;const applied=queueSync.apply(queue,diffPlan,diffSignature);if(!applied){notice('The queue changed. Compare with disc again before filtering.');return}if(applied.rows.some(t=>t.status==='review')){notice('Resolve duration conflicts before filtering.');return}queue=applied.queue;diffPlan=null;diffList.replaceChildren();diffInfo.textContent=applied.removed+' recorded / duplicate song(s) removed. '+queue.length+' missing song(s) remain queued for recording.';persist()};
@@ -76,15 +721,30 @@ function updateDiff(s){
   const applied=queueSync.apply(queue,result,s.disc.comparisonSignature);if(!applied)return;
   diffPlan=result;diffSignature=queueSignature();
   diffInfo.textContent=applied.removed+' recorded / duplicate song(s) can be removed. '+applied.rows.filter(t=>t.status==='missing').length+' missing · '+applied.rows.filter(t=>t.status==='review').length+' need review.';
-  diffList.replaceChildren(...result.map(t=>node('p',({present:'ALREADY ON DISC',missing:'ADD',review:'REVIEW DURATION','queue-duplicate':'DUPLICATE IN QUEUE'}[t.status])+' — '+t.title,'muted')));
+  const labels={present:'On disc',missing:'Add',review:'Review','queue-duplicate':'Duplicate'};
+  diffList.replaceChildren(...result.map(t=>{const r=node('div',undefined,'diff-row');r.append(node('span',labels[t.status]||t.status,'chip '+t.status),node('span',t.title));return r}));
 }
 
 window.addEventListener('storage',e=>{if(e.key!=='netmd-queue')return;try{const other=JSON.parse(e.newValue||'[]');if(Array.isArray(other)&&other.every(t=>typeof t.file==='string'&&typeof t.title==='string'&&Number.isFinite(t.duration))){queue=other;diffPlan=null;renderQueue()}}catch(_){}});
-const refreshLibraryButton=node('button','Refresh library');$('selectAll').after(refreshLibraryButton);let libraryLoading=false;
-async function refreshLibrary(){if(libraryLoading)return;libraryLoading=true;refreshLibraryButton.disabled=true;try{const next=await api('library');if(JSON.stringify(next)!==JSON.stringify(library)){const folder=$('folder').value;library=next;const all=node('option','All folders');all.value='';$('folder').replaceChildren(all);for(const f of [...new Set(library.map(t=>t.folder))].sort()){const o=node('option',f);o.value=f;$('folder').append(o)}$('folder').value=[...$('folder').options].some(o=>o.value===folder)?folder:'';renderLibrary()}}finally{libraryLoading=false;refreshLibraryButton.disabled=false}}
-refreshLibraryButton.onclick=()=>refreshLibrary().catch(e=>notice(e.message));window.addEventListener('focus',()=>refreshLibrary().catch(()=>{}));
-const autoLibraryLabel=node('span',' · Auto-detect on','muted');autoLibraryLabel.title='Checks for new folders and audio files every 5 seconds.';$('libraryCount').after(autoLibraryLabel);
+const refreshLibraryButton=node('button','Refresh','ghost');$('selectAll').after(refreshLibraryButton);let libraryLoading=false;
+async function refreshLibrary(){
+  if(libraryLoading)return;libraryLoading=true;refreshLibraryButton.disabled=true;
+  try{
+    const next=await api('library');
+    if(JSON.stringify(next)!==JSON.stringify(library)){
+      const f=$('folder').value;library=next;
+      const all=node('option','All folders');all.value='';$('folder').replaceChildren(all);
+      for(const name of [...new Set(library.map(t=>t.folder))].sort()){const o=node('option',name);o.value=name;$('folder').append(o)}
+      $('folder').value=[...$('folder').options].some(o=>o.value===f)?f:'';
+      renderLibrary();
+    }
+  } finally {libraryLoading=false;refreshLibraryButton.disabled=false}
+}
+refreshLibraryButton.onclick=()=>refreshLibrary().catch(e=>notice(e.message));
+window.addEventListener('focus',()=>refreshLibrary().catch(()=>{}));
 const beforeEraseStats=stats;stats=function(){beforeEraseStats();eraseButton.disabled=busy||!disc||!disc.disc.writable||disc.disc.writeProtected||!eraseFingerprint};
 setInterval(()=>refreshLibrary().catch(()=>{}),5000);
 async function init(){try{await refreshLibrary();renderQueue();poll()}catch(e){notice(e.message)}}init();
+__VOLUME_CATALOG__
+__DOWNLOAD_UI__
 </script></body></html>

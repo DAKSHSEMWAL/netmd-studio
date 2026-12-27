@@ -13,6 +13,14 @@ function find(dir, name) {
   }
 }
 const {ffmpeg,ffprobe,encoder}=config;
+function findOnPath(name) {
+  const dirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
+  for (const dir of dirs) {
+    const p = path.join(dir, name);
+    try { if (fs.statSync(p).isFile()) return p; } catch (_) {}
+  }
+  return null;
+}
 function run(exe,args,timeout=600000) {
   return new Promise((resolve,reject)=>{
     const p=spawn(exe,args,{windowsHide:true});let out='',err='';
@@ -74,4 +82,4 @@ async function encode(track,mode,directory) {
   return buffer;
 }
 async function encoded(track,mode,directory,onStatus){return encodingCache.cached({source:safeAudio(track.file),mode,tools:mode==='lp2'?[ffmpeg,encoder]:[ffmpeg],root:path.join(__dirname,'encoded-cache'),encode:()=>encode(track,mode,directory),onStatus});}
-module.exports={ROOT,probe,encode,encoded,cleanTitle,validateQueue,requiredSP,run,safeAudio};
+module.exports={ROOT,ffmpeg,ffprobe,encoder,findOnPath,probe,encode,encoded,cleanTitle,validateQueue,requiredSP,run,safeAudio};

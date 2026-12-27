@@ -1,0 +1,726 @@
+[
+  {
+    "id": "01",
+    "title": "01 - Neon Beginnings",
+    "kind": "disc",
+    "capturedAt": "2026-12-27",
+    "source": "01 - Neon Beginnings - Disc Tracklist.txt",
+    "tracks": [
+      {
+        "title": "Plastic Love - Mariya Takeuchi",
+        "duration": 389
+      },
+      {
+        "title": "Platinum Best - Midnight Door ~Stay With Me (single version)",
+        "duration": 277
+      },
+      {
+        "title": "Midnight Pretenders - Tomoko Aran",
+        "duration": 345
+      },
+      {
+        "title": "Dreams - Fleetwood Mac",
+        "duration": 263
+      },
+      {
+        "title": "Tears For Fears - Everybody Wants To Rule The World",
+        "duration": 290
+      },
+      {
+        "title": "Daft Punk Something About Us",
+        "duration": 228
+      },
+      {
+        "title": "Daft Punk Instant Crush",
+        "duration": 339
+      },
+      {
+        "title": "Tame Impala The Less I Know The Better",
+        "duration": 342
+      },
+      {
+        "title": "Arctic Monkeys Do I Wanna Know",
+        "duration": 265
+      },
+      {
+        "title": "Beach House Space Song",
+        "duration": 320
+      },
+      {
+        "title": "Apocalypse - Cigarettes After Sex",
+        "duration": 290
+      },
+      {
+        "title": "Nightcall - Kavinsky",
+        "duration": 256
+      },
+      {
+        "title": "A Real Hero - College & Electric Youth",
+        "duration": 267
+      },
+      {
+        "title": "Midnight City - M83",
+        "duration": 242
+      },
+      {
+        "title": "Enjoy the Silence - Depeche Mode",
+        "duration": 280
+      },
+      {
+        "title": "Wicked Game - Chris Isaak",
+        "duration": 245
+      },
+      {
+        "title": "Fade Into You - Mazzy Star",
+        "duration": 245
+      },
+      {
+        "title": "Outro - M83",
+        "duration": 247
+      },
+      {
+        "title": "Lord Huron The Night We Met",
+        "duration": 208
+      },
+      {
+        "title": "Junko Ohashi Telephone Number",
+        "duration": 239
+      },
+      {
+        "title": "Anri Remember Summer Days",
+        "duration": 295
+      },
+      {
+        "title": "Tatsuro Yamashita Sparkle",
+        "duration": 256
+      },
+      {
+        "title": "Nesaua Stay By Me",
+        "duration": 217
+      },
+      {
+        "title": "Flyday Chinatown - Yasuha",
+        "duration": 209
+      },
+      {
+        "title": "Windy Summer - Anri",
+        "duration": 255
+      },
+      {
+        "title": "Dress Down - Kaoru Akimoto",
+        "duration": 269
+      },
+      {
+        "title": "Fantasy - Meiko Nakahara",
+        "duration": 263
+      },
+      {
+        "title": "Last Summer Whisper Anri",
+        "duration": 299
+      },
+      {
+        "title": "Midnight Joke Takako Mamiya",
+        "duration": 292
+      },
+      {
+        "title": "I Can't Stop the Loneliness Anri",
+        "duration": 270
+      },
+      {
+        "title": "Just a Joke Yurie Kokubu",
+        "duration": 189
+      },
+      {
+        "title": "Remember Me TUBE",
+        "duration": 318
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "02 - Tokyo After Dark",
+    "kind": "disc",
+    "capturedAt": "2026-12-27",
+    "source": "02 - Tokyo After Dark - Disc Tracklist.txt",
+    "tracks": [
+      {
+        "title": "Taeko Onuki - 4.00 A.M.",
+        "duration": 336
+      },
+      {
+        "title": "Takako Mamiya - Love Trip",
+        "duration": 240
+      },
+      {
+        "title": "Junko Yagami - Tasogare no Bay City",
+        "duration": 250
+      },
+      {
+        "title": "Anri - Good Bye Boogie Dance",
+        "duration": 270
+      },
+      {
+        "title": "Tatsuro Yamashita - Ride on Time",
+        "duration": 263
+      },
+      {
+        "title": "Meiko Nakahara - Dance in the Memories",
+        "duration": 260
+      },
+      {
+        "title": "Anri - Shyness Boy",
+        "duration": 196
+      },
+      {
+        "title": "1986 Omega Tribe - Kimi wa 1000% - Unknown Artist",
+        "duration": 280
+      },
+      {
+        "title": "Anri - Driving My Love - Unknown Artist",
+        "duration": 291
+      },
+      {
+        "title": "Cindy - Angel Touch - Unknown Artist",
+        "duration": 361
+      },
+      {
+        "title": "SEXY ROBOT (2025 Remaster) - Hitomi Tohyama",
+        "duration": 241
+      },
+      {
+        "title": "Junko Ohashi - Dancin' - Unknown Artist",
+        "duration": 266
+      },
+      {
+        "title": "Kingo Hamada - Midnight Cruisin' - Unknown Artist",
+        "duration": 283
+      },
+      {
+        "title": "Kiyotaka Sugiyama & Omega Tribe - Summer Suspicion (Official Video) - Unknown Artist",
+        "duration": 284
+      },
+      {
+        "title": "First Light (2018 Remaster) - Makoto Matsushita",
+        "duration": 273
+      },
+      {
+        "title": "Yume no Tsuzuki - LILO san",
+        "duration": 325
+      },
+      {
+        "title": "Miki Matsubara - Neat na Gogo 3-ji - Unknown Artist",
+        "duration": 247
+      },
+      {
+        "title": "Midnight Driver - The Shuffler",
+        "duration": 483
+      },
+      {
+        "title": "Adventure (2022 Remaster) - Momoko Kikuchi",
+        "duration": 281
+      },
+      {
+        "title": "S. Kiyotaka & Omega Tribe - Futari no Natsu Monogatari (Never Ending Summer) - Unknown Artist",
+        "duration": 241
+      },
+      {
+        "title": "Tokai - PANAM, crownrecord",
+        "duration": 310
+      },
+      {
+        "title": "Chinese Restaurant - ｺﾝﾊﾟｸﾄｸﾗﾌﾞ // Compact Club",
+        "duration": 234
+      },
+      {
+        "title": "I'm in Love - Doudy94",
+        "duration": 355
+      },
+      {
+        "title": "Toshiki Kadomatsu - If You Wanna Dance Tonight - Unknown Artist",
+        "duration": 286
+      },
+      {
+        "title": "Yurie Kokubu - Cosmic Love - Unknown Artist",
+        "duration": 269
+      },
+      {
+        "title": "Wanna Kiss - Hitomi Tohyama",
+        "duration": 271
+      },
+      {
+        "title": "Telephone Number - Junko Ohashi",
+        "duration": 239
+      },
+      {
+        "title": "Fantasy - Meiko Nakahara",
+        "duration": 263
+      },
+      {
+        "title": "Love Shower - Minako Yoshida",
+        "duration": 195
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "03 - Pacific Coast Drive",
+    "kind": "disc",
+    "capturedAt": "2026-12-27",
+    "source": "Pacific Coast Drive - Disc Tracklist.txt",
+    "tracks": [
+      {
+        "title": "Kingo Hamada — Machi no Dolphin",
+        "duration": 232
+      },
+      {
+        "title": "Makoto Matsushita — Love Was Really Gone",
+        "duration": 347
+      },
+      {
+        "title": "Makoto Matsushita — This Is All I Have for You",
+        "duration": 307
+      },
+      {
+        "title": "Piper — Summer Breeze",
+        "duration": 203
+      },
+      {
+        "title": "Piper — Sunshine Kiz",
+        "duration": 187
+      },
+      {
+        "title": "Taeko Onuki — Summer Connection",
+        "duration": 270
+      },
+      {
+        "title": "Tomoko Aran — Body to Body",
+        "duration": 246
+      },
+      {
+        "title": "Tomoko Aran — Slow Nights",
+        "duration": 223
+      },
+      {
+        "title": "Toshiki Kadomatsu — Airport Lady",
+        "duration": 259
+      },
+      {
+        "title": "Toshiki Kadomatsu — Sea Line",
+        "duration": 252
+      },
+      {
+        "title": "Yurie Kokubu — Weekend Love",
+        "duration": 247
+      },
+      {
+        "title": "Hiroshi Sato — Say Goodbye",
+        "duration": 206
+      },
+      {
+        "title": "Anri — Lost Love in the Rain",
+        "duration": 259
+      },
+      {
+        "title": "Hiroshi Sato — Blue and Moody Music",
+        "duration": 277
+      },
+      {
+        "title": "Hiroshi Sato — Only a Love Affair",
+        "duration": 295
+      },
+      {
+        "title": "Hitomi Tohyama — Behind You",
+        "duration": 223
+      },
+      {
+        "title": "Hitomi Tohyama — Tuxedo Connection",
+        "duration": 201
+      },
+      {
+        "title": "Junko Ohashi — I Love You So",
+        "duration": 279
+      },
+      {
+        "title": "Junko Ohashi — Sweet Love",
+        "duration": 289
+      },
+      {
+        "title": "Minako Yoshida — Town",
+        "duration": 379
+      },
+      {
+        "title": "Momoko Kikuchi — Mystical Composer",
+        "duration": 308
+      },
+      {
+        "title": "Momoko Kikuchi — Ocean Side",
+        "duration": 278
+      },
+      {
+        "title": "Piper — Angel Smile",
+        "duration": 297
+      },
+      {
+        "title": "Piper — Gentle Shower",
+        "duration": 228
+      },
+      {
+        "title": "Piper — Shine On",
+        "duration": 345
+      },
+      {
+        "title": "Taeko Onuki — Kusuri wo Takusan",
+        "duration": 249
+      },
+      {
+        "title": "Yurie Kokubu — I Got You Inside Out",
+        "duration": 242
+      },
+      {
+        "title": "Hiroshi Sato — You're My Baby",
+        "duration": 229
+      },
+      {
+        "title": "Yurie Kokubu — Refrain",
+        "duration": 261
+      },
+      {
+        "title": "Eiichi Ohtaki — Kimi wa Tennenshoku",
+        "duration": 288
+      },
+      {
+        "title": "Junko Ohashi — Crystal City",
+        "duration": 226
+      },
+      {
+        "title": "Junko Yagami — Communication",
+        "duration": 305
+      },
+      {
+        "title": "Masayoshi Takanaka — Oh! Tengo Suerte",
+        "duration": 252
+      },
+      {
+        "title": "Takako Mamiya — What a Broken Heart Can Do",
+        "duration": 252
+      },
+      {
+        "title": "Yumi Matsutoya — Chuo Freeway",
+        "duration": 219
+      },
+      {
+        "title": "Hitomi Tohyama — Love Is the Competition",
+        "duration": 228
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "04 - Neon Jazz Express",
+    "kind": "disc",
+    "capturedAt": "2026-12-27",
+    "source": "04 - Neon Jazz Express - Disc Tracklist.txt",
+    "tracks": [
+      {
+        "title": "Casiopea — Midnight Rendezvous",
+        "duration": 323
+      },
+      {
+        "title": "Hiroshi Fukumura — Hunt Up Wind",
+        "duration": 370
+      },
+      {
+        "title": "Hiroshi Suzuki — Cat",
+        "duration": 335
+      },
+      {
+        "title": "Jiro Inagaki & Soul Media — Breeze",
+        "duration": 277
+      },
+      {
+        "title": "Masayoshi Takanaka — Blue Lagoon",
+        "duration": 305
+      },
+      {
+        "title": "Masayoshi Takanaka — Brasilian Skies",
+        "duration": 353
+      },
+      {
+        "title": "Masayoshi Takanaka — Breezin'",
+        "duration": 350
+      },
+      {
+        "title": "Masayoshi Takanaka — Ready to Fly",
+        "duration": 417
+      },
+      {
+        "title": "Masayoshi Takanaka — Saudade",
+        "duration": 221
+      },
+      {
+        "title": "Ryo Kawasaki — Trinkets and Things",
+        "duration": 411
+      },
+      {
+        "title": "T-Square — Omens of Love",
+        "duration": 247
+      },
+      {
+        "title": "T-Square — Takarajima",
+        "duration": 302
+      },
+      {
+        "title": "T-Square — Truth",
+        "duration": 256
+      },
+      {
+        "title": "Casiopea — Eyes of the Mind",
+        "duration": 355
+      },
+      {
+        "title": "Casiopea — Space Road",
+        "duration": 314
+      },
+      {
+        "title": "Casiopea — Take Me",
+        "duration": 291
+      },
+      {
+        "title": "Hiroshi Sato — Shiny Lady",
+        "duration": 269
+      },
+      {
+        "title": "Hiroshima — One Wish",
+        "duration": 291
+      },
+      {
+        "title": "Masayoshi Takanaka — Early Bird",
+        "duration": 293
+      },
+      {
+        "title": "Masayoshi Takanaka — Thunder Storm",
+        "duration": 309
+      },
+      {
+        "title": "Sadao Watanabe — Morning Island",
+        "duration": 275
+      },
+      {
+        "title": "Shakatak — Night Birds",
+        "duration": 385
+      },
+      {
+        "title": "T-Square — Travelers",
+        "duration": 306
+      },
+      {
+        "title": "T-Square — Little Mermaid",
+        "duration": 265
+      },
+      {
+        "title": "Casiopea — Reflections of You",
+        "duration": 271
+      },
+      {
+        "title": "Masayoshi Takanaka — Tokyo Reggie",
+        "duration": 260
+      },
+      {
+        "title": "T-Square — In the Grid",
+        "duration": 274
+      },
+      {
+        "title": "Casiopea — Asayake",
+        "duration": 298
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "kind": "playlist",
+    "title": "05 - Yokohama Nights",
+    "source": "Studio playlist",
+    "tracks": [
+      {
+        "artist": "EPO",
+        "song": "Down Town",
+        "title": "EPO - Down Town",
+        "duration": 254.213
+      },
+      {
+        "artist": "Anri",
+        "song": "Lady Sunshine",
+        "title": "Anri - Lady Sunshine",
+        "duration": 222.133
+      },
+      {
+        "artist": "Yurie Kokubu",
+        "song": "Just Go Up",
+        "title": "Yurie Kokubu - Just Go Up",
+        "duration": 256.24
+      },
+      {
+        "artist": "S. Kiyotaka & Omega Tribe",
+        "song": "Asphalt Lady (Album Version)",
+        "title": "S. Kiyotaka & Omega Tribe - Asphalt Lady (Album Version)",
+        "duration": 311.549
+      },
+      {
+        "artist": "Miki Matsubara",
+        "song": "See-Saw Love",
+        "title": "Miki Matsubara - See-Saw Love",
+        "duration": 220.787
+      },
+      {
+        "artist": "Junko Yagami",
+        "song": "Mizuiro no Ame",
+        "title": "Junko Yagami - Mizuiro no Ame",
+        "duration": 204
+      },
+      {
+        "artist": "Taeko Onuki",
+        "song": "Jajauma Musume",
+        "title": "Taeko Onuki - Jajauma Musume",
+        "duration": 277.707
+      },
+      {
+        "artist": "Minako Yoshida",
+        "song": "Light'n Up",
+        "title": "Minako Yoshida - Light'n Up",
+        "duration": 348.24
+      },
+      {
+        "artist": "Toshiki Kadomatsu",
+        "song": "Good Times - Step Into the Light",
+        "title": "Toshiki Kadomatsu - Good Times - Step Into the Light",
+        "duration": 263.52
+      },
+      {
+        "artist": "Anri",
+        "song": "Cat's Eye (New Take)",
+        "title": "Anri - Cat's Eye (New Take)",
+        "duration": 189.307
+      },
+      {
+        "artist": "Tomoko Aran",
+        "song": "Hannya",
+        "title": "Tomoko Aran - Hannya",
+        "duration": 329.737
+      },
+      {
+        "artist": "Yellow Magic Orchestra",
+        "song": "Behind the Mask",
+        "title": "Yellow Magic Orchestra - Behind the Mask",
+        "duration": 216.973
+      },
+      {
+        "artist": "Haruomi Hosono",
+        "song": "Sports Men",
+        "title": "Haruomi Hosono - Sports Men",
+        "duration": 245.96
+      },
+      {
+        "artist": "Yukihiro Takahashi",
+        "song": "Drip Dry Eyes",
+        "title": "Yukihiro Takahashi - Drip Dry Eyes",
+        "duration": 331.04
+      },
+      {
+        "artist": "Hiroshi Sato",
+        "song": "Awakening",
+        "title": "Hiroshi Sato - Awakening",
+        "duration": 221.773
+      },
+      {
+        "artist": "T-Square",
+        "song": "Sunnyside Cruise",
+        "title": "T-Square - Sunnyside Cruise",
+        "duration": 333.96
+      },
+      {
+        "artist": "Casiopea",
+        "song": "Galactic Funk",
+        "title": "Casiopea - Galactic Funk",
+        "duration": 419.817
+      },
+      {
+        "artist": "Himiko Kikuchi",
+        "song": "Flying Beagle",
+        "title": "Himiko Kikuchi - Flying Beagle",
+        "duration": 390.12
+      },
+      {
+        "artist": "Casiopea",
+        "song": "Domino Line",
+        "title": "Casiopea - Domino Line",
+        "duration": 443.8
+      },
+      {
+        "artist": "Shakatak",
+        "song": "Invitations (Extended Mix)",
+        "title": "Shakatak - Invitations (Extended Mix)",
+        "duration": 363.573
+      },
+      {
+        "artist": "Masayoshi Takanaka",
+        "song": "Alone",
+        "title": "Masayoshi Takanaka - Alone",
+        "duration": 343.56
+      },
+      {
+        "artist": "T-Square",
+        "song": "Twilight in Upper West",
+        "title": "T-Square - Twilight in Upper West",
+        "duration": 325.307
+      },
+      {
+        "artist": "Miki Matsubara",
+        "song": "Wash",
+        "title": "Miki Matsubara - Wash",
+        "duration": 271.04
+      },
+      {
+        "artist": "Sade",
+        "song": "Kiss of Life",
+        "title": "Sade - Kiss of Life",
+        "duration": 251.333
+      },
+      {
+        "artist": "Anri",
+        "song": "I Can't Ever Change Your Love for Me",
+        "title": "Anri - I Can't Ever Change Your Love for Me",
+        "duration": 274.64
+      },
+      {
+        "artist": "Junko Ohashi",
+        "song": "Silhouette Romance",
+        "title": "Junko Ohashi - Silhouette Romance",
+        "duration": 280.907
+      },
+      {
+        "artist": "Taeko Onuki",
+        "song": "Kare to Kanojo no Sonnet",
+        "title": "Taeko Onuki - Kare to Kanojo no Sonnet",
+        "duration": 228.173
+      },
+      {
+        "artist": "Kirinji",
+        "song": "Aliens",
+        "title": "Kirinji - Aliens",
+        "duration": 364.804
+      },
+      {
+        "artist": "Fishmans",
+        "song": "Night Cruising",
+        "title": "Fishmans - Night Cruising",
+        "duration": 361.733
+      },
+      {
+        "artist": "Lamp",
+        "song": "Last Train at 25 O'Clock",
+        "title": "Lamp - Last Train at 25 O'Clock",
+        "duration": 263.84
+      }
+    ]
+  }
+]

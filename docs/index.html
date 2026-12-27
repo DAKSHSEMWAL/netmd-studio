@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetMD Studio — Local MiniDisc Suite</title>
+<meta name="description" content="Local NetMD MiniDisc recording studio with LP2/SP encoding cache, disc comparison, session recovery, safe rate-limited yt-dlp import, and Walkman MZ-N920 controls.">
+<style>
+:root{
+  font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;
+  color:#1a1917;
+  background:#f6f4ef;
+  color-scheme:light;
+  --bg:#f6f4ef;
+  --sheet:#ffffff;
+  --ink:#1a1917;
+  --muted:#6d675c;
+  --faint:#9a9386;
+  --line:#e3ddd1;
+  --line-strong:#cbc3b3;
+  --accent:#c84b31;
+  --accent-hover:#ad3d26;
+  --accent-soft:#f7e9e4;
+  --width:1100px;
+  --gutter:clamp(20px,4.5vw,52px);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre{margin:0}
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:72px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit;font-size:13.5px}
+header{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 max(var(--gutter),calc((100vw - var(--width))/2));
+  height:62px;background:#f6f4eff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:750;font-size:17px;letter-spacing:-.5px;color:var(--ink)}
+.brand span{font-weight:400;color:var(--muted)}
+.brand svg{width:20px;height:20px;color:var(--accent)}
+nav{display:flex;gap:22px;align-items:center;font-size:14px}
+nav a{color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink);text-decoration:none}
+main{width:min(var(--width),100% - 2 * var(--gutter));margin:0 auto}
+
+/* Hero */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(28px,5vw,60px);align-items:center;
+  padding:clamp(36px,6vw,70px) 0 48px;border-bottom:1px solid var(--line);
+}
+.wm-logo-top{width:110px;color:var(--ink);margin-bottom:14px;display:block}
+.wm-logo-top svg{display:block;width:100%;height:auto}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-1.4px;font-weight:760}
+.lead{margin-top:16px;font-size:16px;line-height:1.6;color:var(--muted);max-width:48ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:6px;
+  font-weight:600;font-size:14px;border:1px solid var(--line-strong);background:var(--sheet);color:var(--ink);
+  cursor:pointer;transition:background .12s,border-color .12s,color .12s;
+}
+.btn:hover{background:#efece5;text-decoration:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#faf8f4}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Hardware duo */
+.hardware-art{display:inline-flex;align-items:center;justify-content:center;max-width:100%}
+.wm-vec{position:relative;z-index:2;width:min(280px,62vw);flex:none}
+.wm-vec svg{display:block;width:100%;height:auto}
+.md-vec{position:relative;z-index:1;width:min(200px,44vw);flex:none;margin-left:-24px;transform:rotate(5deg);transition:transform .25s ease}
+.md-vec svg{display:block;width:100%;height:auto}
+.hardware-art:hover .md-vec{transform:rotate(9deg) translateX(12px)}
+@keyframes wmLcdMarquee{
+  0%,16%{transform:translateX(0)}
+  92%,100%{transform:translateX(var(--wm-scroll,0px))}
+}
+#wmLcdTrack.marquee{animation:wmLcdMarquee var(--wm-dur,8s) linear infinite}
+.wm-vec:hover #wmLcdTrack.marquee{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#wmLcdTrack.marquee{animation:none}}
+
+/* LCD interactive tester */
+.lcd-bar{
+  margin-top:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+}
+.lcd-bar input{
+  flex:1 1 180px;max-width:240px;padding:6px 10px;border:1px solid var(--line-strong);
+  border-radius:6px;background:var(--sheet);color:var(--ink);
+}
+.lcd-chip{
+  border:1px solid var(--line-strong);background:transparent;color:var(--muted);
+  border-radius:5px;padding:5px 9px;font-size:12px;cursor:pointer;font-weight:550;
+}
+.lcd-chip:hover,.lcd-chip.active{background:var(--ink);border-color:var(--ink);color:#faf8f4}
+
+/* Sections */
+section.block{padding:44px 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:8px}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.7px;font-weight:720;margin-bottom:18px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 32px}
+.feat{border-top:1px solid var(--line-strong);padding-top:14px}
+.feat h3{font-size:15.5px;font-weight:660;margin-bottom:6px}
+.feat p{font-size:13.5px;color:var(--muted);line-height:1.55}
+
+/* Catalog preview */
+.catalog{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:clamp(24px,4vw,44px);margin-top:10px}
+.vol-btn{
+  display:flex;width:100%;justify-content:space-between;align-items:baseline;text-align:left;
+  border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 8px;cursor:pointer;
+  color:var(--ink);gap:10px;
+}
+.vol-btn:hover{background:#efece4}
+.vol-btn[aria-pressed=true]{background:var(--sheet);box-shadow:inset 3px 0 0 var(--accent);font-weight:650}
+.vol-btn small{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track-row{
+  display:grid;grid-template-columns:30px minmax(0,1fr) 48px;gap:10px;align-items:baseline;
+  padding:8px 6px;border-bottom:1px solid var(--line);font-size:13.5px;
+}
+.track-row .idx{color:var(--faint);font-variant-numeric:tabular-nums;font-size:12px}
+.track-row .dur{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;font-size:12.5px}
+.track-scroll{max-height:360px;overflow:auto;scrollbar-width:thin;scrollbar-color:#cfc7b8 transparent}
+
+/* Setup */
+.note{border-left:2px solid var(--accent);padding:3px 0 3px 14px;color:var(--muted);font-size:13.5px;margin:14px 0 20px;max-width:68ch}
+pre.code{
+  background:#efece4;border-radius:7px;padding:15px 18px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.65;color:#2a2722;
+}
+footer{padding-top:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:30px}
+  .hardware-art{justify-content:flex-start}
+  .catalog{grid-template-columns:1fr}
+  nav{gap:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h18v20H3z M6 5h12v4H6z M16 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 15v2"/></svg>
+    NetMD <span>Studio</span>
+  </a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#catalog">Collection</a>
+    <a href="#setup">Quick start</a>
+    <a href="https://github.com/DAKSHSEMWAL/netmd-studio">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="wm-logo-top" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462.9 242.0" role="img" aria-label="Walkman">
+  <path fill="currentColor" fill-rule="evenodd" d="M216.8 153.9 Q215.6 153.0 213.3 151.9 Q211.1 150.9 207.6 146.9 Q204.0 142.8 201.9 137.7 Q199.9 132.6 199.4 126.0 Q198.9 119.4 198.4 119.0 Q197.9 118.6 197.4 114.4 Q196.9 110.2 194.9 106.7 Q192.9 103.2 190.4 100.7 Q187.8 98.1 185.8 97.1 Q183.8 96.1 182.2 95.5 Q180.6 95.0 175.8 95.5 Q171.1 96.1 169.1 97.1 Q167.1 98.1 163.6 101.7 Q160.0 105.2 157.4 110.8 Q154.9 116.4 154.4 125.0 Q153.9 133.6 151.9 139.7 Q149.9 145.8 144.9 150.9 Q139.8 155.9 136.6 156.4 Q133.3 157.0 132.9 157.5 Q132.6 158.0 128.9 158.0 Q125.3 158.0 124.9 157.5 Q124.6 157.0 122.8 156.9 Q121.1 156.9 119.4 155.5 Q117.8 154.1 116.9 154.0 Q116.1 153.9 113.5 150.9 Q111.0 147.8 109.0 143.2 Q106.9 138.6 106.9 137.0 Q106.9 135.4 106.4 135.0 Q105.9 134.6 105.9 129.0 Q105.9 123.4 103.9 117.8 Q101.9 112.2 98.8 109.2 Q95.8 106.1 94.2 105.5 Q92.6 105.0 88.4 105.0 Q84.3 105.0 81.7 104.0 Q79.1 102.9 77.5 101.3 Q76.0 99.8 74.0 96.3 Q72.0 92.8 71.5 88.6 Q70.9 84.4 70.4 84.0 Q69.9 83.6 69.9 80.0 Q69.9 76.4 70.4 76.0 Q70.9 75.6 71.4 71.0 Q71.9 66.4 74.0 62.3 Q76.0 58.2 79.0 54.7 Q82.1 51.1 85.2 49.5 Q88.3 48.0 91.9 47.5 Q95.6 47.0 95.9 47.5 Q96.3 48.0 98.0 48.0 Q99.8 48.1 102.8 50.7 Q105.9 53.2 108.4 59.8 Q110.9 66.4 111.4 72.5 Q111.9 78.6 114.5 83.7 Q117.0 88.8 120.2 91.4 Q123.3 94.0 127.4 94.0 Q131.6 94.0 133.2 93.5 Q134.8 92.9 137.9 90.3 Q140.9 87.8 143.4 83.3 Q145.9 78.8 146.9 75.7 Q147.9 72.6 147.9 70.0 Q147.9 67.4 148.4 67.0 Q148.9 66.6 149.4 59.5 Q149.9 52.4 151.9 47.8 Q154.0 43.2 157.6 39.2 Q161.1 35.1 164.7 33.0 Q168.3 31.0 170.8 30.0 Q173.3 29.0 179.9 29.0 Q186.6 29.0 189.7 30.6 Q192.8 32.1 195.4 34.7 Q197.9 37.2 199.9 40.7 Q201.9 44.2 203.4 54.4 Q204.9 64.6 207.4 69.7 Q210.0 74.8 212.1 76.8 Q214.1 78.9 217.7 80.5 Q221.3 82.0 227.4 82.0 Q233.6 82.0 233.9 81.5 Q234.3 81.0 236.1 81.0 Q237.8 80.9 241.3 78.9 Q244.8 76.9 248.4 72.8 Q251.9 68.8 253.4 65.8 Q254.9 62.8 255.4 59.1 Q255.9 55.4 256.4 55.0 Q256.9 54.6 256.9 47.0 Q256.9 39.4 257.4 39.0 Q257.9 38.6 257.9 36.5 Q257.9 34.4 258.9 31.3 Q260.0 28.2 262.0 24.7 Q264.0 21.2 264.9 20.5 Q265.9 19.8 265.9 19.0 Q266.0 18.2 269.1 15.1 Q272.1 12.1 273.0 12.0 Q273.8 11.9 276.0 10.0 Q278.1 8.1 283.2 6.0 Q288.3 4.0 292.5 3.5 Q296.6 3.0 297.0 2.5 Q297.3 2.0 306.0 2.5 Q314.6 3.0 319.7 5.5 Q324.8 8.1 328.4 11.6 Q331.9 15.2 333.4 18.2 Q334.9 21.2 335.9 24.3 Q336.9 27.4 336.9 29.5 Q336.9 31.6 337.4 32.0 Q337.9 32.4 337.9 40.0 Q337.9 47.6 337.4 48.0 Q336.9 48.4 336.4 52.1 Q335.9 55.8 333.9 59.8 Q331.9 63.8 325.9 69.8 Q319.8 75.9 312.2 79.0 Q304.6 82.0 302.0 82.0 Q299.3 82.0 299.0 82.5 Q298.6 83.0 294.9 83.5 Q291.1 84.1 287.1 86.1 Q283.1 88.1 281.5 90.0 Q279.8 91.9 278.4 92.6 Q277.0 93.2 276.9 94.0 Q276.9 94.8 274.9 96.5 Q273.0 98.2 270.9 102.8 Q268.9 107.4 268.9 109.5 Q268.9 111.6 268.4 112.0 Q267.9 112.4 267.9 121.0 Q267.9 129.6 267.4 130.0 Q266.9 130.4 266.9 132.5 Q266.9 134.6 265.9 137.7 Q264.9 140.8 263.4 142.5 Q262.0 144.2 261.9 145.0 Q261.9 145.8 257.4 149.9 Q252.8 153.9 248.2 155.4 Q243.6 157.0 234.4 157.0 Q225.3 157.0 224.9 156.5 Q224.6 156.0 221.3 155.4 Q218.1 154.9 216.8 153.9 Z M321.9 100.9 Q323.9 97.6 324.9 96.7 Q325.9 95.8 325.9 95.0 Q326.0 94.2 330.1 90.7 Q334.1 87.1 338.1 85.1 Q342.1 83.1 345.4 82.5 Q348.6 82.0 349.0 81.5 Q349.3 81.0 357.5 80.5 Q365.6 80.0 366.0 80.5 Q366.3 81.0 371.0 81.5 Q375.6 82.0 376.9 83.0 Q378.1 83.9 380.5 84.5 Q382.8 85.1 383.5 86.0 Q384.1 86.9 386.5 88.0 Q388.8 89.1 392.4 92.7 Q395.9 96.2 398.9 102.3 Q401.9 108.4 401.9 110.5 Q401.9 112.6 402.4 113.0 Q402.9 113.4 402.9 121.0 Q402.9 128.6 400.2 134.8 Q397.6 141.0 395.8 142.6 Q394.0 144.2 393.9 145.0 Q393.9 145.8 392.5 146.4 Q391.1 147.1 389.5 149.0 Q387.8 150.9 383.8 152.9 Q379.8 154.9 376.6 155.4 Q373.3 156.0 373.0 156.5 Q372.6 157.0 365.0 157.5 Q357.3 158.0 357.0 157.5 Q356.6 157.0 351.5 156.5 Q346.3 156.0 345.1 155.1 Q343.8 154.1 341.5 153.5 Q339.1 152.9 338.5 152.0 Q337.8 151.1 336.0 150.5 Q334.1 149.9 329.6 145.4 Q325.0 140.8 321.9 134.2 Q318.9 127.6 318.4 120.0 Q317.9 112.4 318.4 112.0 Q318.9 111.6 319.4 107.9 Q320.0 104.2 321.9 100.9 Z"/>
+  <path fill="currentColor" fill-rule="evenodd" d="M62.6 239.0 Q48.6 239.0 35.4 238.9 Q22.1 238.9 20.6 237.4 Q19.0 235.8 17.9 233.0 Q16.9 230.2 15.9 229.5 Q15.0 228.8 13.9 226.0 Q12.9 223.2 11.9 222.5 Q11.0 221.8 9.9 219.0 Q8.9 216.2 8.0 215.5 Q7.0 214.8 6.0 212.0 Q4.9 209.2 4.0 208.5 Q3.0 207.8 2.5 205.5 Q2.0 203.2 7.8 203.1 Q13.6 203.0 14.7 203.6 Q15.8 204.1 17.4 207.4 Q19.0 210.8 19.9 211.5 Q20.9 212.2 22.4 216.0 Q24.0 219.8 24.9 220.5 Q25.9 221.2 27.4 225.0 Q29.0 228.8 31.1 230.9 Q33.3 233.0 37.5 233.0 Q41.6 233.0 42.2 232.4 Q42.9 231.8 42.9 219.1 Q42.9 206.4 44.0 204.8 Q45.1 203.1 49.9 203.1 Q54.6 203.0 55.8 204.6 Q56.9 206.2 56.9 218.9 Q56.9 231.6 57.6 232.3 Q58.3 233.0 62.4 233.0 Q66.6 233.0 68.2 231.4 Q69.9 229.8 71.5 226.0 Q73.0 222.2 74.0 221.5 Q74.9 220.8 76.5 217.0 Q78.0 213.2 79.0 212.5 Q79.9 211.8 80.9 209.7 Q81.9 207.6 82.0 206.9 Q82.0 206.2 84.2 204.6 Q86.3 203.0 98.4 203.0 Q110.6 203.0 111.7 203.6 Q112.8 204.1 114.8 206.1 Q116.9 208.2 119.0 213.0 Q121.0 217.8 122.0 218.5 Q122.9 219.2 124.5 223.0 Q126.0 226.8 127.0 227.5 Q127.9 228.2 129.9 232.2 Q131.9 236.2 131.9 237.5 Q131.9 238.8 112.0 238.9 Q92.1 238.9 92.0 237.1 Q92.0 235.2 93.0 234.1 Q94.1 233.1 103.3 233.1 Q112.6 233.0 113.2 232.3 Q113.9 231.6 113.9 230.4 Q113.9 229.2 112.0 226.5 Q110.0 223.8 107.0 217.5 Q103.9 211.2 102.3 210.1 Q100.8 209.1 99.0 209.1 Q97.3 209.0 95.2 210.6 Q93.0 212.2 89.5 219.5 Q85.9 226.8 85.0 227.5 Q84.0 228.2 82.5 232.0 Q80.9 235.8 79.8 236.9 Q78.8 237.9 77.7 238.4 Q76.6 239.0 62.6 239.0 Z M148.9 204.5 Q149.3 206.0 149.6 218.8 Q149.9 231.6 150.5 232.2 Q151.1 232.9 165.3 232.9 Q179.6 233.0 180.2 233.7 Q180.9 234.4 180.9 236.6 Q180.9 238.8 179.2 239.4 Q177.6 240.0 177.1 239.5 Q176.6 239.0 171.1 239.0 Q165.6 239.0 151.4 239.0 Q137.3 239.0 136.7 237.9 Q136.0 236.8 136.0 220.5 Q136.0 204.2 136.7 203.6 Q137.3 203.0 142.9 203.0 Q148.6 203.0 148.9 204.5 Z M271.0 209.5 Q270.6 210.0 269.3 211.1 Q268.0 212.2 262.4 224.5 Q256.9 236.8 255.8 237.9 Q254.6 239.0 241.9 239.0 Q229.3 239.0 224.6 234.6 Q219.8 230.1 218.9 230.0 Q218.1 229.9 215.3 227.4 Q212.6 225.0 206.3 225.1 Q200.1 225.1 199.5 226.2 Q198.9 227.4 198.9 232.5 Q198.9 237.6 197.4 238.8 Q195.8 239.9 195.2 239.4 Q194.6 239.0 190.9 239.0 Q187.3 239.0 186.6 238.3 Q185.9 237.6 185.9 221.0 Q185.9 204.4 186.6 203.7 Q187.3 203.0 192.4 203.0 Q197.6 203.0 198.2 203.6 Q198.9 204.2 198.9 210.4 Q198.9 216.6 199.6 217.3 Q200.3 218.0 206.4 218.0 Q212.6 218.0 213.7 217.4 Q214.8 216.9 221.9 210.0 Q229.1 203.1 235.4 203.1 Q241.8 203.1 241.9 204.4 Q241.9 205.8 234.4 213.1 Q226.9 220.4 226.9 221.6 Q227.0 222.8 230.1 225.9 Q233.1 228.9 233.9 229.0 Q234.8 229.1 237.6 231.6 Q240.3 234.0 241.9 234.0 Q243.6 234.0 244.2 233.4 Q244.9 232.8 250.9 220.0 Q257.0 207.2 259.6 205.1 Q262.3 203.0 286.1 203.1 Q309.8 203.1 312.4 205.6 Q314.9 208.2 319.9 219.5 Q325.0 230.8 326.6 232.4 Q328.3 234.0 330.1 232.4 Q331.9 230.8 337.9 219.0 Q344.0 207.2 345.6 205.6 Q347.1 204.1 348.2 203.6 Q349.3 203.0 362.0 203.0 Q374.6 203.0 376.8 205.1 Q378.9 207.2 379.9 210.0 Q381.0 212.8 381.9 213.5 Q382.9 214.2 386.1 220.6 Q389.3 227.0 390.6 229.4 Q392.0 231.8 393.4 232.9 Q394.8 233.9 396.4 231.9 Q397.9 229.8 397.9 228.5 Q398.0 227.2 399.9 224.0 Q401.9 220.8 401.9 219.5 Q402.0 218.2 403.9 215.0 Q405.9 211.8 406.4 209.5 Q407.0 207.2 409.1 205.1 Q411.1 203.1 427.4 203.1 Q443.6 203.0 445.2 204.1 Q446.9 205.2 449.4 210.2 Q451.9 215.2 451.9 216.5 Q452.0 217.8 456.4 226.5 Q460.9 235.2 460.9 236.9 Q460.9 238.6 455.0 238.8 Q449.1 238.9 447.1 235.9 Q445.0 232.8 444.9 231.5 Q444.9 230.2 442.9 227.0 Q441.0 223.8 440.9 222.5 Q440.9 221.2 438.4 216.2 Q435.9 211.2 434.2 210.1 Q432.6 209.0 427.5 209.0 Q422.3 209.0 421.1 209.6 Q420.0 210.2 417.5 215.2 Q415.0 220.2 414.9 221.5 Q414.9 222.8 412.9 226.0 Q411.0 229.2 410.9 230.5 Q410.9 231.8 408.4 235.4 Q405.8 238.9 381.1 238.9 Q356.3 239.0 355.6 238.1 Q355.0 237.2 356.1 235.6 Q357.1 234.1 358.2 233.6 Q359.3 233.0 368.1 232.8 Q376.9 232.6 376.9 230.9 Q376.9 229.2 375.9 228.5 Q375.0 227.8 370.9 219.5 Q366.9 211.2 365.2 210.1 Q363.6 209.0 361.5 209.0 Q359.3 209.0 358.2 209.6 Q357.1 210.1 357.0 210.9 Q356.9 211.8 355.9 212.5 Q355.0 213.2 349.4 224.0 Q343.9 234.8 341.9 236.9 Q339.8 238.9 328.6 238.9 Q317.3 239.0 316.1 238.4 Q315.0 237.8 308.4 224.0 Q301.9 210.2 300.8 209.6 Q299.6 209.0 297.0 209.0 Q294.3 209.0 293.6 209.7 Q292.9 210.4 292.9 223.6 Q292.9 236.8 291.8 237.9 Q290.6 239.0 286.0 239.0 Q281.3 239.0 280.1 237.8 Q278.9 236.6 278.9 223.9 Q278.9 211.2 277.8 210.1 Q276.6 209.0 274.0 209.0 Q271.3 209.0 271.0 209.5 Z"/>
+</svg>
+</span>
+      <h1>A calm, local studio for real MiniDiscs.</h1>
+      <p class="lead">
+        Organize playlists, import audio gently with paced <code>yt-dlp</code> downloads,
+        encode LP2 locally with <code>atracdenc</code>, compare against discs, recover
+        interrupted sessions, and control your Sony NetMD Walkman over USB.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/DAKSHSEMWAL/netmd-studio">View on GitHub</a>
+        <a class="btn" href="#setup">Run locally</a>
+      </div>
+      <div class="lcd-bar">
+        <span>Try the LCD marquee:</span>
+        <input id="lcdInput" type="text" maxlength="48" value="05 - Yokohama Nights" aria-label="Test Walkman LCD marquee text">
+        <button class="lcd-chip" data-title="01 - Neon Beginnings" data-trk="32 TRK · 04:12">Vol. 01</button>
+        <button class="lcd-chip" data-title="03 - Pacific Coast Drive" data-trk="36 TRK · 08:40">Vol. 03</button>
+        <button class="lcd-chip active" data-title="05 - Yokohama Nights" data-trk="30 TRK · 12:30">Vol. 05</button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center">
+      <div class="hardware-art" aria-label="Sony NetMD Walkman MZ-N920 and 80-minute Recordable MiniDisc">
+        <div class="wm-vec"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 296" role="img" aria-label="Sony NetMD Walkman MZ-N920">
+  <defs>
+    <linearGradient id="wmBody" x1="0" y1="0" x2="0.14" y2="1">
+      <stop offset="0%" stop-color="#ecebe8"/>
+      <stop offset="14%" stop-color="#dcdad5"/>
+      <stop offset="56%" stop-color="#c9c6c0"/>
+      <stop offset="88%" stop-color="#b9b5ae"/>
+      <stop offset="100%" stop-color="#a8a49d"/>
+    </linearGradient>
+    <linearGradient id="wmBand" x1="0" y1="0" x2="1" y2="0.15">
+      <stop offset="0%" stop-color="#c4c6c7"/>
+      <stop offset="28%" stop-color="#e5e6e4"/>
+      <stop offset="64%" stop-color="#cfd1d1"/>
+      <stop offset="100%" stop-color="#b2b5b6"/>
+    </linearGradient>
+    <linearGradient id="wmLcd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9aa392"/>
+      <stop offset="52%" stop-color="#a7b09f"/>
+      <stop offset="100%" stop-color="#8b9483"/>
+    </linearGradient>
+    <linearGradient id="wmLcdGlare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="46%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="wmDialOuter" cx="42%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#f2f2f0"/>
+      <stop offset="55%" stop-color="#c8c8c5"/>
+      <stop offset="100%" stop-color="#767673"/>
+    </radialGradient>
+    <radialGradient id="wmDialInner" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#faf9f6"/>
+      <stop offset="48%" stop-color="#d2d1cd"/>
+      <stop offset="86%" stop-color="#9c9b96"/>
+      <stop offset="100%" stop-color="#b6b5b0"/>
+    </radialGradient>
+    <radialGradient id="wmBtn" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f5f4f1"/>
+      <stop offset="58%" stop-color="#b7b5b0"/>
+      <stop offset="100%" stop-color="#6a6864"/>
+    </radialGradient>
+    <linearGradient id="wmRecTrack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3c3e"/>
+      <stop offset="50%" stop-color="#6c6e70"/>
+      <stop offset="100%" stop-color="#2c2e30"/>
+    </linearGradient>
+    <linearGradient id="wmEdgeLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="wmLcdClip">
+      <rect x="55" y="62" width="102" height="32" rx="3"/>
+    </clipPath>
+    <!-- Concentric text paths centered on dial (214, 84) -->
+    <path id="wmRecTextArc" d="M170.3 120.6 A57 57 0 0 0 196.4 138.2"/>
+    <path id="wmCancelTextArc" d="M228.3 141.2 A59 59 0 0 0 253.5 127.8"/>
+    <path id="wmGroupTextArc" d="M251.9 129.2 A59 59 0 0 0 268.3 107.1"/>
+    <path id="wmChgTextArc" d="M241.2 167.7 A88 88 0 0 0 270.6 151.4"/>
+    <filter id="wmShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#1a1917" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#wmShadow)">
+    <!-- Top edge buttons -->
+    <rect x="34" y="10" width="26" height="6" rx="2.5" fill="#d0cec8" stroke="#99958e" stroke-width="0.8"/>
+    <rect x="86" y="11" width="38" height="5" rx="2" fill="#d6d4cf" stroke="#9e9a93" stroke-width="0.8"/>
+    <rect x="138" y="11" width="44" height="5" rx="2" fill="#d6d4cf" stroke="#9e9a93" stroke-width="0.8"/>
+
+    <!-- Main silver body -->
+    <rect x="12" y="14" width="296" height="266" rx="13" fill="url(#wmBody)" stroke="#8f8b84" stroke-width="1.2"/>
+    <rect x="13.5" y="15.5" width="293" height="263" rx="12" fill="none" stroke="url(#wmEdgeLight)" stroke-width="1.4"/>
+    <path d="M18 269 Q160 272 302 269" fill="none" stroke="#8a867e" stroke-width="0.9" opacity="0.55"/>
+
+    <!-- Subtle top-left orientation mark -->
+    <path d="M27 27 L33 27 L30 32.5 Z" fill="#9a968f" opacity="0.65"/>
+
+    <!-- Sweeping brushed-metal upper band wrapping continuously around dial (214, 84) at R=47 -->
+    <path d="M13 48 L183.8 48 A47 47 0 1 1 177.8 114 L13 114 Z"
+          fill="url(#wmBand)" stroke="#7f7d78" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M14 49.4 L184.5 49.4 A45.6 45.6 0 1 1 178.4 112.6 L14 112.6"
+          fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.68"/>
+    <!-- Subtle inner machined ring framing the dial -->
+    <circle cx="214" cy="84" r="41.5" fill="none" stroke="#8a8883" stroke-width="0.9" opacity="0.45"/>
+
+    <!-- MDLP mark (aligned with LCD vertical center) -->
+    <rect x="19" y="74.5" width="25" height="10" rx="1.8" fill="none" stroke="#666562" stroke-width="0.85"/>
+    <text x="31.5" y="81.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.1" font-weight="700" letter-spacing="0.2" fill="#474643">MDLP</text>
+
+    <!-- Recessed LCD screen bezel -->
+    <rect x="49" y="56" width="113" height="44" rx="7" fill="#5c5e5b" stroke="#424442" stroke-width="1"/>
+    <rect x="52" y="59" width="107" height="38" rx="5" fill="url(#wmLcd)" stroke="#62695e" stroke-width="0.8"/>
+    <rect x="52" y="59" width="107" height="38" rx="5" fill="url(#wmLcdGlare)"/>
+
+    <!-- LCD readout (clipped inside glass; marquee scrolls long disc titles) -->
+    <g clip-path="url(#wmLcdClip)">
+      <text id="wmLcdTop" x="58" y="71.5" font-family="Consolas, ui-monospace, monospace" font-size="7.2" font-weight="700" letter-spacing="0.7" fill="#3a4236" opacity="0.9">NET MD · LP2</text>
+      <g id="wmLcdTrack">
+        <text id="wmLcdMain" x="58" y="88.5" font-family="Consolas, ui-monospace, monospace" font-size="11.2" font-weight="700" letter-spacing="0.5" fill="#2b3228">NO DISC</text>
+        <text id="wmLcdMainCopy" x="58" y="88.5" font-family="Consolas, ui-monospace, monospace" font-size="11.2" font-weight="700" letter-spacing="0.5" fill="#2b3228" hidden></text>
+      </g>
+    </g>
+
+    <!-- Circular control dial centered at (214, 84) -->
+    <circle cx="214" cy="84" r="39.5" fill="#6d6e6c"/>
+    <circle cx="214" cy="84" r="38" fill="url(#wmDialOuter)" stroke="#5b5c5a" stroke-width="1"/>
+    <circle cx="214" cy="84" r="30.5" fill="#50504d"/>
+    <circle cx="214" cy="84" r="28.5" fill="url(#wmDialInner)" stroke="#8c8b86" stroke-width="0.8"/>
+    <!-- Tiny upper-left pinhole indicator (matches real MZ-N920) -->
+    <circle cx="192" cy="59" r="2.2" fill="#2b2c2a"/>
+    <!-- Subtle cardinal ticks on outer ring -->
+    <g stroke="#565551" stroke-width="1.2" opacity="0.65">
+      <line x1="214" y1="48" x2="214" y2="52.5"/>
+      <line x1="214" y1="115.5" x2="214" y2="120"/>
+      <line x1="178" y1="84" x2="182.5" y2="84"/>
+      <line x1="245.5" y1="84" x2="250" y2="84"/>
+    </g>
+    <!-- Dial labels & transport arrows -->
+    <text x="214" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#3f3e3b">VOL +</text>
+    <text x="214" y="105.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#3f3e3b">VOL −</text>
+    <g fill="#4a4945">
+      <polygon points="191.5,84 197,80.8 197,87.2"/>
+      <polygon points="197,84 202.5,80.8 202.5,87.2"/>
+      <polygon points="210.5,80.2 218.5,84 210.5,87.8"/>
+      <polygon points="225.5,80.8 231,84 225.5,87.2"/>
+      <polygon points="231,80.8 236.5,84 231,87.2"/>
+    </g>
+    <line x1="189" y1="84" x2="239" y2="84" stroke="#7d7c77" stroke-width="0.6" opacity="0.32"/>
+
+    <!-- MENU, ENTER rocker arrows hugging right edge -->
+    <text x="282" y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" letter-spacing="0.15" fill="#52504b">MENU,</text>
+    <text x="282" y="77.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" letter-spacing="0.15" fill="#52504b">ENTER</text>
+    <path d="M294 42 Q299 54 300 66" fill="none" stroke="#6d6a64" stroke-width="1.4" stroke-linecap="round"/>
+    <polygon points="292.5,39 297.2,44.2 292.2,45.5" fill="#6d6a64"/>
+    <path d="M300 79 Q299 91 294 103" fill="none" stroke="#6d6a64" stroke-width="1.4" stroke-linecap="round"/>
+    <polygon points="292.5,106 297.2,100.8 292.2,99.5" fill="#6d6a64"/>
+    <polygon points="294.5,72.5 299.5,69.5 299.5,75.5" fill="#6d6a64"/>
+
+    <!-- Curved REC switch concentric with control dial (214, 84) at R=72 -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M156.5 127.3 A72 72 0 0 0 189.4 151.7" stroke="#f2f0eb" stroke-width="20" opacity="0.78"/>
+      <path d="M156.5 127.3 A72 72 0 0 0 189.4 151.7" stroke="#a6a29b" stroke-width="18" opacity="0.65"/>
+      <path d="M156.5 127.3 A72 72 0 0 0 189.4 151.7" stroke="#3a3c3e" stroke-width="13.8"/>
+      <path d="M156.5 127.3 A72 72 0 0 0 189.4 151.7" stroke="url(#wmRecTrack)" stroke-width="12"/>
+      <!-- Chrome slider knob positioned mid-slot matching photo -->
+      <path d="M163.1 134.9 A72 72 0 0 0 176.9 145.7" stroke="#535452" stroke-width="11"/>
+      <path d="M163.1 134.9 A72 72 0 0 0 176.9 145.7" stroke="#d9d8d3" stroke-width="9"/>
+      <path d="M163.5 134.2 A72 72 0 0 0 176.6 144.3" stroke="#faf9f5" stroke-width="2.4" opacity="0.82"/>
+      <path d="M167.7 139.2 A72 72 0 0 0 171.7 142.2" stroke="#454748" stroke-width="4.2"/>
+    </g>
+    <!-- Concentric red REC indicator along dial curvature (R=57) -->
+    <text font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" letter-spacing="0.4" fill="#c84b31">
+      <textPath href="#wmRecTextArc" startOffset="6%">REC</textPath>
+    </text>
+    <path d="M185.5 133.4 A57 57 0 0 0 193.6 137.2" fill="none" stroke="#c84b31" stroke-width="1.2" stroke-linecap="round"/>
+    <polygon points="191.8,138.6 196.1,138.1 193.5,134.6" fill="#c84b31"/>
+
+    <!-- Three concentric round buttons (R=73 from dial center 214, 84) -->
+    <!-- Leftmost: PAUSE (II) at 87° -->
+    <circle cx="217.8" cy="156.9" r="10.2" fill="#686662" opacity="0.45"/>
+    <circle cx="217.8" cy="156.9" r="8.2" fill="url(#wmBtn)" stroke="#585652" stroke-width="0.85"/>
+    <rect x="215.5" y="153.7" width="1.6" height="6.4" rx="0.4" fill="#3a3936"/>
+    <rect x="218.5" y="153.7" width="1.6" height="6.4" rx="0.4" fill="#3a3936"/>
+
+    <!-- Middle: CANCEL / CHG (stop square) at 61° -->
+    <circle cx="249.4" cy="147.8" r="10.2" fill="#686662" opacity="0.42"/>
+    <circle cx="249.4" cy="147.8" r="8.0" fill="url(#wmBtn)" stroke="#585652" stroke-width="0.85"/>
+    <rect x="246.7" y="145.1" width="5.4" height="5.4" rx="0.6" fill="none" stroke="#3f3e3a" stroke-width="1"/>
+    <text font-family="Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="700" letter-spacing="0.3" fill="#4f4c47">
+      <textPath href="#wmCancelTextArc" startOffset="50%" text-anchor="middle">CANCEL</textPath>
+    </text>
+    <text font-family="Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="700" letter-spacing="0.3" fill="#4f4c47">
+      <textPath href="#wmChgTextArc" startOffset="50%" text-anchor="middle">CHG</textPath>
+    </text>
+
+    <!-- Rightmost: GROUP at 37° -->
+    <circle cx="272.3" cy="127.9" r="9.8" fill="#686662" opacity="0.4"/>
+    <circle cx="272.3" cy="127.9" r="7.7" fill="url(#wmBtn)" stroke="#585652" stroke-width="0.85"/>
+    <text font-family="Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="700" letter-spacing="0.3" fill="#4f4c47">
+      <textPath href="#wmGroupTextArc" startOffset="50%" text-anchor="middle">GROUP</textPath>
+    </text>
+
+    <!-- Embossed SONY wordmark (left edge aligned with LCD/MDLP) -->
+    <text x="26" y="162" font-family="Georgia, Times New Roman, serif" font-size="20.5" font-weight="700" letter-spacing="3.2" fill="#faf9f6" opacity="0.9">SONY</text>
+    <text x="26" y="163" font-family="Georgia, Times New Roman, serif" font-size="20.5" font-weight="700" letter-spacing="3.2" fill="#77736c" opacity="0.58">SONY</text>
+
+    <!-- Bottom-left NetMD badge + NET MD WALKMAN MZ-N920 (aligned with WALKMAN baseline) -->
+    <rect x="26" y="246" width="38" height="12" rx="2.2" fill="none" stroke="#66635d" stroke-width="0.95"/>
+    <text x="45" y="254.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.3" font-weight="700" letter-spacing="0.2" fill="#4f4d48">NetMD</text>
+    <text x="70" y="254.8" font-family="Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="600" letter-spacing="0.35" fill="#68645c">NET MD WALKMAN MZ-N920</text>
+
+    <!-- Official traced Walkman W. logo + wordmark (embossed, baseline y=256) -->
+    <g transform="translate(208 214) scale(0.175)">
+      <g fill="#faf9f5" opacity="0.82" transform="translate(-4 -4)">
+        <path fill-rule="evenodd" d="M216.8 153.9 Q215.6 153.0 213.3 151.9 Q211.1 150.9 207.6 146.9 Q204.0 142.8 201.9 137.7 Q199.9 132.6 199.4 126.0 Q198.9 119.4 198.4 119.0 Q197.9 118.6 197.4 114.4 Q196.9 110.2 194.9 106.7 Q192.9 103.2 190.4 100.7 Q187.8 98.1 185.8 97.1 Q183.8 96.1 182.2 95.5 Q180.6 95.0 175.8 95.5 Q171.1 96.1 169.1 97.1 Q167.1 98.1 163.6 101.7 Q160.0 105.2 157.4 110.8 Q154.9 116.4 154.4 125.0 Q153.9 133.6 151.9 139.7 Q149.9 145.8 144.9 150.9 Q139.8 155.9 136.6 156.4 Q133.3 157.0 132.9 157.5 Q132.6 158.0 128.9 158.0 Q125.3 158.0 124.9 157.5 Q124.6 157.0 122.8 156.9 Q121.1 156.9 119.4 155.5 Q117.8 154.1 116.9 154.0 Q116.1 153.9 113.5 150.9 Q111.0 147.8 109.0 143.2 Q106.9 138.6 106.9 137.0 Q106.9 135.4 106.4 135.0 Q105.9 134.6 105.9 129.0 Q105.9 123.4 103.9 117.8 Q101.9 112.2 98.8 109.2 Q95.8 106.1 94.2 105.5 Q92.6 105.0 88.4 105.0 Q84.3 105.0 81.7 104.0 Q79.1 102.9 77.5 101.3 Q76.0 99.8 74.0 96.3 Q72.0 92.8 71.5 88.6 Q70.9 84.4 70.4 84.0 Q69.9 83.6 69.9 80.0 Q69.9 76.4 70.4 76.0 Q70.9 75.6 71.4 71.0 Q71.9 66.4 74.0 62.3 Q76.0 58.2 79.0 54.7 Q82.1 51.1 85.2 49.5 Q88.3 48.0 91.9 47.5 Q95.6 47.0 95.9 47.5 Q96.3 48.0 98.0 48.0 Q99.8 48.1 102.8 50.7 Q105.9 53.2 108.4 59.8 Q110.9 66.4 111.4 72.5 Q111.9 78.6 114.5 83.7 Q117.0 88.8 120.2 91.4 Q123.3 94.0 127.4 94.0 Q131.6 94.0 133.2 93.5 Q134.8 92.9 137.9 90.3 Q140.9 87.8 143.4 83.3 Q145.9 78.8 146.9 75.7 Q147.9 72.6 147.9 70.0 Q147.9 67.4 148.4 67.0 Q148.9 66.6 149.4 59.5 Q149.9 52.4 151.9 47.8 Q154.0 43.2 157.6 39.2 Q161.1 35.1 164.7 33.0 Q168.3 31.0 170.8 30.0 Q173.3 29.0 179.9 29.0 Q186.6 29.0 189.7 30.6 Q192.8 32.1 195.4 34.7 Q197.9 37.2 199.9 40.7 Q201.9 44.2 203.4 54.4 Q204.9 64.6 207.4 69.7 Q210.0 74.8 212.1 76.8 Q214.1 78.9 217.7 80.5 Q221.3 82.0 227.4 82.0 Q233.6 82.0 233.9 81.5 Q234.3 81.0 236.1 81.0 Q237.8 80.9 241.3 78.9 Q244.8 76.9 248.4 72.8 Q251.9 68.8 253.4 65.8 Q254.9 62.8 255.4 59.1 Q255.9 55.4 256.4 55.0 Q256.9 54.6 256.9 47.0 Q256.9 39.4 257.4 39.0 Q257.9 38.6 257.9 36.5 Q257.9 34.4 258.9 31.3 Q260.0 28.2 262.0 24.7 Q264.0 21.2 264.9 20.5 Q265.9 19.8 265.9 19.0 Q266.0 18.2 269.1 15.1 Q272.1 12.1 273.0 12.0 Q273.8 11.9 276.0 10.0 Q278.1 8.1 283.2 6.0 Q288.3 4.0 292.5 3.5 Q296.6 3.0 297.0 2.5 Q297.3 2.0 306.0 2.5 Q314.6 3.0 319.7 5.5 Q324.8 8.1 328.4 11.6 Q331.9 15.2 333.4 18.2 Q334.9 21.2 335.9 24.3 Q336.9 27.4 336.9 29.5 Q336.9 31.6 337.4 32.0 Q337.9 32.4 337.9 40.0 Q337.9 47.6 337.4 48.0 Q336.9 48.4 336.4 52.1 Q335.9 55.8 333.9 59.8 Q331.9 63.8 325.9 69.8 Q319.8 75.9 312.2 79.0 Q304.6 82.0 302.0 82.0 Q299.3 82.0 299.0 82.5 Q298.6 83.0 294.9 83.5 Q291.1 84.1 287.1 86.1 Q283.1 88.1 281.5 90.0 Q279.8 91.9 278.4 92.6 Q277.0 93.2 276.9 94.0 Q276.9 94.8 274.9 96.5 Q273.0 98.2 270.9 102.8 Q268.9 107.4 268.9 109.5 Q268.9 111.6 268.4 112.0 Q267.9 112.4 267.9 121.0 Q267.9 129.6 267.4 130.0 Q266.9 130.4 266.9 132.5 Q266.9 134.6 265.9 137.7 Q264.9 140.8 263.4 142.5 Q262.0 144.2 261.9 145.0 Q261.9 145.8 257.4 149.9 Q252.8 153.9 248.2 155.4 Q243.6 157.0 234.4 157.0 Q225.3 157.0 224.9 156.5 Q224.6 156.0 221.3 155.4 Q218.1 154.9 216.8 153.9 Z M321.9 100.9 Q323.9 97.6 324.9 96.7 Q325.9 95.8 325.9 95.0 Q326.0 94.2 330.1 90.7 Q334.1 87.1 338.1 85.1 Q342.1 83.1 345.4 82.5 Q348.6 82.0 349.0 81.5 Q349.3 81.0 357.5 80.5 Q365.6 80.0 366.0 80.5 Q366.3 81.0 371.0 81.5 Q375.6 82.0 376.9 83.0 Q378.1 83.9 380.5 84.5 Q382.8 85.1 383.5 86.0 Q384.1 86.9 386.5 88.0 Q388.8 89.1 392.4 92.7 Q395.9 96.2 398.9 102.3 Q401.9 108.4 401.9 110.5 Q401.9 112.6 402.4 113.0 Q402.9 113.4 402.9 121.0 Q402.9 128.6 400.2 134.8 Q397.6 141.0 395.8 142.6 Q394.0 144.2 393.9 145.0 Q393.9 145.8 392.5 146.4 Q391.1 147.1 389.5 149.0 Q387.8 150.9 383.8 152.9 Q379.8 154.9 376.6 155.4 Q373.3 156.0 373.0 156.5 Q372.6 157.0 365.0 157.5 Q357.3 158.0 357.0 157.5 Q356.6 157.0 351.5 156.5 Q346.3 156.0 345.1 155.1 Q343.8 154.1 341.5 153.5 Q339.1 152.9 338.5 152.0 Q337.8 151.1 336.0 150.5 Q334.1 149.9 329.6 145.4 Q325.0 140.8 321.9 134.2 Q318.9 127.6 318.4 120.0 Q317.9 112.4 318.4 112.0 Q318.9 111.6 319.4 107.9 Q320.0 104.2 321.9 100.9 Z"/>
+        <path fill-rule="evenodd" d="M62.6 239.0 Q48.6 239.0 35.4 238.9 Q22.1 238.9 20.6 237.4 Q19.0 235.8 17.9 233.0 Q16.9 230.2 15.9 229.5 Q15.0 228.8 13.9 226.0 Q12.9 223.2 11.9 222.5 Q11.0 221.8 9.9 219.0 Q8.9 216.2 8.0 215.5 Q7.0 214.8 6.0 212.0 Q4.9 209.2 4.0 208.5 Q3.0 207.8 2.5 205.5 Q2.0 203.2 7.8 203.1 Q13.6 203.0 14.7 203.6 Q15.8 204.1 17.4 207.4 Q19.0 210.8 19.9 211.5 Q20.9 212.2 22.4 216.0 Q24.0 219.8 24.9 220.5 Q25.9 221.2 27.4 225.0 Q29.0 228.8 31.1 230.9 Q33.3 233.0 37.5 233.0 Q41.6 233.0 42.2 232.4 Q42.9 231.8 42.9 219.1 Q42.9 206.4 44.0 204.8 Q45.1 203.1 49.9 203.1 Q54.6 203.0 55.8 204.6 Q56.9 206.2 56.9 218.9 Q56.9 231.6 57.6 232.3 Q58.3 233.0 62.4 233.0 Q66.6 233.0 68.2 231.4 Q69.9 229.8 71.5 226.0 Q73.0 222.2 74.0 221.5 Q74.9 220.8 76.5 217.0 Q78.0 213.2 79.0 212.5 Q79.9 211.8 80.9 209.7 Q81.9 207.6 82.0 206.9 Q82.0 206.2 84.2 204.6 Q86.3 203.0 98.4 203.0 Q110.6 203.0 111.7 203.6 Q112.8 204.1 114.8 206.1 Q116.9 208.2 119.0 213.0 Q121.0 217.8 122.0 218.5 Q122.9 219.2 124.5 223.0 Q126.0 226.8 127.0 227.5 Q127.9 228.2 129.9 232.2 Q131.9 236.2 131.9 237.5 Q131.9 238.8 112.0 238.9 Q92.1 238.9 92.0 237.1 Q92.0 235.2 93.0 234.1 Q94.1 233.1 103.3 233.1 Q112.6 233.0 113.2 232.3 Q113.9 231.6 113.9 230.4 Q113.9 229.2 112.0 226.5 Q110.0 223.8 107.0 217.5 Q103.9 211.2 102.3 210.1 Q100.8 209.1 99.0 209.1 Q97.3 209.0 95.2 210.6 Q93.0 212.2 89.5 219.5 Q85.9 226.8 85.0 227.5 Q84.0 228.2 82.5 232.0 Q80.9 235.8 79.8 236.9 Q78.8 237.9 77.7 238.4 Q76.6 239.0 62.6 239.0 Z M148.9 204.5 Q149.3 206.0 149.6 218.8 Q149.9 231.6 150.5 232.2 Q151.1 232.9 165.3 232.9 Q179.6 233.0 180.2 233.7 Q180.9 234.4 180.9 236.6 Q180.9 238.8 179.2 239.4 Q177.6 240.0 177.1 239.5 Q176.6 239.0 171.1 239.0 Q165.6 239.0 151.4 239.0 Q137.3 239.0 136.7 237.9 Q136.0 236.8 136.0 220.5 Q136.0 204.2 136.7 203.6 Q137.3 203.0 142.9 203.0 Q148.6 203.0 148.9 204.5 Z M271.0 209.5 Q270.6 210.0 269.3 211.1 Q268.0 212.2 262.4 224.5 Q256.9 236.8 255.8 237.9 Q254.6 239.0 241.9 239.0 Q229.3 239.0 224.6 234.6 Q219.8 230.1 218.9 230.0 Q218.1 229.9 215.3 227.4 Q212.6 225.0 206.3 225.1 Q200.1 225.1 199.5 226.2 Q198.9 227.4 198.9 232.5 Q198.9 237.6 197.4 238.8 Q195.8 239.9 195.2 239.4 Q194.6 239.0 190.9 239.0 Q187.3 239.0 186.6 238.3 Q185.9 237.6 185.9 221.0 Q185.9 204.4 186.6 203.7 Q187.3 203.0 192.4 203.0 Q197.6 203.0 198.2 203.6 Q198.9 204.2 198.9 210.4 Q198.9 216.6 199.6 217.3 Q200.3 218.0 206.4 218.0 Q212.6 218.0 213.7 217.4 Q214.8 216.9 221.9 210.0 Q229.1 203.1 235.4 203.1 Q241.8 203.1 241.9 204.4 Q241.9 205.8 234.4 213.1 Q226.9 220.4 226.9 221.6 Q227.0 222.8 230.1 225.9 Q233.1 228.9 233.9 229.0 Q234.8 229.1 237.6 231.6 Q240.3 234.0 241.9 234.0 Q243.6 234.0 244.2 233.4 Q244.9 232.8 250.9 220.0 Q257.0 207.2 259.6 205.1 Q262.3 203.0 286.1 203.1 Q309.8 203.1 312.4 205.6 Q314.9 208.2 319.9 219.5 Q325.0 230.8 326.6 232.4 Q328.3 234.0 330.1 232.4 Q331.9 230.8 337.9 219.0 Q344.0 207.2 345.6 205.6 Q347.1 204.1 348.2 203.6 Q349.3 203.0 362.0 203.0 Q374.6 203.0 376.8 205.1 Q378.9 207.2 379.9 210.0 Q381.0 212.8 381.9 213.5 Q382.9 214.2 386.1 220.6 Q389.3 227.0 390.6 229.4 Q392.0 231.8 393.4 232.9 Q394.8 233.9 396.4 231.9 Q397.9 229.8 397.9 228.5 Q398.0 227.2 399.9 224.0 Q401.9 220.8 401.9 219.5 Q402.0 218.2 403.9 215.0 Q405.9 211.8 406.4 209.5 Q407.0 207.2 409.1 205.1 Q411.1 203.1 427.4 203.1 Q443.6 203.0 445.2 204.1 Q446.9 205.2 449.4 210.2 Q451.9 215.2 451.9 216.5 Q452.0 217.8 456.4 226.5 Q460.9 235.2 460.9 236.9 Q460.9 238.6 455.0 238.8 Q449.1 238.9 447.1 235.9 Q445.0 232.8 444.9 231.5 Q444.9 230.2 442.9 227.0 Q441.0 223.8 440.9 222.5 Q440.9 221.2 438.4 216.2 Q435.9 211.2 434.2 210.1 Q432.6 209.0 427.5 209.0 Q422.3 209.0 421.1 209.6 Q420.0 210.2 417.5 215.2 Q415.0 220.2 414.9 221.5 Q414.9 222.8 412.9 226.0 Q411.0 229.2 410.9 230.5 Q410.9 231.8 408.4 235.4 Q405.8 238.9 381.1 238.9 Q356.3 239.0 355.6 238.1 Q355.0 237.2 356.1 235.6 Q357.1 234.1 358.2 233.6 Q359.3 233.0 368.1 232.8 Q376.9 232.6 376.9 230.9 Q376.9 229.2 375.9 228.5 Q375.0 227.8 370.9 219.5 Q366.9 211.2 365.2 210.1 Q363.6 209.0 361.5 209.0 Q359.3 209.0 358.2 209.6 Q357.1 210.1 357.0 210.9 Q356.9 211.8 355.9 212.5 Q355.0 213.2 349.4 224.0 Q343.9 234.8 341.9 236.9 Q339.8 238.9 328.6 238.9 Q317.3 239.0 316.1 238.4 Q315.0 237.8 308.4 224.0 Q301.9 210.2 300.8 209.6 Q299.6 209.0 297.0 209.0 Q294.3 209.0 293.6 209.7 Q292.9 210.4 292.9 223.6 Q292.9 236.8 291.8 237.9 Q290.6 239.0 286.0 239.0 Q281.3 239.0 280.1 237.8 Q278.9 236.6 278.9 223.9 Q278.9 211.2 277.8 210.1 Q276.6 209.0 274.0 209.0 Q271.3 209.0 271.0 209.5 Z"/>
+      </g>
+      <g fill="#7d7971" opacity="0.62">
+        <path fill-rule="evenodd" d="M216.8 153.9 Q215.6 153.0 213.3 151.9 Q211.1 150.9 207.6 146.9 Q204.0 142.8 201.9 137.7 Q199.9 132.6 199.4 126.0 Q198.9 119.4 198.4 119.0 Q197.9 118.6 197.4 114.4 Q196.9 110.2 194.9 106.7 Q192.9 103.2 190.4 100.7 Q187.8 98.1 185.8 97.1 Q183.8 96.1 182.2 95.5 Q180.6 95.0 175.8 95.5 Q171.1 96.1 169.1 97.1 Q167.1 98.1 163.6 101.7 Q160.0 105.2 157.4 110.8 Q154.9 116.4 154.4 125.0 Q153.9 133.6 151.9 139.7 Q149.9 145.8 144.9 150.9 Q139.8 155.9 136.6 156.4 Q133.3 157.0 132.9 157.5 Q132.6 158.0 128.9 158.0 Q125.3 158.0 124.9 157.5 Q124.6 157.0 122.8 156.9 Q121.1 156.9 119.4 155.5 Q117.8 154.1 116.9 154.0 Q116.1 153.9 113.5 150.9 Q111.0 147.8 109.0 143.2 Q106.9 138.6 106.9 137.0 Q106.9 135.4 106.4 135.0 Q105.9 134.6 105.9 129.0 Q105.9 123.4 103.9 117.8 Q101.9 112.2 98.8 109.2 Q95.8 106.1 94.2 105.5 Q92.6 105.0 88.4 105.0 Q84.3 105.0 81.7 104.0 Q79.1 102.9 77.5 101.3 Q76.0 99.8 74.0 96.3 Q72.0 92.8 71.5 88.6 Q70.9 84.4 70.4 84.0 Q69.9 83.6 69.9 80.0 Q69.9 76.4 70.4 76.0 Q70.9 75.6 71.4 71.0 Q71.9 66.4 74.0 62.3 Q76.0 58.2 79.0 54.7 Q82.1 51.1 85.2 49.5 Q88.3 48.0 91.9 47.5 Q95.6 47.0 95.9 47.5 Q96.3 48.0 98.0 48.0 Q99.8 48.1 102.8 50.7 Q105.9 53.2 108.4 59.8 Q110.9 66.4 111.4 72.5 Q111.9 78.6 114.5 83.7 Q117.0 88.8 120.2 91.4 Q123.3 94.0 127.4 94.0 Q131.6 94.0 133.2 93.5 Q134.8 92.9 137.9 90.3 Q140.9 87.8 143.4 83.3 Q145.9 78.8 146.9 75.7 Q147.9 72.6 147.9 70.0 Q147.9 67.4 148.4 67.0 Q148.9 66.6 149.4 59.5 Q149.9 52.4 151.9 47.8 Q154.0 43.2 157.6 39.2 Q161.1 35.1 164.7 33.0 Q168.3 31.0 170.8 30.0 Q173.3 29.0 179.9 29.0 Q186.6 29.0 189.7 30.6 Q192.8 32.1 195.4 34.7 Q197.9 37.2 199.9 40.7 Q201.9 44.2 203.4 54.4 Q204.9 64.6 207.4 69.7 Q210.0 74.8 212.1 76.8 Q214.1 78.9 217.7 80.5 Q221.3 82.0 227.4 82.0 Q233.6 82.0 233.9 81.5 Q234.3 81.0 236.1 81.0 Q237.8 80.9 241.3 78.9 Q244.8 76.9 248.4 72.8 Q251.9 68.8 253.4 65.8 Q254.9 62.8 255.4 59.1 Q255.9 55.4 256.4 55.0 Q256.9 54.6 256.9 47.0 Q256.9 39.4 257.4 39.0 Q257.9 38.6 257.9 36.5 Q257.9 34.4 258.9 31.3 Q260.0 28.2 262.0 24.7 Q264.0 21.2 264.9 20.5 Q265.9 19.8 265.9 19.0 Q266.0 18.2 269.1 15.1 Q272.1 12.1 273.0 12.0 Q273.8 11.9 276.0 10.0 Q278.1 8.1 283.2 6.0 Q288.3 4.0 292.5 3.5 Q296.6 3.0 297.0 2.5 Q297.3 2.0 306.0 2.5 Q314.6 3.0 319.7 5.5 Q324.8 8.1 328.4 11.6 Q331.9 15.2 333.4 18.2 Q334.9 21.2 335.9 24.3 Q336.9 27.4 336.9 29.5 Q336.9 31.6 337.4 32.0 Q337.9 32.4 337.9 40.0 Q337.9 47.6 337.4 48.0 Q336.9 48.4 336.4 52.1 Q335.9 55.8 333.9 59.8 Q331.9 63.8 325.9 69.8 Q319.8 75.9 312.2 79.0 Q304.6 82.0 302.0 82.0 Q299.3 82.0 299.0 82.5 Q298.6 83.0 294.9 83.5 Q291.1 84.1 287.1 86.1 Q283.1 88.1 281.5 90.0 Q279.8 91.9 278.4 92.6 Q277.0 93.2 276.9 94.0 Q276.9 94.8 274.9 96.5 Q273.0 98.2 270.9 102.8 Q268.9 107.4 268.9 109.5 Q268.9 111.6 268.4 112.0 Q267.9 112.4 267.9 121.0 Q267.9 129.6 267.4 130.0 Q266.9 130.4 266.9 132.5 Q266.9 134.6 265.9 137.7 Q264.9 140.8 263.4 142.5 Q262.0 144.2 261.9 145.0 Q261.9 145.8 257.4 149.9 Q252.8 153.9 248.2 155.4 Q243.6 157.0 234.4 157.0 Q225.3 157.0 224.9 156.5 Q224.6 156.0 221.3 155.4 Q218.1 154.9 216.8 153.9 Z M321.9 100.9 Q323.9 97.6 324.9 96.7 Q325.9 95.8 325.9 95.0 Q326.0 94.2 330.1 90.7 Q334.1 87.1 338.1 85.1 Q342.1 83.1 345.4 82.5 Q348.6 82.0 349.0 81.5 Q349.3 81.0 357.5 80.5 Q365.6 80.0 366.0 80.5 Q366.3 81.0 371.0 81.5 Q375.6 82.0 376.9 83.0 Q378.1 83.9 380.5 84.5 Q382.8 85.1 383.5 86.0 Q384.1 86.9 386.5 88.0 Q388.8 89.1 392.4 92.7 Q395.9 96.2 398.9 102.3 Q401.9 108.4 401.9 110.5 Q401.9 112.6 402.4 113.0 Q402.9 113.4 402.9 121.0 Q402.9 128.6 400.2 134.8 Q397.6 141.0 395.8 142.6 Q394.0 144.2 393.9 145.0 Q393.9 145.8 392.5 146.4 Q391.1 147.1 389.5 149.0 Q387.8 150.9 383.8 152.9 Q379.8 154.9 376.6 155.4 Q373.3 156.0 373.0 156.5 Q372.6 157.0 365.0 157.5 Q357.3 158.0 357.0 157.5 Q356.6 157.0 351.5 156.5 Q346.3 156.0 345.1 155.1 Q343.8 154.1 341.5 153.5 Q339.1 152.9 338.5 152.0 Q337.8 151.1 336.0 150.5 Q334.1 149.9 329.6 145.4 Q325.0 140.8 321.9 134.2 Q318.9 127.6 318.4 120.0 Q317.9 112.4 318.4 112.0 Q318.9 111.6 319.4 107.9 Q320.0 104.2 321.9 100.9 Z"/>
+        <path fill-rule="evenodd" d="M62.6 239.0 Q48.6 239.0 35.4 238.9 Q22.1 238.9 20.6 237.4 Q19.0 235.8 17.9 233.0 Q16.9 230.2 15.9 229.5 Q15.0 228.8 13.9 226.0 Q12.9 223.2 11.9 222.5 Q11.0 221.8 9.9 219.0 Q8.9 216.2 8.0 215.5 Q7.0 214.8 6.0 212.0 Q4.9 209.2 4.0 208.5 Q3.0 207.8 2.5 205.5 Q2.0 203.2 7.8 203.1 Q13.6 203.0 14.7 203.6 Q15.8 204.1 17.4 207.4 Q19.0 210.8 19.9 211.5 Q20.9 212.2 22.4 216.0 Q24.0 219.8 24.9 220.5 Q25.9 221.2 27.4 225.0 Q29.0 228.8 31.1 230.9 Q33.3 233.0 37.5 233.0 Q41.6 233.0 42.2 232.4 Q42.9 231.8 42.9 219.1 Q42.9 206.4 44.0 204.8 Q45.1 203.1 49.9 203.1 Q54.6 203.0 55.8 204.6 Q56.9 206.2 56.9 218.9 Q56.9 231.6 57.6 232.3 Q58.3 233.0 62.4 233.0 Q66.6 233.0 68.2 231.4 Q69.9 229.8 71.5 226.0 Q73.0 222.2 74.0 221.5 Q74.9 220.8 76.5 217.0 Q78.0 213.2 79.0 212.5 Q79.9 211.8 80.9 209.7 Q81.9 207.6 82.0 206.9 Q82.0 206.2 84.2 204.6 Q86.3 203.0 98.4 203.0 Q110.6 203.0 111.7 203.6 Q112.8 204.1 114.8 206.1 Q116.9 208.2 119.0 213.0 Q121.0 217.8 122.0 218.5 Q122.9 219.2 124.5 223.0 Q126.0 226.8 127.0 227.5 Q127.9 228.2 129.9 232.2 Q131.9 236.2 131.9 237.5 Q131.9 238.8 112.0 238.9 Q92.1 238.9 92.0 237.1 Q92.0 235.2 93.0 234.1 Q94.1 233.1 103.3 233.1 Q112.6 233.0 113.2 232.3 Q113.9 231.6 113.9 230.4 Q113.9 229.2 112.0 226.5 Q110.0 223.8 107.0 217.5 Q103.9 211.2 102.3 210.1 Q100.8 209.1 99.0 209.1 Q97.3 209.0 95.2 210.6 Q93.0 212.2 89.5 219.5 Q85.9 226.8 85.0 227.5 Q84.0 228.2 82.5 232.0 Q80.9 235.8 79.8 236.9 Q78.8 237.9 77.7 238.4 Q76.6 239.0 62.6 239.0 Z M148.9 204.5 Q149.3 206.0 149.6 218.8 Q149.9 231.6 150.5 232.2 Q151.1 232.9 165.3 232.9 Q179.6 233.0 180.2 233.7 Q180.9 234.4 180.9 236.6 Q180.9 238.8 179.2 239.4 Q177.6 240.0 177.1 239.5 Q176.6 239.0 171.1 239.0 Q165.6 239.0 151.4 239.0 Q137.3 239.0 136.7 237.9 Q136.0 236.8 136.0 220.5 Q136.0 204.2 136.7 203.6 Q137.3 203.0 142.9 203.0 Q148.6 203.0 148.9 204.5 Z M271.0 209.5 Q270.6 210.0 269.3 211.1 Q268.0 212.2 262.4 224.5 Q256.9 236.8 255.8 237.9 Q254.6 239.0 241.9 239.0 Q229.3 239.0 224.6 234.6 Q219.8 230.1 218.9 230.0 Q218.1 229.9 215.3 227.4 Q212.6 225.0 206.3 225.1 Q200.1 225.1 199.5 226.2 Q198.9 227.4 198.9 232.5 Q198.9 237.6 197.4 238.8 Q195.8 239.9 195.2 239.4 Q194.6 239.0 190.9 239.0 Q187.3 239.0 186.6 238.3 Q185.9 237.6 185.9 221.0 Q185.9 204.4 186.6 203.7 Q187.3 203.0 192.4 203.0 Q197.6 203.0 198.2 203.6 Q198.9 204.2 198.9 210.4 Q198.9 216.6 199.6 217.3 Q200.3 218.0 206.4 218.0 Q212.6 218.0 213.7 217.4 Q214.8 216.9 221.9 210.0 Q229.1 203.1 235.4 203.1 Q241.8 203.1 241.9 204.4 Q241.9 205.8 234.4 213.1 Q226.9 220.4 226.9 221.6 Q227.0 222.8 230.1 225.9 Q233.1 228.9 233.9 229.0 Q234.8 229.1 237.6 231.6 Q240.3 234.0 241.9 234.0 Q243.6 234.0 244.2 233.4 Q244.9 232.8 250.9 220.0 Q257.0 207.2 259.6 205.1 Q262.3 203.0 286.1 203.1 Q309.8 203.1 312.4 205.6 Q314.9 208.2 319.9 219.5 Q325.0 230.8 326.6 232.4 Q328.3 234.0 330.1 232.4 Q331.9 230.8 337.9 219.0 Q344.0 207.2 345.6 205.6 Q347.1 204.1 348.2 203.6 Q349.3 203.0 362.0 203.0 Q374.6 203.0 376.8 205.1 Q378.9 207.2 379.9 210.0 Q381.0 212.8 381.9 213.5 Q382.9 214.2 386.1 220.6 Q389.3 227.0 390.6 229.4 Q392.0 231.8 393.4 232.9 Q394.8 233.9 396.4 231.9 Q397.9 229.8 397.9 228.5 Q398.0 227.2 399.9 224.0 Q401.9 220.8 401.9 219.5 Q402.0 218.2 403.9 215.0 Q405.9 211.8 406.4 209.5 Q407.0 207.2 409.1 205.1 Q411.1 203.1 427.4 203.1 Q443.6 203.0 445.2 204.1 Q446.9 205.2 449.4 210.2 Q451.9 215.2 451.9 216.5 Q452.0 217.8 456.4 226.5 Q460.9 235.2 460.9 236.9 Q460.9 238.6 455.0 238.8 Q449.1 238.9 447.1 235.9 Q445.0 232.8 444.9 231.5 Q444.9 230.2 442.9 227.0 Q441.0 223.8 440.9 222.5 Q440.9 221.2 438.4 216.2 Q435.9 211.2 434.2 210.1 Q432.6 209.0 427.5 209.0 Q422.3 209.0 421.1 209.6 Q420.0 210.2 417.5 215.2 Q415.0 220.2 414.9 221.5 Q414.9 222.8 412.9 226.0 Q411.0 229.2 410.9 230.5 Q410.9 231.8 408.4 235.4 Q405.8 238.9 381.1 238.9 Q356.3 239.0 355.6 238.1 Q355.0 237.2 356.1 235.6 Q357.1 234.1 358.2 233.6 Q359.3 233.0 368.1 232.8 Q376.9 232.6 376.9 230.9 Q376.9 229.2 375.9 228.5 Q375.0 227.8 370.9 219.5 Q366.9 211.2 365.2 210.1 Q363.6 209.0 361.5 209.0 Q359.3 209.0 358.2 209.6 Q357.1 210.1 357.0 210.9 Q356.9 211.8 355.9 212.5 Q355.0 213.2 349.4 224.0 Q343.9 234.8 341.9 236.9 Q339.8 238.9 328.6 238.9 Q317.3 239.0 316.1 238.4 Q315.0 237.8 308.4 224.0 Q301.9 210.2 300.8 209.6 Q299.6 209.0 297.0 209.0 Q294.3 209.0 293.6 209.7 Q292.9 210.4 292.9 223.6 Q292.9 236.8 291.8 237.9 Q290.6 239.0 286.0 239.0 Q281.3 239.0 280.1 237.8 Q278.9 236.6 278.9 223.9 Q278.9 211.2 277.8 210.1 Q276.6 209.0 274.0 209.0 Q271.3 209.0 271.0 209.5 Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
+</div>
+        <div class="md-vec"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 252" role="img" aria-label="Sony 80 Minute Recordable MiniDisc">
+  <defs>
+    <clipPath id="mdShellClip">
+      <rect x="10" y="10" width="244" height="232" rx="11"/>
+    </clipPath>
+    <linearGradient id="mdShell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f5f1" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#e5e2dc" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d2cdc4" stop-opacity="0.62"/>
+    </linearGradient>
+    <radialGradient id="mdDisc" cx="46%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#e7e4de"/>
+      <stop offset="28%" stop-color="#d9cbb0"/>
+      <stop offset="56%" stop-color="#c9b497"/>
+      <stop offset="82%" stop-color="#a8938b"/>
+      <stop offset="100%" stop-color="#7c757a"/>
+    </radialGradient>
+    <linearGradient id="mdIridescent" x1="0" y1="0.1" x2="1" y2="0.9">
+      <stop offset="0%" stop-color="#f4dc7a" stop-opacity="0.55"/>
+      <stop offset="24%" stop-color="#9ad0c4" stop-opacity="0.36"/>
+      <stop offset="50%" stop-color="#f0c9b8" stop-opacity="0.22"/>
+      <stop offset="76%" stop-color="#9ba4e8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#e9c87a" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="mdShutter" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#e5d9bc"/>
+      <stop offset="35%" stop-color="#d2c29d"/>
+      <stop offset="72%" stop-color="#bfb08b"/>
+      <stop offset="100%" stop-color="#d9caaa"/>
+    </linearGradient>
+    <radialGradient id="mdHub" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#f5f4f0"/>
+      <stop offset="52%" stop-color="#c6c2bb"/>
+      <stop offset="100%" stop-color="#75716c"/>
+    </radialGradient>
+    <filter id="mdShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#1a1917" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#mdShadow)">
+    <!-- Clear acrylic outer shell base -->
+    <rect x="10" y="10" width="244" height="232" rx="11" fill="#e6e2da" stroke="#aca598" stroke-width="1.2"/>
+
+    <!-- Interior optical disc + holographic wedges -->
+    <g clip-path="url(#mdShellClip)">
+      <circle cx="118" cy="126" r="102" fill="url(#mdDisc)" stroke="#9b9488" stroke-width="0.9"/>
+      <circle cx="118" cy="126" r="102" fill="url(#mdIridescent)"/>
+      <!-- Subtle crisp prismatic sheen wedges -->
+      <polygon points="118,126 14,96 42,46" fill="#d9e89a" opacity="0.34"/>
+      <polygon points="118,126 24,186 68,224" fill="#8f83d9" opacity="0.32"/>
+      <polygon points="118,126 184,34 218,74" fill="#f5e396" opacity="0.3"/>
+      <polygon points="118,126 164,218 206,184" fill="#f2d594" opacity="0.28"/>
+      <!-- Fine optical grooves -->
+      <circle cx="118" cy="126" r="96" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.35"/>
+      <circle cx="118" cy="126" r="68" fill="none" stroke="#7d7569" stroke-width="0.5" opacity="0.25"/>
+      <circle cx="118" cy="126" r="46" fill="none" stroke="#302e2c" stroke-width="5" opacity="0.35"/>
+
+      <!-- Central metallic spindle hub -->
+      <circle cx="118" cy="126" r="35" fill="url(#mdHub)" stroke="#7f7a72" stroke-width="1"/>
+      <circle cx="118" cy="126" r="24" fill="none" stroke="#5b5852" stroke-width="1.2" opacity="0.65"/>
+      <circle cx="118" cy="126" r="16" fill="#d8d4cd" stroke="#858078" stroke-width="0.9"/>
+      <circle cx="118" cy="126" r="4.8" fill="#46423d" stroke="#bdb7ad" stroke-width="1"/>
+
+      <!-- Clear acrylic shell overlay & molded internal ribs -->
+      <rect x="10" y="10" width="244" height="232" rx="11" fill="url(#mdShell)"/>
+      <!-- Left & bottom internal frame ribs -->
+      <rect x="18" y="18" width="228" height="216" rx="7" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.55"/>
+      <line x1="154" y1="14" x2="154" y2="238" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+      <line x1="156" y1="14" x2="156" y2="238" stroke="#999286" stroke-width="0.8" opacity="0.55"/>
+      <!-- Horizontal shutter slot highlight -->
+      <rect x="14" y="104" width="136" height="72" rx="4" fill="#ffffff" opacity="0.1"/>
+      <line x1="14" y1="104" x2="148" y2="104" stroke="#ffffff" stroke-width="1.1" opacity="0.65"/>
+      <line x1="14" y1="176" x2="148" y2="176" stroke="#8a847a" stroke-width="0.9" opacity="0.4"/>
+      <!-- Corner molded blocks -->
+      <rect x="16" y="218" width="12" height="14" rx="2" fill="none" stroke="#9e988d" stroke-width="0.9" opacity="0.65"/>
+      <rect x="16" y="16" width="12" height="16" rx="2" fill="none" stroke="#9e988d" stroke-width="0.9" opacity="0.65"/>
+    </g>
+
+    <!-- Shell outer rim highlight -->
+    <rect x="10" y="10" width="244" height="232" rx="11" fill="none" stroke="#9a9387" stroke-width="1.1"/>
+
+    <!-- Top center black insertion arrow -->
+    <polygon points="122,12 132,12 127,22" fill="#1d1b18"/>
+
+    <!-- Bold "80" capacity mark -->
+    <text x="160" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.8" fill="#1b1a17">80</text>
+
+    <!-- MiniDisc boxed logo -->
+    <g transform="translate(192 31)">
+      <rect x="0" y="0" width="44" height="36" rx="4" fill="none" stroke="#1b1a17" stroke-width="1.5"/>
+      <text x="22" y="14.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="-0.4" fill="#1b1a17">Mini</text>
+      <!-- Dotted track bar -->
+      <g fill="#1b1a17">
+        <rect x="8" y="17.3" width="3.2" height="2.4"/>
+        <rect x="13" y="17.3" width="3.2" height="2.4"/>
+        <rect x="18" y="17.3" width="3.2" height="2.4"/>
+        <rect x="23" y="17.3" width="3.2" height="2.4"/>
+        <rect x="28" y="17.3" width="3.2" height="2.4"/>
+        <rect x="33" y="17.3" width="3.2" height="2.4"/>
+      </g>
+      <text x="22" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="-0.4" fill="#1b1a17">Disc</text>
+    </g>
+    <text x="214" y="79" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="650" fill="#2d2b27">Recordable MD</text>
+
+    <!-- Champagne-gold brushed metal sliding shutter -->
+    <g>
+      <rect x="160" y="102" width="96" height="76" rx="4" fill="url(#mdShutter)" stroke="#9b8d70" stroke-width="1.1"/>
+      <rect x="163" y="105" width="90" height="70" rx="2.5" fill="none" stroke="#f2ead4" stroke-width="1" opacity="0.72"/>
+      <!-- Embossed SONY wordmark on shutter -->
+      <text x="208" y="145" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="14.5" font-weight="700" letter-spacing="2.4" fill="#f7f2e4" opacity="0.9">SONY</text>
+      <text x="208" y="145.9" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="14.5" font-weight="700" letter-spacing="2.4" fill="#8b7d5e" opacity="0.62">SONY</text>
+    </g>
+  </g>
+</svg>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="kicker">Highlights</div>
+    <h2>Built for real hardware, not cloud gimmicks.</h2>
+    <div class="features">
+      <div class="feat">
+        <h3>Rate-limited Fetch importer</h3>
+        <p>Integrates <code>yt-dlp</code> with pacing presets, randomized cooldowns, optional 1–3 parallel workers, archive tracking via <code>downloaded.txt</code>, official Topic/artist matching, and auto-pause on HTTP 429 or cookie locks.</p>
+      </div>
+      <div class="feat">
+        <h3>Local LP2 &amp; SP recording</h3>
+        <p>Encodes LP2 offline with open-source <code>atracdenc</code> and caches validated SHA-256 payloads across restarts. SP sends 44.1 kHz stereo PCM directly to the Walkman.</p>
+      </div>
+      <div class="feat">
+        <h3>Disc diff &amp; session recovery</h3>
+        <p>Compares your queue against the inserted disc before writing, checkpoints each acknowledged track in <code>recording-session.json</code>, and resumes safely after power loss.</p>
+      </div>
+      <div class="feat">
+        <h3>MZ-N920 deck &amp; live LCD</h3>
+        <p>Vector hardware art modeled directly after the Sony NetMD MZ-N920 and clear 80-minute MiniDisc, featuring transport controls and a scrolling LCD title marquee.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="catalog">
+    <div class="kicker">Volume catalog preview</div>
+    <h2>Five curated discs &amp; playlists.</h2>
+    <div class="catalog">
+      <div id="volList"></div>
+      <div class="track-scroll" id="trackList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="setup">
+    <div class="kicker">Quick start</div>
+    <h2>Run NetMD Studio on your PC.</h2>
+    <p class="note">GitHub Pages hosts this static preview only. USB transfers, local ATRAC3 encoding, and <code>yt-dlp</code> run entirely on your machine at <code>http://127.0.0.1:17892</code>.</p>
+    <pre class="code">git clone https://github.com/DAKSHSEMWAL/netmd-studio.git
+cd netmd-studio
+npm install
+# Ensure ffmpeg and ffprobe are on PATH (and optionally yt-dlp + atracdenc)
+npm start</pre>
+  </section>
+
+  <footer>
+    <span>NetMD Studio · MIT License</span>
+    <span><a href="https://github.com/DAKSHSEMWAL/netmd-studio">github.com/DAKSHSEMWAL/netmd-studio</a></span>
+  </footer>
+</main>
+
+<script>
+const CATALOG = [{"id":"01","title":"01 - Neon Beginnings","kind":"disc","capturedAt":"2026-12-27","source":"01 - Neon Beginnings - Disc Tracklist.txt","tracks":[{"title":"Plastic Love - Mariya Takeuchi","duration":389},{"title":"Platinum Best - Midnight Door ~Stay With Me (single version)","duration":277},{"title":"Midnight Pretenders - Tomoko Aran","duration":345},{"title":"Dreams - Fleetwood Mac","duration":263},{"title":"Tears For Fears - Everybody Wants To Rule The World","duration":290},{"title":"Daft Punk Something About Us","duration":228},{"title":"Daft Punk Instant Crush","duration":339},{"title":"Tame Impala The Less I Know The Better","duration":342},{"title":"Arctic Monkeys Do I Wanna Know","duration":265},{"title":"Beach House Space Song","duration":320},{"title":"Apocalypse - Cigarettes After Sex","duration":290},{"title":"Nightcall - Kavinsky","duration":256},{"title":"A Real Hero - College & Electric Youth","duration":267},{"title":"Midnight City - M83","duration":242},{"title":"Enjoy the Silence - Depeche Mode","duration":280},{"title":"Wicked Game - Chris Isaak","duration":245},{"title":"Fade Into You - Mazzy Star","duration":245},{"title":"Outro - M83","duration":247},{"title":"Lord Huron The Night We Met","duration":208},{"title":"Junko Ohashi Telephone Number","duration":239},{"title":"Anri Remember Summer Days","duration":295},{"title":"Tatsuro Yamashita Sparkle","duration":256},{"title":"Nesaua Stay By Me","duration":217},{"title":"Flyday Chinatown - Yasuha","duration":209},{"title":"Windy Summer - Anri","duration":255},{"title":"Dress Down - Kaoru Akimoto","duration":269},{"title":"Fantasy - Meiko Nakahara","duration":263},{"title":"Last Summer Whisper Anri","duration":299},{"title":"Midnight Joke Takako Mamiya","duration":292},{"title":"I Can't Stop the Loneliness Anri","duration":270},{"title":"Just a Joke Yurie Kokubu","duration":189},{"title":"Remember Me TUBE","duration":318}]},{"id":"02","title":"02 - Tokyo After Dark","kind":"disc","capturedAt":"2026-12-27","source":"02 - Tokyo After Dark - Disc Tracklist.txt","tracks":[{"title":"Taeko Onuki - 4.00 A.M.","duration":336},{"title":"Takako Mamiya - Love Trip","duration":240},{"title":"Junko Yagami - Tasogare no Bay City","duration":250},{"title":"Anri - Good Bye Boogie Dance","duration":270},{"title":"Tatsuro Yamashita - Ride on Time","duration":263},{"title":"Meiko Nakahara - Dance in the Memories","duration":260},{"title":"Anri - Shyness Boy","duration":196},{"title":"1986 Omega Tribe - Kimi wa 1000% - Unknown Artist","duration":280},{"title":"Anri - Driving My Love - Unknown Artist","duration":291},{"title":"Cindy - Angel Touch - Unknown Artist","duration":361},{"title":"SEXY ROBOT (2025 Remaster) - Hitomi Tohyama","duration":241},{"title":"Junko Ohashi - Dancin' - Unknown Artist","duration":266},{"title":"Kingo Hamada - Midnight Cruisin' - Unknown Artist","duration":283},{"title":"Kiyotaka Sugiyama & Omega Tribe - Summer Suspicion (Official Video) - Unknown Artist","duration":284},{"title":"First Light (2018 Remaster) - Makoto Matsushita","duration":273},{"title":"Yume no Tsuzuki - LILO san","duration":325},{"title":"Miki Matsubara - Neat na Gogo 3-ji - Unknown Artist","duration":247},{"title":"Midnight Driver - The Shuffler","duration":483},{"title":"Adventure (2022 Remaster) - Momoko Kikuchi","duration":281},{"title":"S. Kiyotaka & Omega Tribe - Futari no Natsu Monogatari (Never Ending Summer) - Unknown Artist","duration":241},{"title":"Tokai - PANAM, crownrecord","duration":310},{"title":"Chinese Restaurant - ｺﾝﾊﾟｸﾄｸﾗﾌﾞ // Compact Club","duration":234},{"title":"I'm in Love - Doudy94","duration":355},{"title":"Toshiki Kadomatsu - If You Wanna Dance Tonight - Unknown Artist","duration":286},{"title":"Yurie Kokubu - Cosmic Love - Unknown Artist","duration":269},{"title":"Wanna Kiss - Hitomi Tohyama","duration":271},{"title":"Telephone Number - Junko Ohashi","duration":239},{"title":"Fantasy - Meiko Nakahara","duration":263},{"title":"Love Shower - Minako Yoshida","duration":195}]},{"id":"03","title":"03 - Pacific Coast Drive","kind":"disc","capturedAt":"2026-12-27","source":"Pacific Coast Drive - Disc Tracklist.txt","tracks":[{"title":"Kingo Hamada — Machi no Dolphin","duration":232},{"title":"Makoto Matsushita — Love Was Really Gone","duration":347},{"title":"Makoto Matsushita — This Is All I Have for You","duration":307},{"title":"Piper — Summer Breeze","duration":203},{"title":"Piper — Sunshine Kiz","duration":187},{"title":"Taeko Onuki — Summer Connection","duration":270},{"title":"Tomoko Aran — Body to Body","duration":246},{"title":"Tomoko Aran — Slow Nights","duration":223},{"title":"Toshiki Kadomatsu — Airport Lady","duration":259},{"title":"Toshiki Kadomatsu — Sea Line","duration":252},{"title":"Yurie Kokubu — Weekend Love","duration":247},{"title":"Hiroshi Sato — Say Goodbye","duration":206},{"title":"Anri — Lost Love in the Rain","duration":259},{"title":"Hiroshi Sato — Blue and Moody Music","duration":277},{"title":"Hiroshi Sato — Only a Love Affair","duration":295},{"title":"Hitomi Tohyama — Behind You","duration":223},{"title":"Hitomi Tohyama — Tuxedo Connection","duration":201},{"title":"Junko Ohashi — I Love You So","duration":279},{"title":"Junko Ohashi — Sweet Love","duration":289},{"title":"Minako Yoshida — Town","duration":379},{"title":"Momoko Kikuchi — Mystical Composer","duration":308},{"title":"Momoko Kikuchi — Ocean Side","duration":278},{"title":"Piper — Angel Smile","duration":297},{"title":"Piper — Gentle Shower","duration":228},{"title":"Piper — Shine On","duration":345},{"title":"Taeko Onuki — Kusuri wo Takusan","duration":249},{"title":"Yurie Kokubu — I Got You Inside Out","duration":242},{"title":"Hiroshi Sato — You're My Baby","duration":229},{"title":"Yurie Kokubu — Refrain","duration":261},{"title":"Eiichi Ohtaki — Kimi wa Tennenshoku","duration":288},{"title":"Junko Ohashi — Crystal City","duration":226},{"title":"Junko Yagami — Communication","duration":305},{"title":"Masayoshi Takanaka — Oh! Tengo Suerte","duration":252},{"title":"Takako Mamiya — What a Broken Heart Can Do","duration":252},{"title":"Yumi Matsutoya — Chuo Freeway","duration":219},{"title":"Hitomi Tohyama — Love Is the Competition","duration":228}]},{"id":"04","title":"04 - Neon Jazz Express","kind":"disc","capturedAt":"2026-12-27","source":"04 - Neon Jazz Express - Disc Tracklist.txt","tracks":[{"title":"Casiopea — Midnight Rendezvous","duration":323},{"title":"Hiroshi Fukumura — Hunt Up Wind","duration":370},{"title":"Hiroshi Suzuki — Cat","duration":335},{"title":"Jiro Inagaki & Soul Media — Breeze","duration":277},{"title":"Masayoshi Takanaka — Blue Lagoon","duration":305},{"title":"Masayoshi Takanaka — Brasilian Skies","duration":353},{"title":"Masayoshi Takanaka — Breezin'","duration":350},{"title":"Masayoshi Takanaka — Ready to Fly","duration":417},{"title":"Masayoshi Takanaka — Saudade","duration":221},{"title":"Ryo Kawasaki — Trinkets and Things","duration":411},{"title":"T-Square — Omens of Love","duration":247},{"title":"T-Square — Takarajima","duration":302},{"title":"T-Square — Truth","duration":256},{"title":"Casiopea — Eyes of the Mind","duration":355},{"title":"Casiopea — Space Road","duration":314},{"title":"Casiopea — Take Me","duration":291},{"title":"Hiroshi Sato — Shiny Lady","duration":269},{"title":"Hiroshima — One Wish","duration":291},{"title":"Masayoshi Takanaka — Early Bird","duration":293},{"title":"Masayoshi Takanaka — Thunder Storm","duration":309},{"title":"Sadao Watanabe — Morning Island","duration":275},{"title":"Shakatak — Night Birds","duration":385},{"title":"T-Square — Travelers","duration":306},{"title":"T-Square — Little Mermaid","duration":265},{"title":"Casiopea — Reflections of You","duration":271},{"title":"Masayoshi Takanaka — Tokyo Reggie","duration":260},{"title":"T-Square — In the Grid","duration":274},{"title":"Casiopea — Asayake","duration":298}]},{"id":"05","kind":"playlist","title":"05 - Yokohama Nights","source":"Studio playlist","tracks":[{"artist":"EPO","song":"Down Town","title":"EPO - Down Town","duration":254.213},{"artist":"Anri","song":"Lady Sunshine","title":"Anri - Lady Sunshine","duration":222.133},{"artist":"Yurie Kokubu","song":"Just Go Up","title":"Yurie Kokubu - Just Go Up","duration":256.24},{"artist":"S. Kiyotaka & Omega Tribe","song":"Asphalt Lady (Album Version)","title":"S. Kiyotaka & Omega Tribe - Asphalt Lady (Album Version)","duration":311.549},{"artist":"Miki Matsubara","song":"See-Saw Love","title":"Miki Matsubara - See-Saw Love","duration":220.787},{"artist":"Junko Yagami","song":"Mizuiro no Ame","title":"Junko Yagami - Mizuiro no Ame","duration":204},{"artist":"Taeko Onuki","song":"Jajauma Musume","title":"Taeko Onuki - Jajauma Musume","duration":277.707},{"artist":"Minako Yoshida","song":"Light'n Up","title":"Minako Yoshida - Light'n Up","duration":348.24},{"artist":"Toshiki Kadomatsu","song":"Good Times - Step Into the Light","title":"Toshiki Kadomatsu - Good Times - Step Into the Light","duration":263.52},{"artist":"Anri","song":"Cat's Eye (New Take)","title":"Anri - Cat's Eye (New Take)","duration":189.307},{"artist":"Tomoko Aran","song":"Hannya","title":"Tomoko Aran - Hannya","duration":329.737},{"artist":"Yellow Magic Orchestra","song":"Behind the Mask","title":"Yellow Magic Orchestra - Behind the Mask","duration":216.973},{"artist":"Haruomi Hosono","song":"Sports Men","title":"Haruomi Hosono - Sports Men","duration":245.96},{"artist":"Yukihiro Takahashi","song":"Drip Dry Eyes","title":"Yukihiro Takahashi - Drip Dry Eyes","duration":331.04},{"artist":"Hiroshi Sato","song":"Awakening","title":"Hiroshi Sato - Awakening","duration":221.773},{"artist":"T-Square","song":"Sunnyside Cruise","title":"T-Square - Sunnyside Cruise","duration":333.96},{"artist":"Casiopea","song":"Galactic Funk","title":"Casiopea - Galactic Funk","duration":419.817},{"artist":"Himiko Kikuchi","song":"Flying Beagle","title":"Himiko Kikuchi - Flying Beagle","duration":390.12},{"artist":"Casiopea","song":"Domino Line","title":"Casiopea - Domino Line","duration":443.8},{"artist":"Shakatak","song":"Invitations (Extended Mix)","title":"Shakatak - Invitations (Extended Mix)","duration":363.573},{"artist":"Masayoshi Takanaka","song":"Alone","title":"Masayoshi Takanaka - Alone","duration":343.56},{"artist":"T-Square","song":"Twilight in Upper West","title":"T-Square - Twilight in Upper West","duration":325.307},{"artist":"Miki Matsubara","song":"Wash","title":"Miki Matsubara - Wash","duration":271.04},{"artist":"Sade","song":"Kiss of Life","title":"Sade - Kiss of Life","duration":251.333},{"artist":"Anri","song":"I Can't Ever Change Your Love for Me","title":"Anri - I Can't Ever Change Your Love for Me","duration":274.64},{"artist":"Junko Ohashi","song":"Silhouette Romance","title":"Junko Ohashi - Silhouette Romance","duration":280.907},{"artist":"Taeko Onuki","song":"Kare to Kanojo no Sonnet","title":"Taeko Onuki - Kare to Kanojo no Sonnet","duration":228.173},{"artist":"Kirinji","song":"Aliens","title":"Kirinji - Aliens","duration":364.804},{"artist":"Fishmans","song":"Night Cruising","title":"Fishmans - Night Cruising","duration":361.733},{"artist":"Lamp","song":"Last Train at 25 O'Clock","title":"Lamp - Last Train at 25 O'Clock","duration":263.84}]}];
+const fmt = s => {
+  if (!Number.isFinite(s)) return '—';
+  s = Math.max(0, Math.floor(s));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+};
+
+// Live interactive Walkman LCD marquee
+const lcdTop = document.getElementById('wmLcdTop');
+const lcdMain = document.getElementById('wmLcdMain');
+const lcdCopy = document.getElementById('wmLcdMainCopy');
+const lcdTrack = document.getElementById('wmLcdTrack');
+const lcdInput = document.getElementById('lcdInput');
+
+function setLcd(title, meta) {
+  const display = (title || 'UNTITLED').trim().toUpperCase();
+  if (meta) lcdTop.textContent = meta;
+  lcdTrack.classList.remove('marquee');
+  lcdMain.textContent = display;
+  lcdCopy.textContent = display;
+  lcdCopy.setAttribute('hidden', '');
+  let len = 0;
+  try { len = lcdMain.getComputedTextLength(); } catch (_) { len = 0; }
+  if (!len) len = display.length * 7.4;
+  if (len > 94) {
+    const shift = Math.ceil(len + 28);
+    lcdCopy.setAttribute('x', String(58 + shift));
+    lcdCopy.removeAttribute('hidden');
+    lcdTrack.style.setProperty('--wm-scroll', '-' + shift + 'px');
+    lcdTrack.style.setProperty('--wm-dur', Math.max(5.5, shift / 26 + 1.6).toFixed(2) + 's');
+    void lcdTrack.getBoundingClientRect();
+    lcdTrack.classList.add('marquee');
+  }
+}
+
+lcdInput.addEventListener('input', () => {
+  document.querySelectorAll('.lcd-chip').forEach(b => b.classList.remove('active'));
+  setLcd(lcdInput.value, 'NET MD · LP2');
+});
+document.querySelectorAll('.lcd-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lcd-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    lcdInput.value = btn.dataset.title;
+    setLcd(btn.dataset.title, btn.dataset.trk);
+  });
+});
+setLcd(lcdInput.value, '30 TRK · 12:30');
+
+// Read-only catalog preview
+const volList = document.getElementById('volList');
+const trackList = document.getElementById('trackList');
+let activeId = CATALOG[CATALOG.length - 1]?.id;
+
+function renderCatalog() {
+  volList.replaceChildren();
+  for (const v of CATALOG) {
+    const b = document.createElement('button');
+    b.className = 'vol-btn';
+    b.setAttribute('aria-pressed', String(v.id === activeId));
+    const t = document.createElement('span');
+    t.textContent = v.title;
+    const c = document.createElement('small');
+    c.textContent = v.tracks.length + ' tracks';
+    b.append(t, c);
+    b.onclick = () => {
+      activeId = v.id;
+      renderCatalog();
+      lcdInput.value = v.title;
+      setLcd(v.title, v.tracks.length + ' TRK · ' + (v.kind === 'disc' ? 'DISC' : 'LIST'));
+    };
+    volList.append(b);
+  }
+  const active = CATALOG.find(v => v.id === activeId) || CATALOG[0];
+  trackList.replaceChildren();
+  if (!active) return;
+  active.tracks.forEach((tr, i) => {
+    const row = document.createElement('div');
+    row.className = 'track-row';
+    const idx = document.createElement('span'); idx.className = 'idx'; idx.textContent = String(i + 1).padStart(2, '0');
+    const name = document.createElement('span'); name.textContent = tr.title;
+    const dur = document.createElement('span'); dur.className = 'dur'; dur.textContent = fmt(tr.duration);
+    row.append(idx, name, dur);
+    trackList.append(row);
+  });
+}
+renderCatalog();
+</script>
+</body>
+</html>
