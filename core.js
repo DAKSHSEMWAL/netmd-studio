@@ -31,8 +31,55 @@ function run(exe,args,timeout=600000) {
   });
 }
 function cleanTitle(s) {
-  return s.replace(/^\s*\d{1,3}[\s._-]+/,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/[—–]/g,'-').replace(/…/g,'...').replace(/[^\x20-\x7e]/g,'').trim();
+  return String(s||'')
+    .replace(/^\s*\d{1,3}[\s._-]+/,'')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[’‘]/g,"'")
+    .replace(/[—–]/g,'-')
+    .replace(/…/g,'...')
+    .replace(/[^\x20-\x7e]/g,'')
+    .replace(/\(\s*\)|\[\s*\]/g,'')
+    .replace(/\s*,\s*(?:,\s*)+/g,', ')
+    .replace(/^[\s,;|/\\-]+|[\s,;|/\\-]+$/g,'')
+    .replace(/\s*-\s*-\s*/g,' - ')
+    .replace(/\s{2,}/g,' ')
+    .trim();
 }
+function cleanArtist(raw) {
+  const parts=String(raw||'')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[’‘]/g,"'")
+    .replace(/[^\x20-\x7e,]/g,'')
+    .split(',')
+    .map(p=>p.replace(/\s+/g,' ').trim())
+    .filter(p=>/[a-z0-9]/i.test(p));
+  if(!parts.length)return '';
+  // YouTube Topic tags often append composers/lyricists; keep the primary artist.
+  return cleanTitle(parts[0]);
+}
+function catalogTitleFor(relative,duration) {
+  try{
+    const norm=s=>String(s||'').replace(/^\d+\s*[-–—]\s*/,'').trim().toLowerCase();
+    const parts=String(relative||'').split(/[\\/]+/);
+    if(parts.length<2)return '';
+    const folder=parts[parts.length-2];
+    const base=path.basename(parts[parts.length-1],path.extname(parts[parts.length-1]));
+    const numMatch=/^(\d{1,3})\s*[-._\s]/.exec(base);
+    if(!numMatch)return '';
+    const idx=Number(numMatch[1])-1;
+    const rows=require('./volume-catalog').load();
+    const vol=rows.find(v=>norm(v.title)===norm(folder));
+    if(!vol||!vol.tracks||!vol.tracks[idx])return '';
+    const entry=vol.tracks[idx];
+    if(Number.isFinite(entry.duration)&&Number.isFinite(duration)&&Math.abs(entry.duration-duration)>15)return '';
+    if(entry.song&&entry.artist)return cleanTitle(`${entry.song} - ${entry.artist}`);
+    if(entry.title)return cleanTitle(entry.title);
+  }catch(_){}
+  return '';
+}
+function hasRealText(s){return /[a-z]{2,}/i.test(s||'');}
 function safeAudio(relative) {
   if(typeof relative!=='string') throw Error('Invalid audio path');
   const file=fs.realpathSync(path.resolve(ROOT,relative));
@@ -43,11 +90,31 @@ async function probe(relative) {
   const file=safeAudio(relative);
   const data=JSON.parse(await run(ffprobe,['-v','error','-show_entries','format=duration:format_tags=artist,title','-of','json',file],30000));
   const tags=data.format.tags||{};
-  const artist=tags.artist||tags.ARTIST,title=tags.title||tags.TITLE;
-  const label=artist&&title?`${title} - ${artist}`:path.basename(file,path.extname(file));
   const duration=Number(data.format.duration);
   if(!Number.isFinite(duration)||duration<=0)throw Error('Cannot determine audio duration');
-  return {file:relative,title:cleanTitle(label),duration};
+  const rawTitle=cleanTitle(tags.title||tags.TITLE||'');
+  const rawArtist=cleanArtist(tags.artist||tags.ARTIST||'');
+  const fileBase=path.basename(file,path.extname(file));
+  const fileTitle=cleanTitle(fileBase);
+  const catalogTitle=catalogTitleFor(relative,duration);
+  let title='';
+  const hasUploaderJunk=/\bofficial\s*(?:lyric\s*|music\s*)?(?:video|audio)?\b|\b(?:19|20)\d{2}\b$/i.test(rawTitle);
+  const looksLikeFanChannel=Boolean(rawArtist)&&/\s-\s|[/]/.test(rawTitle)&&!rawTitle.toLowerCase().includes(rawArtist.toLowerCase());
+  if(catalogTitle&&(!hasRealText(rawTitle)||!hasRealText(rawArtist)||hasUploaderJunk||looksLikeFanChannel)){
+    // Use catalog English title when embedded tags lose non-ASCII characters or contain YouTube uploader junk
+    title=catalogTitle;
+  }else if(hasRealText(rawTitle)&&hasRealText(rawArtist)){
+    title=rawTitle.toLowerCase().includes(rawArtist.toLowerCase())?rawTitle:`${rawTitle} - ${rawArtist}`;
+  }else if(hasRealText(rawTitle)){
+    title=rawTitle;
+  }else if(catalogTitle){
+    title=catalogTitle;
+  }else if(hasRealText(fileTitle)){
+    title=hasRealText(rawArtist)&&!fileTitle.toLowerCase().includes(rawArtist.toLowerCase())?`${fileTitle} - ${rawArtist}`:fileTitle;
+  }else{
+    title=rawArtist||`Track ${(/^(\d{1,3})/.exec(fileBase)||[])[1]||'Untitled'}`;
+  }
+  return {file:relative,title:cleanTitle(title),duration};
 }
 function requiredSP(tracks, mode) {
   // Round each song to NetMD audio frames, with a small allocation margin.

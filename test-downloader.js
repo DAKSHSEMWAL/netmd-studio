@@ -43,8 +43,8 @@ async function main() {
 
   // 2. URL parsing, deduplication & video ID extraction
   const parsed = dl.parseUrls([
-    '# My playlist',
-    '',
+    '# My playlist — direct video links',
+    '# 01 - Never Gonna Give You Up — Rick Astley (3:33)',
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     'https://youtu.be/dQw4w9WgXcQ?si=abc',
     'https://music.youtube.com/watch?v=abcdefghijk&list=PL123',
@@ -53,6 +53,7 @@ async function main() {
   ].join('\n'));
   assert.equal(parsed.urls.length, 2);
   assert.equal(parsed.urls[0].videoId, 'dQw4w9WgXcQ');
+  assert.equal(parsed.urls[0].label, 'Never Gonna Give You Up — Rick Astley (3:33)');
   assert.equal(parsed.urls[1].videoId, 'abcdefghijk');
   assert.equal(parsed.invalid.length, 2);
 

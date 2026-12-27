@@ -251,18 +251,29 @@ function parseUrls(rawText) {
   const urls = [];
   const invalid = [];
   const seen = new Set();
+  let pendingLabel = '';
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
-    if (!line || line.startsWith('#')) continue;
+    if (!line) { pendingLabel = ''; continue; }
+    if (line.startsWith('#')) {
+      const comment = line.replace(/^#+\s*/, '').trim();
+      if (comment && !/direct video links|archive|one link per line/i.test(comment)) {
+        pendingLabel = comment.replace(/^\d{1,3}\s*[-–—]\s*/, '').trim();
+      }
+      continue;
+    }
     const norm = normalizeTarget(line);
     if (!norm) {
       invalid.push({ line: i + 1, value: line });
+      pendingLabel = '';
       continue;
     }
     const vid = norm.isSearch ? null : extractVideoId(norm.target);
     const dedupeKey = vid
       ? `${vid.extractor}:${vid.id}`
       : (norm.isSearch ? `ytsearch:${norm.searchQuery.toLowerCase()}` : norm.target);
+    const label = pendingLabel;
+    pendingLabel = '';
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
     urls.push({
@@ -270,7 +281,8 @@ function parseUrls(rawText) {
       videoId: vid ? vid.id : null,
       extractor: vid ? vid.extractor : null,
       isSearch: norm.isSearch,
-      searchQuery: norm.searchQuery
+      searchQuery: norm.searchQuery,
+      label
     });
   }
   return { urls, invalid };
@@ -945,12 +957,12 @@ function createDownloader() {
         const archived = !!(u.videoId && archiveIds.has(`${u.extractor}:${u.videoId}`));
         const prev = prevByUrl.get(u.url);
         if (archived) {
-          return { index: idx + 1, url: u.url, videoId: u.videoId, title: prev?.title || u.searchQuery || '', status: 'archived', stage: 'In downloaded.txt', error: '', file: prev?.file || '' };
+          return { index: idx + 1, url: u.url, videoId: u.videoId, title: prev?.title || u.searchQuery || u.label || '', status: 'archived', stage: 'In downloaded.txt', error: '', file: prev?.file || '' };
         }
         if (prev && (prev.status === 'done' || (payload.retryFailed !== true && (prev.status === 'unavailable' || prev.status === 'failed')))) {
-          return { ...prev, index: idx + 1 };
+          return { ...prev, index: idx + 1, title: prev.title || u.label || '' };
         }
-        return { index: idx + 1, url: u.url, videoId: u.videoId, title: prev?.title || u.searchQuery || '', status: 'queued', stage: 'Waiting', error: '', file: '' };
+        return { index: idx + 1, url: u.url, videoId: u.videoId, title: prev?.title || u.searchQuery || u.label || '', status: 'queued', stage: 'Waiting', error: '', file: '' };
       });
     } else if (state.folder === folder && state.items.length) {
       items = state.items.map((it, idx) => {
@@ -968,7 +980,7 @@ function createDownloader() {
         index: idx + 1,
         url: u.url,
         videoId: u.videoId,
-        title: u.searchQuery || '',
+        title: u.searchQuery || u.label || '',
         status: u.videoId && archiveIds.has(`${u.extractor}:${u.videoId}`) ? 'archived' : 'queued',
         stage: u.videoId && archiveIds.has(`${u.extractor}:${u.videoId}`) ? 'In downloaded.txt' : 'Waiting',
         error: '',

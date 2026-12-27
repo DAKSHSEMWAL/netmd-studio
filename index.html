@@ -487,7 +487,7 @@ pre.log{
         <div class="tools"><select id="folder" aria-label="Music folder"><option value="">All folders</option></select><input id="search" type="search" placeholder="Find a song…" aria-label="Search songs"></div>
       </div>
       <div class="library" id="library"></div>
-      <div class="footer"><button id="selectAll" class="ghost">Select shown</button><button id="add" class="primary">Add to queue →</button></div>
+      <div class="footer"><button id="selectAll">Select all</button><button id="add" class="primary">Add to queue →</button></div>
     </section>
     <section class="panel">
       <div class="panelhead">
@@ -519,6 +519,13 @@ function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefi
 async function api(url,data){const r=await fetch('/api/'+url,{method:data?'POST':'GET',headers:{'X-App-Token':token,'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});const v=await r.json();if(!r.ok)throw Error(v.error||'Request failed');return v}
 function notice(s){$('notice').textContent=s||''}
 function visible(){const q=$('search').value.toLowerCase(),f=$('folder').value;return library.filter(t=>(!f||t.folder===f)&&t.name.toLowerCase().includes(q))}
+function updateSelectAllLabel(){
+  const btn=$('selectAll'),rows=visible();
+  if(!btn)return;
+  const all=rows.length>0&&rows.every(t=>selected.has(t.file));
+  btn.disabled=!rows.length;
+  btn.textContent=all?'Deselect all':(rows.length?'Select all ('+rows.length+')':'Select all');
+}
 function renderLibrary(){
   const box=$('library');box.replaceChildren();
   const rows=visible();
@@ -526,11 +533,12 @@ function renderLibrary(){
   for(const t of rows){
     const row=node('div',undefined,'song'),input=node('input');
     input.type='checkbox';input.checked=selected.has(t.file);input.id='f'+library.indexOf(t);
-    input.onchange=()=>input.checked?selected.add(t.file):selected.delete(t.file);
+    input.onchange=()=>{input.checked?selected.add(t.file):selected.delete(t.file);updateSelectAllLabel()};
     const label=node('label',t.name);label.htmlFor=input.id;label.append(node('small',t.folder));
     row.append(input,label);box.append(row);
   }
   $('libraryCount').textContent='('+library.length+')';
+  updateSelectAllLabel();
 }
 function persist(){localStorage.setItem('netmd-queue',JSON.stringify(queue));renderQueue()}
 function renderQueue(){
