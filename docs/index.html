@@ -103,6 +103,42 @@ h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.7px;font-weight:720;margin-bo
 .feat h3{font-size:15.5px;font-weight:660;margin-bottom:6px}
 .feat p{font-size:13.5px;color:var(--muted);line-height:1.55}
 
+/* Hardware decks gallery */
+.decks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:8px}
+.deck-card{
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:18px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.deck-art{
+  height:208px;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:#f1eee7;border-radius:7px;padding:14px;overflow:hidden;
+}
+.deck-art img{max-height:100%;max-width:100%;width:auto;height:auto;display:block;object-fit:contain}
+.deck-art.ex-pair img{max-width:46%}
+.deck-card h3{font-size:15.5px;font-weight:660;margin:0}
+.deck-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.cd-preview-box{position:relative;width:174px;height:174px;display:flex;align-items:center;justify-content:center}
+.cd-preview-box img{width:100%;height:auto;display:block}
+.cd-preview-disc{
+  position:absolute;left:15.2%;top:11.9%;width:69.7%;aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 14deg,rgba(255,255,255,.82) 0deg,rgba(82,226,255,.72) 22deg,rgba(124,255,176,.62) 42deg,rgba(255,232,102,.66) 62deg,rgba(255,108,196,.62) 82deg,rgba(32,38,46,.52) 118deg,rgba(32,38,46,.5) 162deg,rgba(255,255,255,.78) 186deg,rgba(255,112,198,.62) 208deg,rgba(255,232,96,.6) 228deg,rgba(110,255,178,.62) 248deg,rgba(78,216,255,.7) 268deg,rgba(32,38,46,.52) 308deg,rgba(255,255,255,.82) 360deg);
+  mask-image:radial-gradient(circle,transparent 0 28%,#000 30% 95%,transparent 97%);
+  -webkit-mask-image:radial-gradient(circle,transparent 0 28%,#000 30% 95%,transparent 97%);
+  pointer-events:none;
+}
+.cd-preview-disc[data-cd="gold"]{
+  background:conic-gradient(from 20deg,#fff8ce 0deg,#ffd448 24deg,#82ffaa 46deg,#ff825a 68deg,#6f4d10 112deg,#6f4d10 166deg,#fff2b2 190deg,#6ee2ff 216deg,#ffda58 240deg,#ff8cc0 264deg,#6b480e 310deg,#fff8ce 360deg);
+}
+.cd-preview-disc[data-cd="cobalt"]{
+  background:conic-gradient(from 16deg,#dcf8ff 0deg,#3edeff 26deg,#9c80ff 54deg,#ff70d6 78deg,#0c264f 122deg,#0c264f 166deg,#d2f8ff 190deg,#52ffd2 218deg,#68acff 248deg,#0e2c5c 304deg,#dcf8ff 360deg);
+}
+.cd-preview-disc[data-cd="black"]{
+  background:conic-gradient(from 22deg,#ebf2ff 0deg,#58d6ff 24deg,#a878ff 48deg,#ff6cc6 74deg,#10141c 114deg,#10141c 172deg,#e4eeff 192deg,#56fccc 218deg,#6cb6ff 246deg,#ff84d0 270deg,#10141c 316deg,#ebf2ff 360deg);
+}
+.cd-swatches{display:flex;align-items:center;gap:6px;margin-top:2px}
+.cd-sw{width:16px;height:16px;border-radius:50%;border:1.5px solid #2b292644;cursor:pointer;padding:0}
+.cd-sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px #f6f4ef;transform:scale(1.12)}
+
 /* Catalog preview */
 .catalog{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:clamp(24px,4vw,44px);margin-top:10px}
 .vol-btn{
@@ -144,6 +180,7 @@ footer{padding-top:28px;color:var(--muted);font-size:13px;display:flex;justify-c
   </a>
   <nav>
     <a href="#features">Features</a>
+    <a href="#hardware">Hardware</a>
     <a href="#catalog">Collection</a>
     <a href="#setup">Quick start</a>
     <a href="https://github.com/DAKSHSEMWAL/netmd-studio">GitHub</a>
@@ -520,8 +557,46 @@ footer{padding-top:28px;color:var(--muted);font-size:13px;display:flex;justify-c
         <p>Compares your queue against the inserted disc before writing, checkpoints each acknowledged track in <code>recording-session.json</code>, and resumes safely after power loss.</p>
       </div>
       <div class="feat">
-        <h3>MZ-N920 deck &amp; live LCD</h3>
-        <p>Vector hardware art modeled directly after the Sony NetMD MZ-N920 and clear 80-minute MiniDisc, featuring transport controls and a scrolling LCD title marquee.</p>
+        <h3>Five physical hardware decks</h3>
+        <p>Full-screen local player switches cleanly between a classic <strong>90s PC desktop</strong>, <strong>Sony NetMD MZ-N920</strong>, <strong>Walkman WM-EX610</strong>, <strong>Sound Burger AT-SB727</strong>, and <strong>Fosi Audio CD Player</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="hardware">
+    <div class="kicker">Vector hardware</div>
+    <h2>Tactile players modeled from real gear.</h2>
+    <div class="decks-grid">
+      <div class="deck-card">
+        <div class="deck-art ex-pair">
+          <img src="wm-ex610-front.svg" alt="Sony Walkman WM-EX610 front vector">
+          <img src="wm-ex610-back.svg" alt="Sony Walkman WM-EX610 back vector">
+        </div>
+        <h3>Sony Walkman WM-EX610</h3>
+        <p>Metallic ice-blue cassette deck with hinged clamshell door, 2-sided animated cassette with real album art, HOLD switch, and tactile chrome transport buttons.</p>
+      </div>
+      <div class="deck-card">
+        <div class="deck-art">
+          <img src="sound-burger-vector.svg" alt="Audio-Technica Sound Burger AT-SB727 vector">
+        </div>
+        <h3>Sound Burger AT-SB727</h3>
+        <p>Horizontal yellow turntable with oversized 12" colored/clear vinyl slipped inside the jaws, under-hood tonearm tracking grooves, 33⅓ / 45 RPM toggle, and Side A / B flip.</p>
+      </div>
+      <div class="deck-card">
+        <div class="deck-art">
+          <div class="cd-preview-box">
+            <img src="fosi-cd-vector.svg" alt="Fosi Audio Top-Loading CD Player vector">
+            <div class="cd-preview-disc" id="cdPreviewDisc" data-cd="silver" aria-hidden="true"></div>
+          </div>
+        </div>
+        <h3>Fosi Audio CD Player</h3>
+        <p>Brushed aluminum top-loader with clear hinged lid, optical rainbow butterfly sheen, laser-etched hub ring, live OLED timer, and tactile orange volume slider.</p>
+        <div class="cd-swatches" aria-label="Preview CD finish">
+          <button type="button" class="cd-sw" data-cd="silver" aria-pressed="true" title="Classic Silver" style="background:conic-gradient(from 30deg,#8b95a3,#f8fafc,#6de6ff,#ff82d1,#f3ff82,#707a88,#8b95a3)"></button>
+          <button type="button" class="cd-sw" data-cd="gold" aria-pressed="false" title="24K Gold" style="background:conic-gradient(from 40deg,#9c7018,#fff3bd,#e0ad3b,#8f6210,#ffe88a,#9c7018)"></button>
+          <button type="button" class="cd-sw" data-cd="cobalt" aria-pressed="false" title="Y2K Cobalt" style="background:conic-gradient(from 20deg,#0f356e,#9ee2ff,#2d7ad6,#092248,#74f2e8,#0f356e)"></button>
+          <button type="button" class="cd-sw" data-cd="black" aria-pressed="false" title="Stealth Black CD-R" style="background:conic-gradient(from 35deg,#12151c,#5a6273,#7b68ee,#0d1017,#4ecdc4,#12151c)"></button>
+        </div>
       </div>
     </div>
   </section>
@@ -640,6 +715,16 @@ function renderCatalog() {
   });
 }
 renderCatalog();
+
+// Interactive optical CD finish switcher on Pages showcase
+const cdPreviewDisc = document.getElementById('cdPreviewDisc');
+document.querySelectorAll('.cd-sw').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.cd;
+    if (cdPreviewDisc) cdPreviewDisc.dataset.cd = key;
+    document.querySelectorAll('.cd-sw').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  });
+});
 </script>
 </body>
 </html>

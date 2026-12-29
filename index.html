@@ -270,9 +270,10 @@ button{flex-shrink:0}
 .songline:hover{background:#efece4}
 .songtitle{font-weight:500;color:var(--ink);display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
 .artist{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.listen.square{width:22px;height:22px;background:var(--accent-soft);color:var(--accent);border:0;border-radius:50%;flex:none}
+.listen.square{width:22px;height:22px;background:var(--accent-soft);color:var(--accent);border:0;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .listen.square:hover:enabled{background:var(--accent);color:#fff}
-.listen svg{fill:currentColor;width:10px;height:10px}
+.listen .ico,.listen svg{fill:currentColor;width:10px;height:10px;display:block;flex:none}
+.listen svg{transform:translateX(.6px)}
 
 /* Fetch view: calm, minimal two-column workflow */
 .fetch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.2vw,56px);align-items:start}
@@ -564,7 +565,7 @@ pre.log{
 @media(prefers-reduced-motion:reduce){
   .retro-player.is-playing .rp-disc svg,.retro-player.is-playing .rp-vu i,.rp-lcd-track.marquee,.wa-marquee-track.marquee{animation:none}
 }
-/* Full-screen era-authentic 2004 Sony / Braun digital MiniDisc player */
+/* Full-screen player overlay + 90s/2000s Desktop PC Render (default mode) */
 body.wa-open{overflow:hidden}
 .rp-btn.rp-expand{border-color:transparent;background:transparent;box-shadow:none;color:#4e493f;width:26px;height:26px}
 .rp-btn.rp-expand:hover:enabled{background:#cfc8ba;color:#1a1917}
@@ -574,6 +575,155 @@ body.wa-open{overflow:hidden}
   backdrop-filter:blur(14px);
   display:grid;place-items:center;padding:24px;overflow:auto;
 }
+/* Classic late-90s / early-2000s desktop environment for default PC mode */
+.wa-overlay.pc-desktop{
+  background:radial-gradient(ellipse 80% 70% at 50% 35%,#4a87a3 0%,#3a6e88 55%,#274d61 100%);
+  backdrop-filter:none;padding:24px 24px 54px;
+}
+.pc-icons{
+  position:fixed;left:22px;top:22px;z-index:1;display:grid;gap:18px;width:82px;
+}
+.pc-icon{
+  border:0;background:transparent;padding:4px 2px;border-radius:3px;box-shadow:none;
+  display:grid;justify-items:center;gap:5px;color:#f5f9fb;cursor:pointer;white-space:normal;
+  font-size:11px;font-weight:500;text-align:center;line-height:1.2;
+  text-shadow:0 1px 2px #000000aa;
+}
+.pc-icon:hover:enabled{background:#0a246a66;border:0}
+.pc-icon-glyph{
+  width:34px;height:30px;border-radius:3px;display:grid;place-items:center;font-size:14px;font-weight:800;
+  background:#f2ead8;border:1.5px solid #2b2926;color:#1f1d19;
+  box-shadow:inset 1px 1px 0 #fff,2px 2px 0 #00000055;
+}
+.pc-icon-glyph.disc{background:linear-gradient(135deg,#d8e6ed,#f5eef2,#c8e2d6);border-radius:50%;width:32px;height:32px}
+.pc-taskbar{
+  position:fixed;left:0;right:0;bottom:0;height:32px;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 6px;
+  background:#d4d0c8;border-top:2px solid #ffffff;box-shadow:0 -1px 0 #808080;
+}
+.pc-tb-left{display:flex;align-items:center;gap:6px;min-width:0}
+.pc-start-btn{
+  height:24px;padding:0 10px;border-radius:0;font-size:11.5px;font-weight:750;
+  background:#d4d0c8;color:#000;
+  border:2px solid;border-color:#ffffff #404040 #404040 #ffffff;
+}
+.pc-start-btn:hover:enabled{background:#e2ded6}
+.pc-start-btn:active:enabled{border-color:#404040 #ffffff #ffffff #404040}
+.pc-task-pill{
+  height:24px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;
+  background:#e6e3dc;font-size:11px;font-weight:650;color:#1a1917;
+  border:2px solid;border-color:#808080 #ffffff #ffffff #808080;
+}
+.pc-clock{
+  height:24px;padding:0 10px;display:inline-flex;align-items:center;
+  font-family:Consolas,monospace;font-size:11px;font-weight:700;color:#1a1917;
+  border:1.5px solid;border-color:#808080 #ffffff #ffffff #808080;background:#cfcbc3;
+}
+.pc-start-menu{
+  position:fixed;left:6px;bottom:34px;z-index:12;width:190px;padding:3px;
+  background:#d4d0c8;border:2px solid;border-color:#ffffff #404040 #404040 #ffffff;
+  box-shadow:3px 3px 10px #00000055;display:grid;gap:2px;
+}
+.pc-start-item{
+  width:100%;justify-content:flex-start;height:28px;padding:0 10px;border:0;border-radius:0;
+  background:transparent;color:#1a1917;font-size:12px;font-weight:500;
+}
+.pc-start-item:hover:enabled{background:#0a246a;color:#fff;border:0}
+.wa-overlay.pc-desktop .wa-win{
+  border-radius:0;background:#d4d0c8;
+  border:2px solid;border-color:#ffffff #404040 #404040 #ffffff;
+  box-shadow:4px 6px 20px #00000055;
+}
+.wa-overlay.pc-desktop .wa-titlebar{
+  background:linear-gradient(90deg,#0a246a,#3b6ea5 75%,#7ca6d1);
+  border-bottom:1px solid #404040;height:30px;padding:0 8px 0 10px;
+}
+.wa-overlay.pc-desktop .wa-tb-title{color:#ffffff;letter-spacing:.9px}
+.wa-overlay.pc-desktop .wa-tb-btn{
+  width:20px;height:20px;border-radius:0;background:#d4d0c8;color:#000;font-size:13px;font-weight:700;
+  border:2px solid;border-color:#ffffff #404040 #404040 #ffffff;
+}
+.wa-overlay.pc-desktop .wa-tb-light{
+  border-radius:0;background:#d4d0c8;color:#000;height:20px;font-size:9px;
+  border:2px solid;border-color:#ffffff #404040 #404040 #ffffff;
+}
+.wa-overlay.pc-desktop .wa-skin-pills{background:#0000003d;border-radius:0;padding:1px}
+.wa-overlay.pc-desktop .wa-skin-pill{border-radius:0;background:transparent!important;border:0!important;color:#eef5fb!important;opacity:.9}
+.wa-overlay.pc-desktop .wa-skin-pill:hover:enabled{background:#ffffff24!important;opacity:1}
+.wa-overlay.pc-desktop .wa-skin-pill[aria-pressed=true]{background:#d4d0c8!important;color:#000000!important;opacity:1;border:1px solid #404040!important}
+
+/* Authentic silver Sony NetMD Walkman MZ-N920 skin (MD-only controls) */
+.wa-rack.md-only{width:min(450px,100%)}
+.wa-win.md-mode{
+  background:linear-gradient(165deg,#ecebe7 0%,#d7d5cf 58%,#c4c1b9 100%);
+  border-color:#96938c;color:#1b1a18;overflow:visible;
+}
+.wa-win.md-mode .wa-titlebar{
+  background:linear-gradient(180deg,#f5f4f0,#e1dfd9);border-bottom-color:#b6b3ac;
+  border-radius:13px 13px 0 0;
+}
+.md-stage{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:96px 24px 24px;
+}
+.md-deck-slot{
+  position:relative;width:min(316px,82vw);aspect-ratio:320/296;perspective:780px;
+}
+/* True physical scale: 68mm MiniDisc inside 81.5mm MZ-N920 body => ~77% of SVG width */
+.md-disc-slide{
+  position:absolute;left:11.5%;top:5%;width:77%;z-index:1;pointer-events:none;
+  transform:translate(0,4%) rotate(0deg);opacity:0;
+  transition:transform .58s cubic-bezier(.22,.9,.28,1),opacity .26s ease;
+  filter:drop-shadow(0 10px 18px #00000038);
+}
+.md-disc-slide svg{width:100%;height:auto;display:block}
+.md-deck-slot.md-out .md-disc-slide{
+  opacity:1;pointer-events:auto;cursor:pointer;
+  transform:translate(0,-42%) rotate(0deg);
+}
+.md-deck-slot.md-out .md-disc-slide:hover{transform:translate(0,-46%) rotate(0deg)}
+.md-deck-slot.md-in .md-disc-slide{
+  opacity:1;transform:translate(0,4%) rotate(0deg);
+}
+.md-body-box{
+  position:relative;z-index:2;width:100%;display:block;
+  transform-origin:center bottom;transition:transform .48s cubic-bezier(.34,.12,.22,1);
+}
+/* Realistic compact MZ-N920 lid hinge (matches real IMG_9872.mov: tight ~14° V-slot along bottom edge!) */
+.md-deck-slot.md-out .md-body-box,.md-deck-slot.md-in .md-body-box{
+  transform:rotateX(-14deg);
+}
+.md-body-box svg{width:100%;height:auto;display:block}
+.md-hs{
+  position:absolute;border:0;background:transparent;padding:0;border-radius:50%;
+  cursor:pointer;z-index:4;box-shadow:none;
+}
+.md-hs:hover:enabled{background:#ffffff30;border:0}
+.md-hs:active:enabled{transform:scale(0.92);background:#00000022}
+/* Exact MZ-N920 coordinates from walkman-vector.svg (viewBox 320x296) */
+.md-hs.volup{left:62.5%;top:17.5%;width:9%;height:8.5%}
+.md-hs.voldn{left:62.5%;top:31.0%;width:9%;height:8.5%}
+.md-hs.prev{left:56.0%;top:24.0%;width:7.6%;height:8.5%}
+.md-hs.play{left:63.2%;top:24.2%;width:7.6%;height:8.5%}
+.md-hs.next{left:70.2%;top:24.0%;width:7.6%;height:8.5%}
+.md-hs.pause{left:64.8%;top:49.6%;width:6.5%;height:6.9%}
+.md-hs.stop{left:74.7%;top:46.5%;width:6.5%;height:6.9%}
+.md-hs.group{left:81.9%;top:39.8%;width:6.3%;height:6.7%}
+.md-vol-toast{
+  position:absolute;left:50%;top:-20px;transform:translateX(-50%);z-index:10;
+  padding:2px 9px;border-radius:999px;background:#1f241de6;color:#d6e0cf;
+  font-family:Consolas,monospace;font-size:9.5px;font-weight:700;letter-spacing:.6px;
+  opacity:0;pointer-events:none;transition:opacity .22s ease;white-space:nowrap;
+}
+.md-vol-toast.show{opacity:1}
+.md-controls-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.md-ctrl-btn{
+  padding:4px 11px;height:24px;border-radius:999px;font-size:9.5px;font-weight:750;letter-spacing:.7px;
+  border:1px solid #8d8a83;background:#f4f2ee;color:#272522;
+}
+.md-ctrl-btn:hover:enabled{background:#fff}
+.md-hint{font-size:10.5px;font-weight:600;letter-spacing:.4px;color:#5a564f;opacity:.85;text-align:center}
+@media(max-width:860px){.pc-icons{display:none}}
 .wa-rack{
   width:min(650px,100%);display:grid;gap:12px;
   font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
@@ -746,6 +896,477 @@ body.wa-open{overflow:hidden}
   .wa-viz-wrap{border-right:0;border-bottom:1px solid #28312524;padding-right:0;padding-bottom:10px}
   .wa-eq-sliders{gap:1px}
 }
+/* WM-EX610 Cassette Walkman showcase & interactive player skin */
+.ex610-shelf{margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
+.ex610-shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ex610-shelf-head p{color:var(--muted);font-size:13.5px;margin-top:3px}
+.ex610-pair{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ex610-unit{width:174px;display:block;flex:none}
+.ex610-unit svg{display:block;width:100%;height:auto}
+.ex610-meta{min-width:200px;flex:1;display:grid;gap:8px;align-content:center}
+.ex610-meta strong{font-size:15px}
+.ex610-meta small{color:var(--muted);line-height:1.5;max-width:44ch}
+@keyframes exReelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.ex-reel{transform-box:fill-box;transform-origin:center}
+.wa-overlay.is-playing .ex-reel{animation:exReelSpin 3.2s linear infinite}
+.ex-btn-play:hover circle:nth-child(4),.ex-btn-stop:hover circle:nth-child(3),.ex-btn-rocker:hover path:nth-child(2){filter:brightness(1.08)}
+.wa-rack.ex-only{width:min(360px,100%)}
+.wa-win.ex610-mode{
+  background:linear-gradient(160deg,#c4dcdf 0%,#90b4b9 50%,#6d9297 100%);
+  border-color:#537075;color:#102226;overflow:visible;
+}
+.wa-win.ex610-mode .wa-titlebar{
+  background:linear-gradient(180deg,#d2e5e7,#aac6ca);border-bottom-color:#68888d;
+  border-radius:13px 13px 0 0;
+}
+.wa-win.ex610-mode .wa-tb-title{color:#1b383d}
+.wa-win.ex610-mode .wa-tb-light{background:#dbecee;border-color:#729297;color:#1b383d}
+.ex610-stage{
+  display:flex;align-items:center;justify-content:center;
+  padding:36px 28px 24px;
+}
+.ex610-stage-unit{width:min(228px,74vw);flex:none}
+.ex610-svg-box{position:relative;display:block}
+.ex610-stage-unit svg{display:block;width:100%;height:auto}
+.ex610-back-slot{
+  position:relative;perspective:760px;transform-style:preserve-3d;
+  aspect-ratio:248/334;
+}
+.ex-tape-bay{
+  position:absolute;left:4%;top:2.4%;width:92%;height:95.2%;
+  border-radius:13px;z-index:1;
+  background:linear-gradient(180deg,#1d2023,#131518 60%,#0f1012);
+  border:1.5px solid #3c464a;
+  box-shadow:inset 0 6px 18px #000000c0,0 10px 24px #10202455;
+  overflow:hidden;
+}
+.ex-tape-bay svg{width:100%;height:100%;display:block}
+.ex-cassette{
+  position:absolute;left:13%;top:15%;width:74%;aspect-ratio:184/236;z-index:2;
+  pointer-events:none;transform-origin:center center;perspective:720px;
+  opacity:0;transform:translate(38%,-42%) rotate(-9deg) scale(0.96);
+  filter:drop-shadow(0 14px 18px #09121470);
+  transition:transform .58s cubic-bezier(.22,.9,.28,1),opacity .28s ease;
+}
+.ex-cas-3d{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.34,.12,.22,1);
+}
+.ex-cas-3d.is-side-b{transform:rotateY(180deg)}
+.ex-cas-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.ex-cas-face.side-b{transform:rotateY(180deg)}
+.ex-cas-face svg{width:100%;height:100%;display:block}
+.ex-cas-art{
+  position:absolute;left:67%;top:14%;width:21%;aspect-ratio:1;
+  border-radius:3px;object-fit:cover;border:1px solid #2b262244;
+  box-shadow:0 2px 5px #00000033;pointer-events:none;
+  transform:rotate(-90deg);opacity:0;transition:opacity .25s ease;
+}
+.ex-cas-art.loaded{opacity:1}
+.ex-top-edge{
+  display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px;
+  font-family:Consolas,monospace;font-size:9.5px;font-weight:700;letter-spacing:.7px;
+  color:#153136;
+}
+.ex-hold-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 9px;height:21px;
+  border-radius:999px;border:1px solid #49676d99;background:#1a303524;color:#153136;
+  font-size:9px;font-weight:750;letter-spacing:.8px;
+}
+.ex-hold-btn:hover:enabled{background:#1a303540;border-color:#2b4f56}
+.ex-hold-btn[aria-pressed=true]{background:#1f2326;border-color:#1f2326;color:#f5d57a}
+.ex-hold-pip{width:7px;height:7px;border-radius:2px;background:#687f84;display:inline-block}
+.ex-hold-btn[aria-pressed=true] .ex-hold-pip{background:#f5c342;box-shadow:0 0 6px #f5c34299}
+.ex-vol-toast{
+  position:absolute;left:50%;top:-26px;transform:translateX(-50%);z-index:8;
+  padding:2px 9px;border-radius:999px;background:#152529e6;color:#eef6f7;
+  font-family:Consolas,monospace;font-size:9.5px;font-weight:700;letter-spacing:.6px;
+  opacity:0;pointer-events:none;transition:opacity .22s ease;white-space:nowrap;
+}
+.ex-vol-toast.show{opacity:1}
+.ex-batt-led{
+  position:absolute;left:49.1%;top:15.1%;width:2.0%;aspect-ratio:1;border-radius:50%;
+  pointer-events:none;z-index:4;background:#26373b;opacity:.35;transition:all .2s ease;
+}
+.wa-overlay.is-playing .ex610-back-slot:not(.tape-out) .ex-batt-led{
+  background:#62e08e;opacity:.95;box-shadow:0 0 7px #62e08ecc;
+}
+.ex610-back-slot.is-cueing .ex-batt-led{
+  background:#ffc84a;opacity:1;box-shadow:0 0 8px #ffc84a;
+}
+.ex-rep-led{
+  position:absolute;left:28.5%;top:23.8%;width:2.2%;aspect-ratio:1;border-radius:50%;
+  pointer-events:none;z-index:4;background:#ffffff;opacity:0;transition:opacity .2s ease;
+}
+.ex610-back-slot.is-repeat .ex-rep-led{opacity:.95;box-shadow:0 0 6px #ffffff}
+.ex610-back-slot.is-held .ex-back-door .ex610-hotspot{cursor:not-allowed}
+.ex610-hotspot.repeat{left:27%;top:21.5%;width:12%;height:7%;border-radius:6px}
+.ex610-hotspot:active:enabled{transform:scale(0.95);background:#00000028}
+.ex610-back-slot .ex-back-door{
+  position:relative;z-index:3;display:block;
+  transform-origin:4% 50%;
+  transition:transform .56s cubic-bezier(.34,.12,.22,1);
+  backface-visibility:hidden;
+}
+.ex610-back-slot.door-open .ex-back-door .ex610-hotspot{pointer-events:none}
+.ex610-back-slot .ex-back-door::after{
+  content:"";position:absolute;inset:2.4% 4%;border-radius:13px;
+  pointer-events:none;opacity:0;transition:opacity .4s ease;
+  background:linear-gradient(90deg,#ffffff35,transparent 35%,#00000038);
+}
+/* Cassette loading & ejected states — realistic slim Walkman clamshell hinge (~28°, never wide open!) */
+.ex610-back-slot.door-open .ex-back-door{
+  transform:rotateY(-28deg);
+}
+.ex610-back-slot.door-open .ex-back-door::after{opacity:1}
+.ex610-back-slot.tape-out .ex-cassette{
+  opacity:1;pointer-events:auto;cursor:pointer;
+  transform:translate(56%,-16%) rotate(-6deg) scale(0.98);
+}
+.ex610-back-slot.tape-out .ex-cassette:hover{
+  transform:translate(58%,-20%) rotate(-4deg) scale(1.01);
+}
+.ex610-back-slot.tape-in .ex-cassette{
+  opacity:1;
+  transform:translate(0,0) rotate(0deg) scale(1);
+}
+.ex610-back-slot.tape-hidden .ex-cassette{
+  opacity:0;
+  transform:translate(0,0) rotate(0deg) scale(1);
+}
+.ex-cas-spool{transform-box:fill-box;transform-origin:center}
+.wa-overlay.is-playing .ex610-back-slot:not(.tape-out) .ex-cas-spool{
+  animation:exReelSpin 3.2s linear infinite;
+}
+.ex610-cap-row{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;position:relative;z-index:5;flex-wrap:wrap;
+}
+.ex610-eject-btn{
+  padding:2px 10px;height:22px;font-size:9.5px;font-weight:750;letter-spacing:.7px;
+  border-radius:999px;border:1px solid #d7eaec99;background:#16313640;color:#f1f8f8;
+}
+.ex610-eject-btn:hover:enabled{background:#16313670;border-color:#eef8f8}
+.ex610-hotspot{
+  position:absolute;border:0;background:transparent;padding:0;border-radius:50%;
+  cursor:pointer;box-shadow:none;
+}
+.ex610-hotspot:hover:enabled{background:#ffffff24;border:0}
+.ex610-hotspot:active:enabled{background:#00000020}
+.ex610-hotspot.play{left:39.9%;top:18.3%;width:20.2%;height:15.0%}
+.ex610-hotspot.stop{left:48.9%;top:35.1%;width:13.5%;height:10.1%}
+.ex610-hotspot.next{left:36.6%;top:43.2%;width:13.3%;height:9.9%}
+.ex610-hotspot.prev{left:43.4%;top:54.1%;width:13.3%;height:9.9%}
+.ex610-caption{
+  text-align:center;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
+  color:#eaf4f5;opacity:.85;margin-top:6px;font-weight:650;
+}
+@media(prefers-reduced-motion:reduce){
+  .wa-overlay.is-playing .ex-reel,.wa-overlay.is-playing .ex-cas-spool,.wa-overlay.is-playing .sb-vinyl-spin,.wa-overlay.is-playing .fc-disc-spin,.wa-overlay.is-playing .fc-deck-box:not(.cd-ejected) .fc-cd-slot::after{animation:none}
+  .ex-cassette,.ex610-back-slot .ex-back-door,.sb-arm-overlay,.sb-vinyl,.fc-lid-layer,.fc-cd{transition:none}
+}
+
+/* Skin selector pills in full-screen titlebar */
+.wa-skin-pills{display:inline-flex;align-items:center;gap:3px;background:#00000012;padding:2px;border-radius:999px}
+.wa-skin-pill{
+  height:20px;padding:0 8px;border-radius:999px;border:0;background:transparent;
+  font-size:9px;font-weight:750;letter-spacing:.7px;color:inherit;opacity:.7;
+}
+.wa-skin-pill:hover:enabled{opacity:1;background:#ffffff30;border:0}
+.wa-skin-pill[aria-pressed=true]{background:#1a1917;color:#f7f4ee;opacity:1}
+
+/* Expanded hardware shelf (WM-EX610 + Sound Burger + Fosi Audio CD) */
+.hw-shelf-row{
+  display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+  padding:20px 0 6px;margin-top:22px;border-top:1px solid var(--line);
+}
+.hw-unit-sb{width:118px;flex:none;display:block}
+.hw-unit-fc{width:186px;flex:none;display:block}
+.hw-unit-sb svg,.hw-unit-fc svg{display:block;width:100%;height:auto}
+
+/* Sound Burger AT-SB727 interactive turntable skin (exact horizontal playing layout from video) */
+.wa-rack.sb-only{width:min(540px,100%)}
+.wa-win.sb-mode{
+  background:linear-gradient(165deg,#f8f5ef 0%,#ede8de 58%,#e3ddd0 100%);
+  border-color:#c6bfb0;color:#1b1609;overflow:visible;
+}
+.wa-win.sb-mode .wa-titlebar{
+  background:linear-gradient(180deg,#ffdb59,#f4ba0d);border-bottom-color:#c98f00;
+  border-radius:13px 13px 0 0;
+}
+.wa-win.sb-mode .wa-tb-title{color:#2c2105}
+.wa-win.sb-mode .wa-tb-light{background:#fff3c4;border-color:#be8700;color:#2c2105}
+.sb-stage{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:20px 22px 24px;
+}
+/* Tabletop canvas matching real horizontal playing geometry */
+.sb-turntable-space{
+  position:relative;width:min(468px,100%);aspect-ratio:468/312;
+  border-radius:12px;overflow:visible;
+  display:block;
+}
+.sb-deck-box{position:relative;width:100%;height:100%;display:block}
+/* Layer 1: faint lower platter shadow under vinyl */
+.sb-platter-shadow{
+  position:absolute;left:2%;top:5%;width:62%;aspect-ratio:1;border-radius:50%;z-index:1;
+  background:radial-gradient(circle,#00000020 55%,transparent 72%);
+  pointer-events:none;
+}
+/* Layer 2: Oversized 12" vinyl slipped INSIDE the Sound Burger jaws (left-centered) */
+.sb-vinyl-anchor{
+  position:absolute;left:33%;top:50%;width:62%;aspect-ratio:1;z-index:2;
+  transform:translate(-50%,-50%);perspective:960px;pointer-events:none;
+}
+.sb-vinyl{
+  width:100%;height:100%;border-radius:50%;pointer-events:auto;cursor:crosshair;
+  transform:translate(0,0) scale(1);
+  transition:transform .66s cubic-bezier(.22,.9,.28,1);
+  filter:drop-shadow(0 10px 18px #1a171033);
+}
+.sb-vinyl.is-out{
+  cursor:pointer;
+  transform:translate(-34%,-6%) rotate(-8deg) scale(0.95);
+}
+.sb-vinyl.is-out:hover{transform:translate(-37%,-8%) rotate(-5deg) scale(0.98)}
+.sb-vinyl-3d{
+  position:relative;width:100%;height:100%;border-radius:50%;
+  transform-style:preserve-3d;
+  transition:transform .78s cubic-bezier(.34,.12,.22,1);
+}
+.sb-vinyl-3d.is-side-b{transform:rotateY(180deg)}
+.sb-vinyl-face{
+  position:absolute;inset:0;border-radius:50%;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.sb-vinyl-face.side-b{transform:rotateY(180deg)}
+.sb-vinyl-face svg{width:100%;height:100%;display:block}
+.sb-label-art{
+  position:absolute;left:50%;top:50%;width:32%;aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);object-fit:cover;pointer-events:none;
+  opacity:0;transition:opacity .25s ease;
+}
+.sb-label-art.loaded{opacity:0.9}
+.sb-vinyl-spin{transform-box:fill-box;transform-origin:center}
+.wa-overlay.is-playing .sb-deck-box:not(.sb-ejected) .sb-vinyl-spin{
+  animation:exReelSpin var(--sb-rpm-dur,1.8s) linear infinite;
+}
+/* Layer 3: Silver metallic tonearm — HINGE UNDER THE RIGHT HOOD, ALWAYS BELOW THE HOOD LAYER! */
+.sb-arm-overlay{
+  position:absolute;left:43%;top:49%;width:30%;height:11%;z-index:3;
+  transform-origin:92% 45%;pointer-events:none;
+  transform:rotate(0deg);
+  transition:transform .58s cubic-bezier(.34,.12,.22,1);
+  filter:drop-shadow(0 5px 7px #00000048);
+}
+.sb-arm-overlay svg{width:100%;height:100%;display:block;overflow:visible}
+/* Forward physical pull-out swing ONLY: docked horizontally under hood (0deg) -> swings downward-left onto bottom grooves (-32deg .. -22deg) */
+.sb-deck-box.arm-on .sb-arm-overlay{transform:rotate(var(--sb-arm-deg,-30deg))}
+/* Layer 4: Upper horizontal yellow Sound Burger hood clamping OVER BOTH the vinyl AND the tonearm hinge */
+.sb-body-horiz{
+  position:absolute;left:18%;top:31.5%;width:79%;height:37%;z-index:4;pointer-events:none;
+  filter:drop-shadow(0 10px 14px #1d180a44);
+}
+.sb-body-horiz svg{width:100%;height:100%;display:block}
+/* Layer 5: Real clickable silver buttons & LED bars matching sound-burger-vector.svg / photo rotated horizontal */
+.sb-hs{
+  position:absolute;border:0;background:transparent;padding:0;border-radius:3px;cursor:pointer;z-index:6;box-shadow:none;
+}
+.sb-hs:hover:enabled{background:#ffffff30;border:0}
+.sb-hs.speed{left:73.0%;top:40.0%;width:4.0%;height:5.8%}
+.sb-hs.power{left:73.0%;top:46.8%;width:4.0%;height:5.8%}
+.sb-led{
+  position:absolute;border-radius:1.5px;z-index:5;pointer-events:none;background:#2a2f35;border:1px solid #68707a;
+}
+.sb-led.spd{left:77.2%;top:41.8%;width:0.9%;height:2.2%}
+.sb-led.pwr{left:77.2%;top:48.6%;width:0.9%;height:2.2%}
+.sb-led.bt{left:63.5%;top:44.0%;width:1.4%;aspect-ratio:1;border-radius:50%;border:0;background:#3a8fff;box-shadow:0 0 8px #3a8fff}
+.wa-overlay.is-playing .sb-led.pwr{background:#ff4b2b;border-color:#ff947c;box-shadow:0 0 7px #ff4b2b}
+.sb-deck-box.rpm-45 .sb-led.spd{background:#ffd23f;border-color:#fff0a3;box-shadow:0 0 7px #ffd23f}
+.sb-vol-toast{
+  position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:10;
+  padding:2px 9px;border-radius:999px;background:#1b1609e6;color:#ffe694;
+  font-family:Consolas,monospace;font-size:9.5px;font-weight:700;letter-spacing:.6px;
+  opacity:0;pointer-events:none;transition:opacity .22s ease;white-space:nowrap;
+}
+.sb-vol-toast.show{opacity:1}
+.sb-controls-bar{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;position:relative;z-index:6;
+}
+.sb-ctrl-btn{
+  padding:4px 11px;height:25px;border-radius:999px;font-size:10px;font-weight:750;letter-spacing:.6px;
+  border:1px solid #966600;background:#fff4cc;color:#2a1f04;
+}
+.sb-ctrl-btn:hover:enabled{background:#fff8e0}
+.sb-ctrl-btn[aria-pressed=true]{background:#1b1609;border-color:#1b1609;color:#ffd336}
+.sb-swatches{display:inline-flex;align-items:center;gap:6px;padding:3px 7px;border-radius:999px;background:#1b160918}
+.sb-swatch{
+  width:16px;height:16px;padding:0;border-radius:50%;border:1.5px solid #2b210555;cursor:pointer;
+}
+.sb-swatch[aria-pressed=true]{border-color:#1b1609;box-shadow:0 0 0 2px #fff4cc;transform:scale(1.12)}
+.sb-hint{font-size:10.5px;font-weight:600;letter-spacing:.4px;color:#5a5244;opacity:.88;text-align:center}
+
+/* Fosi Audio top-loading CD player skin (hardware-only controls) */
+.wa-rack.cd-only{width:min(480px,100%)}
+.wa-win.cd-mode{
+  background:linear-gradient(165deg,#eae9e6 0%,#d3d1cd 56%,#bfbdb8 100%);
+  border-color:#96948f;color:#1b1a18;overflow:visible;
+}
+.wa-win.cd-mode .wa-titlebar{
+  background:linear-gradient(180deg,#f2f1ee,#dfddd9);border-bottom-color:#b4b2ad;
+  border-radius:13px 13px 0 0;
+}
+.wa-win.cd-mode .wa-tb-title{color:#3c3b38}
+.fc-stage{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:22px 22px 24px;
+}
+.fc-main-row{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap}
+.fc-deck-wrap{position:relative;width:clamp(228px,42vw,278px);flex:none}
+.fc-deck-box{position:relative;perspective:760px;display:block}
+.fc-deck-box svg{display:block;width:100%;height:auto}
+.fc-cd-slot{
+  position:absolute;left:15.2%;top:11.9%;width:69.7%;aspect-ratio:1;z-index:2;
+  border-radius:50%;pointer-events:none;overflow:hidden;
+  transition:transform .58s cubic-bezier(.22,.9,.28,1),opacity .28s ease;
+  filter:drop-shadow(0 8px 14px #00000040);
+}
+.fc-cd-slot.is-out{
+  opacity:1;pointer-events:auto;cursor:pointer;
+  transform:translate(0,-54%) scale(0.96);
+}
+.fc-cd-slot.is-out:hover{transform:translate(0,-60%) scale(1)}
+.fc-cd-slot svg{width:100%;height:100%;display:block;position:relative;z-index:2}
+/* Stationary high-contrast optical diffraction sheen (real CD butterfly rainbow wedges!) */
+.fc-cd-slot::after{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;
+  mask-image:radial-gradient(circle,transparent 0 38%,#000 39.2% 94.5%,transparent 96%);
+  -webkit-mask-image:radial-gradient(circle,transparent 0 38%,#000 39.2% 94.5%,transparent 96%);
+  background:conic-gradient(from 14deg,
+    rgba(255,255,255,.78) 0deg,rgba(82,226,255,.68) 18deg,rgba(124,255,176,.58) 34deg,
+    rgba(255,232,102,.62) 50deg,rgba(255,108,196,.58) 68deg,rgba(118,108,255,.42) 86deg,
+    rgba(18,22,28,.46) 114deg,rgba(18,22,28,.48) 162deg,
+    rgba(255,255,255,.72) 184deg,rgba(255,112,198,.58) 202deg,rgba(255,232,96,.56) 220deg,
+    rgba(110,255,178,.58) 238deg,rgba(78,216,255,.66) 256deg,rgba(130,118,255,.44) 274deg,
+    rgba(18,22,28,.48) 306deg,rgba(18,22,28,.38) 342deg,rgba(255,255,255,.78) 360deg);
+  mix-blend-mode:hard-light;opacity:.76;
+}
+.fc-cd-slot.art-disc::after{
+  background:linear-gradient(128deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,.22) 48%,rgba(255,255,255,0) 64%,rgba(0,0,0,.12) 100%);
+  mix-blend-mode:screen;opacity:.62;
+}
+.fc-cd-slot[data-cd="gold"]::after{
+  background:conic-gradient(from 20deg,
+    rgba(255,252,214,.74) 0deg,rgba(255,212,72,.62) 22deg,rgba(130,255,170,.42) 42deg,
+    rgba(255,130,90,.42) 64deg,rgba(56,36,6,.52) 108deg,rgba(56,36,6,.48) 166deg,
+    rgba(255,246,192,.7) 188deg,rgba(110,226,255,.44) 214deg,rgba(255,218,88,.58) 238deg,
+    rgba(255,140,192,.36) 262deg,rgba(52,34,6,.52) 308deg,rgba(255,252,214,.74) 360deg);
+  mix-blend-mode:hard-light;opacity:.72;
+}
+.fc-cd-slot[data-cd="cobalt"]::after{
+  background:conic-gradient(from 16deg,
+    rgba(220,248,255,.72) 0deg,rgba(62,222,255,.64) 26deg,rgba(156,128,255,.52) 52deg,
+    rgba(255,112,214,.38) 76deg,rgba(6,22,48,.58) 122deg,rgba(6,22,48,.52) 166deg,
+    rgba(210,248,255,.66) 190deg,rgba(82,255,210,.52) 218deg,rgba(104,172,255,.54) 248deg,
+    rgba(8,24,52,.56) 302deg,rgba(220,248,255,.72) 360deg);
+  mix-blend-mode:hard-light;opacity:.78;
+}
+.fc-cd-slot[data-cd="black"]::after{
+  background:conic-gradient(from 22deg,
+    rgba(235,242,255,.62) 0deg,rgba(88,214,255,.56) 24deg,rgba(168,120,255,.54) 48deg,
+    rgba(255,108,198,.44) 72deg,rgba(6,8,14,.62) 114deg,rgba(6,8,14,.6) 172deg,
+    rgba(228,238,255,.58) 192deg,rgba(86,252,204,.48) 218deg,rgba(108,182,255,.52) 246deg,
+    rgba(255,132,208,.4) 270deg,rgba(6,8,14,.58) 316deg,rgba(235,242,255,.62) 360deg);
+  mix-blend-mode:screen;opacity:.82;
+}
+@keyframes cdSheenPulse{
+  0%,100%{filter:brightness(1) saturate(1)}
+  50%{filter:brightness(1.12) saturate(1.18)}
+}
+.wa-overlay.is-playing .fc-deck-box:not(.cd-ejected) .fc-cd-slot::after{
+  animation:cdSheenPulse 1.6s ease-in-out infinite;
+}
+.fc-cd-art{
+  position:absolute;inset:2.2%;width:95.6%;height:95.6%;border-radius:50%;
+  object-fit:cover;pointer-events:none;z-index:1;display:none;opacity:0;transition:opacity .25s ease;
+  mask-image:radial-gradient(circle,transparent 0 38%,#000 39.2% 91.5%,transparent 92.8%);
+  -webkit-mask-image:radial-gradient(circle,transparent 0 38%,#000 39.2% 91.5%,transparent 92.8%);
+}
+.fc-cd-slot.art-disc .fc-cd-art{display:block}
+.fc-cd-slot.art-disc .fc-cd-art.loaded{opacity:1}
+.fc-cd-slot.art-disc .fc-cd-art{
+  animation:exReelSpin .55s linear infinite;animation-play-state:paused;
+}
+.wa-overlay.is-playing .fc-deck-box:not(.cd-ejected) .fc-cd-slot.art-disc .fc-cd-art{
+  animation-play-state:running;
+}
+.fc-disc-spin{transform-box:fill-box;transform-origin:center}
+.wa-overlay.is-playing .fc-deck-box:not(.cd-ejected) .fc-disc-spin{
+  animation:exReelSpin .55s linear infinite;
+}
+.fc-lid-ring{
+  position:absolute;left:15.2%;top:11.9%;width:69.7%;aspect-ratio:1;z-index:3;
+  border-radius:50%;pointer-events:none;
+  border:2px solid #9c9a9599;
+  background:linear-gradient(128deg,#ffffff36 0%,transparent 36%,#ffffff48 48%,transparent 58%,#0000000a 100%);
+  transform-origin:50% 4%;
+  transition:transform .52s cubic-bezier(.34,.12,.22,1),box-shadow .4s ease;
+}
+.fc-deck-box.lid-open .fc-lid-ring{
+  transform:rotateX(58deg);
+  box-shadow:0 18px 28px #00000028;
+}
+.fc-laser-led{
+  position:absolute;left:49%;top:40.2%;width:2.2%;aspect-ratio:1;border-radius:50%;
+  z-index:3;pointer-events:none;background:#ff4e2b;opacity:0;transition:opacity .25s ease;
+}
+.wa-overlay.is-playing .fc-deck-box:not(.cd-ejected) .fc-laser-led{
+  opacity:.75;box-shadow:0 0 8px #ff4e2b;
+}
+.fc-hs{
+  position:absolute;border:0;background:transparent;padding:0;border-radius:50%;
+  cursor:pointer;z-index:5;top:83.8%;width:6.8%;height:5.7%;box-shadow:none;
+}
+.fc-hs:hover:enabled{background:#ffffff42;border:0}
+.fc-hs:active:enabled{transform:scale(0.93);background:#00000018}
+.fc-hs.in{left:11.0%}.fc-hs.out{left:18.2%}.fc-hs.play{left:25.4%}
+.fc-hs.prev{left:63.3%}.fc-hs.next{left:70.5%}.fc-hs.stop{left:77.7%}
+.fc-oled-live{
+  position:absolute;left:35.8%;top:83.8%;width:24%;height:7.6%;z-index:4;pointer-events:none;
+  display:grid;place-items:center;border-radius:3px;background:#181a1c;
+  font-family:Consolas,monospace;font-size:clamp(8px,1.5vw,10px);font-weight:700;letter-spacing:.6px;color:#a9ceb9;
+}
+.fc-vol-col{
+  display:grid;justify-items:center;gap:8px;padding:12px 10px;border-radius:12px;
+  background:#ceccc7;border:1px solid #a2a09b;box-shadow:inset 0 1px 0 #ffffff80;
+}
+.fc-vol-col span{font-family:Consolas,monospace;font-size:10px;font-weight:700;color:#4a4843;letter-spacing:.6px}
+.fc-vol-slider{
+  -webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;
+  width:24px;height:152px;background:transparent;border:0;padding:0;margin:0;cursor:pointer;box-shadow:none;
+}
+.fc-vol-slider::-webkit-slider-runnable-track{
+  width:6px;border-radius:99px;background:#1e1d1b;
+}
+.fc-vol-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;margin-left:-8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff7846,#d94e1f 68%,#9e320e);
+  border:1.5px solid #7d2508;box-shadow:0 2px 6px #00000044;
+}
+.fc-controls-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.fc-eject-btn{
+  padding:4px 12px;height:25px;border-radius:999px;font-size:10px;font-weight:750;letter-spacing:.7px;
+  border:1px solid #8a8882;background:#f4f3f0;color:#272522;
+}
+.fc-eject-btn:hover:enabled{background:#fff}
+.fc-swatches{display:inline-flex;align-items:center;gap:6px;padding:3px 7px;border-radius:999px;background:#1b1a1814}
+.fc-swatch{
+  width:16px;height:16px;padding:0;border-radius:50%;border:1.5px solid #3c3a3655;cursor:pointer;
+}
+.fc-swatch[aria-pressed=true]{border-color:#1b1a18;box-shadow:0 0 0 2px #f4f3f0;transform:scale(1.12)}
+.fc-hint{font-size:10.5px;font-weight:600;letter-spacing:.4px;color:#4a4843;opacity:.85;text-align:center}
 
 /* Responsive */
 @media(max-width:980px){
@@ -843,7 +1464,41 @@ body.wa-open{overflow:hidden}
   </div>
   <div class="bottom"><p class="muted">LP2 encodes locally with atracdenc. Keep stable power connected while recording until TOC Edit / Data Save finishes.</p></div>
   <details class="disc-list"><summary id="discSummary">Disc contents</summary><div id="discTracks" class="disc-table"></div></details>
+  <section class="ex610-shelf" id="ex610Shelf">
+    <div class="ex610-shelf-head">
+      <div><h3>Sony Walkman WM-EX610</h3><p>Metallic ice-blue cassette player · Auto Reverse · Groove Mega Bass</p></div>
+      <button type="button" id="openEx610Btn" class="primary">Open cassette player</button>
+    </div>
+    <div class="ex610-pair">
+      <div class="ex610-unit" aria-label="WM-EX610 front view">__EX610_FRONT_SVG__</div>
+      <div class="ex610-unit" aria-label="WM-EX610 back window view">__EX610_BACK_SVG__</div>
+      <div class="ex610-meta">
+        <strong>Interactive local tape deck</strong>
+        <small>Switch the full-screen player into EX610 mode to load/eject a cassette behind the hinged clamshell door and control playback from the chrome Play, Stop, FF/CUE, and REW/REVIEW buttons.</small>
+      </div>
+    </div>
+    <div class="hw-shelf-row">
+      <div class="hw-unit-sb" aria-label="Audio-Technica Sound Burger AT-SB727">__SOUND_BURGER_SVG__</div>
+      <div class="ex610-meta">
+        <strong>Audio-Technica Sound Burger AT-SB727</strong>
+        <small>Mustard-yellow wireless turntable with ribbed hood, strobe platter, aluminum tonearm, and clickable 33 / 45 RPM speed toggle.</small>
+        <div class="row" style="margin-top:6px"><button type="button" id="openSbBtn" class="primary">Open turntable</button></div>
+      </div>
+    </div>
+    <div class="hw-shelf-row">
+      <div class="hw-unit-fc" aria-label="Fosi Audio CD Player">__FOSI_CD_SVG__</div>
+      <div class="ex610-meta">
+        <strong>Fosi Audio Top-Loading CD Player</strong>
+        <small>Brushed silver deck with clear circular lid, spinning optical CD, live OLED clock, and the tactile orange side volume slider.</small>
+        <div class="row" style="margin-top:6px"><button type="button" id="openCdBtn" class="primary">Open CD player</button></div>
+      </div>
+    </div>
+  </section>
   <details class="logbox"><summary>Operation log</summary><pre id="log" class="log"></pre></details>
+  <template id="tplEx610Front">__EX610_FRONT_SVG__</template>
+  <template id="tplEx610Back">__EX610_BACK_SVG__</template>
+  <template id="tplSoundBurger">__SOUND_BURGER_SVG__</template>
+  <template id="tplFosiCd">__FOSI_CD_SVG__</template>
 </main>
 <script>
 __QUEUE_SYNC__

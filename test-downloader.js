@@ -127,10 +127,13 @@ async function main() {
     assert.ok(searchArgs.includes('ytsearch1:EPO Down Town official audio'));
     assert.ok(!searchArgs.includes('--no-playlist'));
 
-    // 5. Command preview
+    // 5. Command preview uses portable relative paths (never leaks absolute user dirs)
     const preview = dl.formatCommandPreview({ folder: '05 - Yokohama Nights', opts, urlsCount: 30 });
     assert.match(preview, /--sleep-interval 18 --max-sleep-interval 32/);
     assert.match(preview, /--sleep-requests 3/);
+    assert.match(preview, /-a "05 - Yokohama Nights\/urls\.txt"/);
+    assert.match(preview, /-P "05 - Yokohama Nights"/);
+    assert.ok(!/[A-Za-z]:\\/.test(preview), 'preview must not contain absolute Windows paths');
 
     // 6. Error classification
     assert.equal(dl.classifyError('ERROR: HTTP Error 429: Too Many Requests').kind, 'rate_limit');

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 316" role="img" aria-label="Fosi Audio Top-Loading CD Player">
+  <defs>
+    <linearGradient id="fcBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7e6e3"/>
+      <stop offset="32%" stop-color="#d4d2ce"/>
+      <stop offset="72%" stop-color="#bebcb7"/>
+      <stop offset="100%" stop-color="#a8a6a1"/>
+    </linearGradient>
+    <linearGradient id="fcFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d0ceca"/>
+      <stop offset="45%" stop-color="#bfbdb8"/>
+      <stop offset="100%" stop-color="#9e9c97"/>
+    </linearGradient>
+    <radialGradient id="fcWell" cx="40%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#f2f1ee"/>
+      <stop offset="58%" stop-color="#d8d6d2"/>
+      <stop offset="100%" stop-color="#a9a7a2"/>
+    </radialGradient>
+    <linearGradient id="fcGlass" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="54%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="fcBtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#edece8"/>
+      <stop offset="100%" stop-color="#b5b3ae"/>
+    </linearGradient>
+    <radialGradient id="fcNotch" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#a4a29d"/>
+      <stop offset="65%" stop-color="#d0ceca"/>
+      <stop offset="100%" stop-color="#f1f0ec"/>
+    </radialGradient>
+    <clipPath id="fcWinClip">
+      <circle cx="132" cy="130" r="92"/>
+    </clipPath>
+    <filter id="fcShadow" x="-12%" y="-8%" width="124%" height="122%">
+      <feDropShadow dx="0" dy="11" stdDeviation="10" flood-color="#1a1917" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#fcShadow)">
+    <!-- Brushed aluminum top deck (rounded square) -->
+    <rect x="14" y="12" width="236" height="236" rx="28" fill="url(#fcBody)" stroke="#9a9893" stroke-width="1"/>
+    <rect x="15.5" y="13.5" width="233" height="233" rx="26.5" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.58"/>
+
+    <!-- Top circular window chamfered rim -->
+    <circle cx="132" cy="130" r="98" fill="#8f8d88" opacity="0.45"/>
+    <circle cx="132" cy="130" r="95" fill="#e8e6e2" stroke="#9e9c97" stroke-width="1"/>
+    <circle cx="132" cy="130" r="92" fill="url(#fcWell)" stroke="#7c7a75" stroke-width="1"/>
+
+    <g clip-path="url(#fcWinClip)">
+      <!-- Subtle top-left finger-lift thumb dimple -->
+      <circle cx="72" cy="68" r="19" fill="url(#fcNotch)" stroke="#9d9b96" stroke-width="0.8"/>
+
+      <!-- Fine Fosi Audio print under the clear lid -->
+      <g fill="#5b5954" font-family="Segoe UI, Arial, sans-serif" opacity="0.82">
+        <rect x="108" y="45" width="8.5" height="8.5" rx="1.6" fill="none" stroke="#5b5954" stroke-width="1"/>
+        <text x="120" y="52.5" font-size="7.5" font-weight="650" letter-spacing="0.2">Fosi Audio</text>
+      </g>
+
+      <!-- Matte-black optical CD pickup mechanism carriage -->
+      <path d="M116 130 A20 20 0 0 1 132 110 L176 92 L188 106 L210 106 L210 156 L186 156 L176 170 L132 150 A20 20 0 0 1 116 130 Z"
+            fill="#232528" stroke="#111214" stroke-width="1"/>
+      <rect x="164" y="109" width="38" height="42" rx="3" fill="#181a1d" stroke="#34383d" stroke-width="0.8"/>
+      <line x1="168" y1="120" x2="198" y2="120" stroke="#3b4046" stroke-width="1"/>
+      <line x1="168" y1="128" x2="198" y2="128" stroke="#3b4046" stroke-width="1"/>
+      <line x1="168" y1="136" x2="198" y2="136" stroke="#3b4046" stroke-width="1"/>
+
+      <!-- Center magnetic CD spindle hub -->
+      <circle cx="132" cy="130" r="21" fill="#2e3136" stroke="#141618" stroke-width="1"/>
+      <circle cx="132" cy="130" r="14" fill="none" stroke="#555a61" stroke-width="1"/>
+      <circle cx="132" cy="130" r="8" fill="#16181b" stroke="#6d7279" stroke-width="0.9"/>
+      <circle cx="132" cy="130" r="2.6" fill="#d0ceca"/>
+
+      <!-- Top acrylic glass sheen -->
+      <circle cx="132" cy="130" r="92" fill="url(#fcGlass)"/>
+    </g>
+
+    <!-- Front control face panel (echoing the physical unit) -->
+    <rect x="14" y="254" width="236" height="46" rx="10" fill="url(#fcFront)" stroke="#92908b" stroke-width="1"/>
+    <rect x="15.5" y="255.5" width="233" height="43" rx="8.5" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.45"/>
+
+    <!-- Left 3 round brushed buttons -->
+    <g>
+      <circle cx="38" cy="274" r="6.5" fill="url(#fcBtn)" stroke="#6f6d68" stroke-width="0.9"/>
+      <circle cx="38" cy="274" r="1.9" fill="#d94e1f"/>
+      <text x="38" y="291" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="5.2" font-weight="700" fill="#32312e">⏻/IN</text>
+
+      <circle cx="57" cy="274" r="6.5" fill="url(#fcBtn)" stroke="#6f6d68" stroke-width="0.9"/>
+      <text x="57" y="291" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="5.2" font-weight="700" fill="#32312e">≡/OUT</text>
+
+      <circle cx="76" cy="274" r="6.5" fill="url(#fcBtn)" stroke="#6f6d68" stroke-width="0.9"/>
+      <text x="76" y="291" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="5.2" font-weight="700" fill="#32312e">►||</text>
+    </g>
+
+    <!-- Center dark OLED display -->
+    <rect x="92" y="263" width="68" height="27" rx="3.5" fill="#181a1c" stroke="#585652" stroke-width="1"/>
+    <text x="126" y="279.5" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" letter-spacing="1" fill="#a5c7b7" opacity="0.94">CD · 00:00</text>
+
+    <!-- Right 3 round brushed buttons + headphone jack -->
+    <g>
+      <circle cx="176" cy="274" r="6.5" fill="url(#fcBtn)" stroke="#6f6d68" stroke-width="0.9"/>
+      <text x="176" y="291" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="5.2" font-weight="700" fill="#32312e">◄◄</text>
+
+      <circle cx="195" cy="274" r="6.5" fill="url(#fcBtn)" stroke="#6f6d68" stroke-width="0.9"/>
+      <text x="195" y="291" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="5.2" font-weight="700" fill="#32312e">►►</text>
+
+      <circle cx="214" cy="274" r="6.5" fill="url(#fcBtn)" stroke="#6f6d68" stroke-width="0.9"/>
+      <text x="214" y="291" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="5.2" font-weight="700" fill="#32312e">REC/■</text>
+
+      <circle cx="233" cy="274" r="6.8" fill="#18191b" stroke="#6d6b66" stroke-width="1.2"/>
+      <circle cx="233" cy="274" r="3.6" fill="#090a0b"/>
+    </g>
+
+    <!-- Subtle orange accent line echoing the side linear volume knob -->
+    <rect x="247.5" y="72" width="4" height="114" rx="2" fill="#2c2a28" opacity="0.85"/>
+    <circle cx="249.5" cy="148" r="5.5" fill="#d94e1f" stroke="#9e320e" stroke-width="0.7"/>
+  </g>
+</svg>

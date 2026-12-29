@@ -12,7 +12,7 @@ const icons={
   plus:'M3 5h13 M3 10h13 M3 15h7 M17 13v9 M12.5 17.5h9',
   download:'M12 3v12 M7 10l5 5 5-5 M4 16v4h16v-4',
   refresh:'M20 4v6h-6 M20 10a8 8 0 1 0-1 7',
-  play:'M7 4l12 8-12 8z', close:'M6 6l12 12 M18 6L6 18',
+  play:'M7.5 4.5l12 7.5-12 7.5z', close:'M6 6l12 12 M18 6L6 18',
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
   save:'M5 3h14v18l-7-5-7 5z', list:'M4 6h1 M9 6h11 M4 12h1 M9 12h11 M4 18h1 M9 18h11',
   image:'M4 5h16v14H4z M8 10h.01 M4 16l5-5 4 4 3-3 4 4'
@@ -157,7 +157,7 @@ function updateRecLcd(){
     }
   });
 }
-views.Walkman.append(hero,playback,contents);views.Sessions.append(recoveryPanel,log);
+views.Walkman.append(hero,playback,contents,$('ex610Shelf'));views.Sessions.append(recoveryPanel,log);
 $('title').placeholder='Enter disc title';$('inspect').classList.add('primary');
 one('.hero p').textContent='Close other NetMD apps before connecting via USB.';
 $('add').classList.add('primary');

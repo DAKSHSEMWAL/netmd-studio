@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 416" role="img" aria-label="Audio-Technica Sound Burger AT-SB727">
+  <defs>
+    <linearGradient id="sbYellow" x1="0" y1="0" x2="1" y2="0.15">
+      <stop offset="0%" stop-color="#ffd02b"/>
+      <stop offset="18%" stop-color="#ffbc05"/>
+      <stop offset="78%" stop-color="#f2a700"/>
+      <stop offset="100%" stop-color="#d88f00"/>
+    </linearGradient>
+    <linearGradient id="sbYellowDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e59a00"/>
+      <stop offset="100%" stop-color="#be7d00"/>
+    </linearGradient>
+    <linearGradient id="sbBlack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#23262b"/>
+      <stop offset="42%" stop-color="#14161a"/>
+      <stop offset="100%" stop-color="#0d0e11"/>
+    </linearGradient>
+    <linearGradient id="sbGloss" x1="0" y1="0" x2="1" y2="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="46%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="56%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="sbMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f5f2"/>
+      <stop offset="48%" stop-color="#c9c6be"/>
+      <stop offset="100%" stop-color="#8b8882"/>
+    </linearGradient>
+    <linearGradient id="sbArm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6b6e72"/>
+      <stop offset="38%" stop-color="#eff1f2"/>
+      <stop offset="68%" stop-color="#a8adb2"/>
+      <stop offset="100%" stop-color="#4d5054"/>
+    </linearGradient>
+    <radialGradient id="sbPlatter" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#2d3035"/>
+      <stop offset="62%" stop-color="#181a1d"/>
+      <stop offset="100%" stop-color="#0e0f11"/>
+    </radialGradient>
+    <radialGradient id="sbCap" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffe15c"/>
+      <stop offset="60%" stop-color="#ffbb08"/>
+      <stop offset="100%" stop-color="#c98600"/>
+    </radialGradient>
+    <clipPath id="sbWinClip">
+      <circle cx="92" cy="316" r="61"/>
+    </clipPath>
+    <filter id="sbShadow" x="-16%" y="-6%" width="132%" height="114%">
+      <feDropShadow dx="0" dy="11" stdDeviation="10" flood-color="#1a1917" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#sbShadow)">
+    <!-- Slight side OPEN latch tab -->
+    <path d="M19 306 L24 303 L24 329 L19 326 Z" fill="#1b1d20"/>
+
+    <!-- Iconic yellow rounded-bottom chassis -->
+    <path d="M24 12 Q24 8 28 8 L156 8 Q160 8 160 12 L160 320 A68 68 0 0 1 24 320 Z"
+          fill="url(#sbYellow)" stroke="#b87c00" stroke-width="1"/>
+    <!-- Subtle inner lip highlight -->
+    <path d="M25.5 12 Q25.5 9.5 28 9.5 L156 9.5 Q158.5 9.5 158.5 12 L158.5 320 A66.5 66.5 0 0 1 25.5 320 Z"
+          fill="none" stroke="#fff3a8" stroke-width="0.9" opacity="0.55"/>
+
+    <!-- Top horizontal grip ribs -->
+    <g stroke="#c78700" stroke-width="0.7" opacity="0.72">
+      <line x1="25" y1="16" x2="159" y2="16"/>
+      <line x1="25" y1="21" x2="159" y2="21"/>
+      <line x1="25" y1="26" x2="159" y2="26"/>
+      <line x1="25" y1="31" x2="159" y2="31"/>
+      <line x1="25" y1="36" x2="159" y2="36"/>
+      <line x1="25" y1="41" x2="159" y2="41"/>
+      <line x1="25" y1="46" x2="159" y2="46"/>
+      <line x1="25" y1="51" x2="159" y2="51"/>
+      <line x1="25" y1="56" x2="159" y2="56"/>
+      <line x1="25" y1="61" x2="159" y2="61"/>
+      <line x1="25" y1="66" x2="159" y2="66"/>
+      <line x1="25" y1="71" x2="159" y2="71"/>
+      <line x1="25" y1="76" x2="159" y2="76"/>
+      <line x1="25" y1="81" x2="159" y2="81"/>
+    </g>
+    <!-- Top two recessed stainless screws -->
+    <g>
+      <circle cx="38" cy="24" r="4.8" fill="#a87000" opacity="0.4"/>
+      <circle cx="38" cy="24" r="3.6" fill="url(#sbMetal)" stroke="#6d6a63" stroke-width="0.6"/>
+      <line x1="36.2" y1="22.2" x2="39.8" y2="25.8" stroke="#4a4844" stroke-width="0.7"/>
+      <line x1="39.8" y1="22.2" x2="36.2" y2="25.8" stroke="#4a4844" stroke-width="0.7"/>
+
+      <circle cx="146" cy="24" r="4.8" fill="#a87000" opacity="0.4"/>
+      <circle cx="146" cy="24" r="3.6" fill="url(#sbMetal)" stroke="#6d6a63" stroke-width="0.6"/>
+      <line x1="144.2" y1="22.2" x2="147.8" y2="25.8" stroke="#4a4844" stroke-width="0.7"/>
+      <line x1="147.8" y1="22.2" x2="144.2" y2="25.8" stroke="#4a4844" stroke-width="0.7"/>
+    </g>
+
+    <!-- Glossy black top face panel -->
+    <path d="M29 90 L155 90 L155 320 A63 63 0 0 1 29 320 Z" fill="url(#sbBlack)" stroke="#090a0c" stroke-width="0.8"/>
+    <!-- Subtle diagonal window sheen -->
+    <path d="M29 90 L155 90 L155 245 L29 285 Z" fill="url(#sbGloss)"/>
+
+    <!-- Recessed POWER & SPEED switch cluster -->
+    <rect x="44" y="101" width="46" height="29" rx="2.5" fill="#17191d" stroke="#363a40" stroke-width="0.9"/>
+    <g class="sb-btn-power">
+      <rect x="49" y="106" width="16" height="12" rx="1.4" fill="url(#sbMetal)" stroke="#555" stroke-width="0.5"/>
+      <circle cx="57" cy="112" r="1.2" fill="#777"/>
+      <rect x="53.5" y="121.5" width="7" height="2.4" rx="0.6" fill="#2c3138" stroke="#68707a" stroke-width="0.5"/>
+    </g>
+    <g class="sb-btn-speed">
+      <rect x="70" y="106" width="16" height="12" rx="1.4" fill="url(#sbMetal)" stroke="#555" stroke-width="0.5"/>
+      <rect x="74.5" y="121.5" width="7" height="2.4" rx="0.6" fill="#2c3138" stroke="#68707a" stroke-width="0.5"/>
+    </g>
+    <!-- Vertical switch legends -->
+    <g fill="#a6adb4" font-family="Segoe UI, Arial, sans-serif" font-size="4.4" font-weight="600" letter-spacing="0.25">
+      <text x="58" y="150" transform="rotate(-90 58 150)">POWER</text>
+      <text x="76" y="150" transform="rotate(-90 76 150)">SPEED</text>
+      <text x="82.5" y="148" transform="rotate(-90 82.5 148)">33  45</text>
+    </g>
+
+    <!-- Iconic vertical outline SOUND BURGER branding -->
+    <g transform="translate(132 184) rotate(-90)" text-anchor="middle">
+      <text x="0" y="0" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="800" letter-spacing="1.4"
+            fill="none" stroke="#b6bec6" stroke-width="0.85">SOUND BURGER</text>
+      <text x="0" y="10.5" font-family="Segoe UI, Arial, sans-serif" font-size="4.5" font-weight="600" letter-spacing="0.45"
+            fill="#a7b0b8">WIRELESS STEREO DISC PLAYER SYSTEM   AT-SB727   audio-technica</text>
+    </g>
+
+    <!-- Subtle recessed clear tonearm bay window shape -->
+    <path d="M90 245 L151 245 L151 320 A59 59 0 0 1 33 320 A59 59 0 0 1 90 261 Z"
+          fill="#22252b" opacity="0.52"/>
+
+    <!-- Circular strobe platter bay -->
+    <circle cx="92" cy="316" r="61" fill="url(#sbPlatter)" stroke="#626870" stroke-width="1.3"/>
+    <g clip-path="url(#sbWinClip)">
+      <!-- Platter mat with 8 radial strobe bars (can spin!) -->
+      <g class="sb-platter-spin">
+        <circle cx="92" cy="316" r="57" fill="#1b1d20" stroke="#45494e" stroke-width="0.9"/>
+        <g stroke="#d9d6cf" stroke-width="2.1" stroke-linecap="round" opacity="0.78">
+          <line x1="92" y1="264" x2="92" y2="281"/>
+          <line x1="92" y1="351" x2="92" y2="368"/>
+          <line x1="40" y1="316" x2="57" y2="316"/>
+          <line x1="127" y1="316" x2="144" y2="316"/>
+          <line x1="55.2" y1="279.2" x2="67.2" y2="291.2"/>
+          <line x1="116.8" y1="340.8" x2="128.8" y2="352.8"/>
+          <line x1="128.8" y1="279.2" x2="116.8" y2="291.2"/>
+          <line x1="67.2" y1="340.8" x2="55.2" y2="352.8"/>
+        </g>
+        <circle cx="92" cy="316" r="19" fill="#121417" stroke="#2f3338" stroke-width="1"/>
+      </g>
+
+      <!-- Cylindrical aluminum tonearm + cartridge head (pivot at top) -->
+      <g class="sb-tonearm">
+        <rect x="97" y="232" width="11" height="84" rx="2.5" fill="url(#sbArm)" stroke="#232528" stroke-width="0.5"/>
+        <path d="M96 312 L113 312 L116 336 L98 340 Z" fill="#2c2f34" stroke="#111214" stroke-width="0.8"/>
+        <rect x="100" y="334" width="12" height="6" rx="1" fill="#d8d5ce"/>
+      </g>
+
+      <!-- Smoked acrylic window diagonal glint -->
+      <path d="M36 270 L148 250 L148 286 L36 306 Z" fill="#ffffff" opacity="0.06"/>
+    </g>
+
+    <!-- OPEN indicator arrow above left latch -->
+    <text x="34" y="280" transform="rotate(-90 34 280)" font-family="Segoe UI, Arial, sans-serif" font-size="4.6" font-weight="700" letter-spacing="0.4" fill="#c7ccd1">◄OPEN</text>
+
+    <!-- Iconic yellow left-side clamp arm + center spindle cap -->
+    <g>
+      <path d="M24 301 L92 301 A15 15 0 0 1 92 331 L24 331 Z" fill="#0d0e11" stroke="#303438" stroke-width="0.8"/>
+      <path d="M24 304.5 L92 304.5 A11.5 11.5 0 0 1 92 327.5 L24 327.5 Z" fill="url(#sbYellow)" stroke="#c78800" stroke-width="0.8"/>
+      <circle cx="92" cy="316" r="14.5" fill="url(#sbCap)" stroke="#c78800" stroke-width="1"/>
+      <circle cx="92" cy="316" r="11.8" fill="none" stroke="#fff3a8" stroke-width="0.7" opacity="0.5"/>
+    </g>
+  </g>
+</svg>

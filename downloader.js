@@ -394,16 +394,26 @@ function quotePs(arg) {
   return `"${String(arg).replace(/"/g, '`"')}"`;
 }
 
+function toRelativeDisplay(p) {
+  if (!p) return null;
+  const resolved = path.resolve(p);
+  if (resolved.startsWith(core.ROOT + path.sep)) {
+    return path.relative(core.ROOT, resolved).replace(/\\/g, '/');
+  }
+  return path.basename(resolved);
+}
+
 function formatCommandPreview({ folder, opts, urlsCount = 0 }) {
-  const { absPath } = safeFolder(folder);
+  const { folder: relFolder } = safeFolder(folder);
+  const relDir = relFolder.replace(/\\/g, '/');
   const lines = ['yt-dlp'];
   if (opts.cookieSource === 'file' && opts.cookiesFile) {
-    lines.push(`  --cookies ${quotePs(path.resolve(core.ROOT, opts.cookiesFile))}`);
+    lines.push(`  --cookies ${quotePs(opts.cookiesFile.replace(/\\/g, '/'))}`);
   } else if (opts.cookieSource !== 'none' && opts.cookieSource !== 'file') {
     const spec = opts.cookieProfile ? `${opts.cookieSource}:${opts.cookieProfile}` : opts.cookieSource;
     lines.push(`  --cookies-from-browser ${spec}`);
   }
-  lines.push(`  -a ${quotePs(path.join(absPath, 'urls.txt'))}`);
+  lines.push(`  -a ${quotePs(`${relDir}/urls.txt`)}`);
   lines.push('  -f bestaudio');
   lines.push(`  -x --audio-format ${opts.format}`);
   if (opts.embedMetadata) lines.push('  --embed-metadata');
@@ -413,8 +423,8 @@ function formatCommandPreview({ folder, opts, urlsCount = 0 }) {
   lines.push(`  --sleep-interval ${opts.minCooldown} --max-sleep-interval ${opts.maxCooldown}`);
   lines.push(`  --retries ${opts.retries} --fragment-retries ${opts.fragmentRetries} --retry-sleep http:exp=2:30 --socket-timeout ${opts.socketTimeout}`);
   if (opts.limitRate) lines.push(`  --limit-rate ${opts.limitRate}`);
-  if (opts.useArchive) lines.push(`  --download-archive ${quotePs(path.join(absPath, 'downloaded.txt'))}`);
-  lines.push(`  -P ${quotePs(absPath)}`);
+  if (opts.useArchive) lines.push(`  --download-archive ${quotePs(`${relDir}/downloaded.txt`)}`);
+  lines.push(`  -P ${quotePs(relDir)}`);
   lines.push(`  -o ${quotePs(opts.keepNumbering ? '%(autonumber)02d - %(title).120B.%(ext)s' : '%(title).120B.%(ext)s')}`);
   const header = urlsCount
     ? `# NetMD Studio runs these one track at a time (${urlsCount} queued) with stable numbering and auto-pause on 429/auth blocks.\n`
@@ -535,7 +545,6 @@ function loadFolder(relative) {
   const { urls, invalid } = parseUrls(rawUrls);
   return {
     folder,
-    absPath,
     exists,
     rawUrls,
     urlsCount: urls.length,
@@ -631,8 +640,8 @@ function createDownloader() {
       p.on('error', () => {});
     }
     return {
-      ytDlp: { available: !!ytDlpPath, path: ytDlpPath, version: cachedVersion },
-      ffmpeg: { available: !!core.ffmpeg, path: core.ffmpeg },
+      ytDlp: { available: !!ytDlpPath, path: toRelativeDisplay(ytDlpPath), version: cachedVersion },
+      ffmpeg: { available: !!core.ffmpeg, path: toRelativeDisplay(core.ffmpeg) },
       folders: listFolders(),
       presets: Object.values(PRESETS),
       state: getState()
