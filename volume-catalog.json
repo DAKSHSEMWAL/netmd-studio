@@ -722,5 +722,196 @@
         "duration": 263.84
       }
     ]
+  },
+  {
+    "id": "06",
+    "kind": "playlist",
+    "title": "06 - Velvet Signal",
+    "source": "Studio playlist",
+    "tracks": [
+      {
+        "artist": "Air",
+        "song": "La femme d'argent",
+        "title": "Air - La femme d'argent",
+        "duration": 431
+      },
+      {
+        "artist": "Massive Attack",
+        "song": "Teardrop",
+        "title": "Massive Attack - Teardrop",
+        "duration": 329
+      },
+      {
+        "artist": "Portishead",
+        "song": "Glory Box",
+        "title": "Portishead - Glory Box",
+        "duration": 306
+      },
+      {
+        "artist": "Zero 7",
+        "song": "Destiny",
+        "title": "Zero 7 - Destiny",
+        "duration": 338
+      },
+      {
+        "artist": "Morcheeba",
+        "song": "The Sea",
+        "title": "Morcheeba - The Sea",
+        "duration": 347
+      },
+      {
+        "artist": "Bonobo",
+        "song": "Kiara",
+        "title": "Bonobo - Kiara",
+        "duration": 230
+      },
+      {
+        "artist": "Thievery Corporation",
+        "song": "Lebanese Blonde",
+        "title": "Thievery Corporation - Lebanese Blonde",
+        "duration": 288
+      },
+      {
+        "artist": "Röyksopp",
+        "song": "Eple",
+        "title": "Röyksopp - Eple",
+        "duration": 216
+      },
+      {
+        "artist": "Air",
+        "song": "Kelly Watch the Stars",
+        "title": "Air - Kelly Watch the Stars",
+        "duration": 224
+      },
+      {
+        "artist": "Jamiroquai",
+        "song": "Virtual Insanity",
+        "title": "Jamiroquai - Virtual Insanity",
+        "duration": 340
+      },
+      {
+        "artist": "Groove Armada",
+        "song": "At the River",
+        "title": "Groove Armada - At the River",
+        "duration": 392
+      },
+      {
+        "artist": "St Germain",
+        "song": "Rose Rouge",
+        "title": "St Germain - Rose Rouge",
+        "duration": 416
+      },
+      {
+        "artist": "Khruangbin",
+        "song": "Time (You and I)",
+        "title": "Khruangbin - Time (You and I)",
+        "duration": 343
+      },
+      {
+        "artist": "Men I Trust",
+        "song": "Show Me How",
+        "title": "Men I Trust - Show Me How",
+        "duration": 215
+      },
+      {
+        "artist": "Parcels",
+        "song": "Tieduprightnow",
+        "title": "Parcels - Tieduprightnow",
+        "duration": 249
+      },
+      {
+        "artist": "L'Impératrice",
+        "song": "Vanille fraise",
+        "title": "L'Impératrice - Vanille fraise",
+        "duration": 215
+      },
+      {
+        "artist": "Toro y Moi",
+        "song": "Freelance",
+        "title": "Toro y Moi - Freelance",
+        "duration": 228
+      },
+      {
+        "artist": "Jungle",
+        "song": "Busy Earnin'",
+        "title": "Jungle - Busy Earnin'",
+        "duration": 181
+      },
+      {
+        "artist": "Moby",
+        "song": "Porcelain",
+        "title": "Moby - Porcelain",
+        "duration": 241
+      },
+      {
+        "artist": "Nujabes",
+        "song": "Feather",
+        "title": "Nujabes - Feather",
+        "duration": 175
+      },
+      {
+        "artist": "DJ Shadow",
+        "song": "Midnight in a Perfect World",
+        "title": "DJ Shadow - Midnight in a Perfect World",
+        "duration": 302
+      },
+      {
+        "artist": "Nightmares on Wax",
+        "song": "You Wish",
+        "title": "Nightmares on Wax - You Wish",
+        "duration": 210
+      },
+      {
+        "artist": "Massive Attack",
+        "song": "Unfinished Sympathy",
+        "title": "Massive Attack - Unfinished Sympathy",
+        "duration": 308
+      },
+      {
+        "artist": "Portishead",
+        "song": "Sour Times",
+        "title": "Portishead - Sour Times",
+        "duration": 251
+      },
+      {
+        "artist": "Tricky",
+        "song": "Hell Is Round the Corner",
+        "title": "Tricky - Hell Is Round the Corner",
+        "duration": 226
+      },
+      {
+        "artist": "Boards of Canada",
+        "song": "Roygbiv",
+        "title": "Boards of Canada - Roygbiv",
+        "duration": 151
+      },
+      {
+        "artist": "Aphex Twin",
+        "song": "Xtal",
+        "title": "Aphex Twin - Xtal",
+        "duration": 294
+      },
+      {
+        "artist": "Four Tet",
+        "song": "She Moves She",
+        "title": "Four Tet - She Moves She",
+        "duration": 278
+      },
+      {
+        "artist": "Nujabes",
+        "song": "Aruarian Dance",
+        "title": "Nujabes - Aruarian Dance",
+        "duration": 250
+      },
+      {
+        "artist": "Air",
+        "song": "All I Need",
+        "title": "Air - All I Need",
+        "duration": 268
+      }
+    ],
+    "coverAlbum": "La Femme D'argent - Single",
+    "coverArtist": "La Femme D´Argent",
+    "coverYear": "2016"
   }
 ]

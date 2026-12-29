@@ -3,12 +3,13 @@ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'netmd-catalog-'));
 try{
   for(const name of ['volume-catalog.js','volume-catalog.json'])fs.copyFileSync(path.join(__dirname,name),path.join(temp,name));
   const catalog=require(path.join(temp,'volume-catalog.js')),original=catalog.load();
-  assert.deepEqual(original.map(v=>v.tracks.length),[32,29,36,28,30]);
+  assert.deepEqual(original.map(v=>v.tracks.length),[32,29,36,28,30,30]);
   assert(original.slice(0,4).every(v=>v.kind==='disc'&&v.tracks.every(t=>Number.isFinite(t.duration))));
   const updated=catalog.saveSnapshot({title:'Neon Jazz Express',tracks:[{title:'<script>literal title</script>',duration:123}]});
-  assert.equal(updated.length,5);assert.deepEqual(updated[4],original[4]);assert.equal(updated[3].id,'04');assert.equal(catalog.load()[3].tracks[0].duration,123);
+  assert.equal(updated.length,6);assert.deepEqual(updated[4],original[4]);assert.deepEqual(updated[5],original[5]);assert.equal(updated[3].id,'04');assert.equal(catalog.load()[3].tracks[0].duration,123);
   const before=fs.readFileSync(catalog.FILE,'utf8');
   assert.equal(original[4].kind,'playlist');
+  assert.equal(original[5].kind,'playlist');
   assert.throws(()=>catalog.saveSnapshot({title:original[4].title,tracks:[]}),/playlist/);
   assert.throws(()=>catalog.saveSnapshot({title:'',tracks:[]}),/title/);
   assert.throws(()=>catalog.saveSnapshot({title:'Test',tracks:[{title:'Broken',duration:-1}]}),/metadata/);

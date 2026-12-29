@@ -89,16 +89,204 @@ function harbour(){
   for(let x of [815,865]){line(x,278,x,236,'#191731',2);line(x,236,x-9,236,'#191731',2);circle(x-9,238,2,'#ffcc95')}
   return art+'</svg>'
 }
+// Original panoramic illustrations — one bespoke scene per collection volume.
+function neonBeginningsScene(){
+  let s=1047;const rnd=()=>((s=s*16807%2147483647)/2147483647);
+  let a='<defs>'+
+    '<linearGradient id="nbSky" x2="0" y2="1"><stop stop-color="#14102b"/><stop offset=".35" stop-color="#3c1b5e"/><stop offset=".68" stop-color="#b6377a"/><stop offset="1" stop-color="#ff8a65"/></linearGradient>'+
+    '<linearGradient id="nbSun" x2="0" y2="1"><stop stop-color="#fff099"/><stop offset=".48" stop-color="#ff7e5f"/><stop offset="1" stop-color="#d63384"/></linearGradient>'+
+    '<linearGradient id="nbGround" x2="0" y2="1"><stop stop-color="#1d1138"/><stop offset="1" stop-color="#0d0a1c"/></linearGradient>'+
+    '<radialGradient id="nbGlow"><stop stop-color="#ff6bb5" stop-opacity=".65"/><stop offset="1" stop-color="#ff6bb5" stop-opacity="0"/></radialGradient></defs>';
+  a+='<rect width="900" height="300" fill="url(#nbSky)"/>';
+  a+='<circle cx="585" cy="175" r="205" fill="url(#nbGlow)"/>';
+  for(let i=0;i<90;i++)a+='<circle cx="'+~~(rnd()*900)+'" cy="'+~~(rnd()*120)+'" r="'+(rnd()>.9?1.3:.55)+'" fill="#ffe6fb" opacity="'+(0.4+rnd()*0.6).toFixed(2)+'"/>';
+  // Striped retro-wave sun
+  a+='<circle cx="585" cy="168" r="76" fill="url(#nbSun)"/>';
+  for(let j=0;j<8;j++)a+='<rect x="502" y="'+(156+j*8.5)+'" width="166" height="'+(1.5+j*0.55)+'" fill="#6a245d" opacity=".88"/>';
+  // Distant jagged synth mountains
+  a+='<path d="M0 205 L75 154 L145 186 L230 132 L318 190 L405 148 L475 205 Z" fill="#2c1648"/>';
+  a+='<path d="M685 205 L748 150 L822 178 L900 136 L900 205 Z" fill="#251340"/>';
+  // Low skyline silhouette along the horizon
+  for(let x=0;x<900;){
+    const w=14+~~(rnd()*24),h=12+~~(rnd()*34),y=205-h;
+    a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#1c1133"/>';
+    if(rnd()>.55)a+='<rect x="'+(x+3)+'" y="'+(y+4)+'" width="3" height="2" fill="#46f0e8" opacity=".7"/>';
+    if(rnd()>.6)a+='<rect x="'+(x+w-6)+'" y="'+(y+9)+'" width="3" height="2" fill="#ff74c6" opacity=".65"/>';
+    x+=w+2;
+  }
+  // Perspective neon grid floor
+  a+='<rect y="205" width="900" height="95" fill="url(#nbGround)"/>';
+  a+='<line x1="0" y1="205" x2="900" y2="205" stroke="#53f6ff" stroke-width="1.8" opacity=".85"/>';
+  for(let i=0;i<9;i++){const y=205+Math.pow(i/8,1.9)*95;a+='<line x1="0" y1="'+y.toFixed(1)+'" x2="900" y2="'+y.toFixed(1)+'" stroke="#df4cb8" stroke-width="'+(0.6+i*0.1).toFixed(2)+'" opacity="'+(0.28+i*0.06).toFixed(2)+'"/>'}
+  for(let k=-10;k<=10;k++){a+='<line x1="'+(585+k*36)+'" y1="205" x2="'+(585+k*128)+'" y2="300" stroke="#7d4dff" stroke-width="0.9" opacity=".48"/>'}
+  return a;
+}
+function tokyoAfterDarkScene(){
+  let s=2089;const rnd=()=>((s=s*16807%2147483647)/2147483647);
+  let a='<defs>'+
+    '<linearGradient id="tdSky" x2="0" y2="1"><stop stop-color="#0b1024"/><stop offset=".48" stop-color="#1d1b3d"/><stop offset=".85" stop-color="#452344"/><stop offset="1" stop-color="#7a2c44"/></linearGradient>'+
+    '<linearGradient id="tdStreet" x2="0" y2="1"><stop stop-color="#2c1730"/><stop offset=".35" stop-color="#141126"/><stop offset="1" stop-color="#090812"/></linearGradient>'+
+    '<radialGradient id="tdHaze"><stop stop-color="#ff6b57" stop-opacity=".42"/><stop offset="1" stop-color="#ff6b57" stop-opacity="0"/></radialGradient></defs>';
+  a+='<rect width="900" height="300" fill="url(#tdSky)"/>';
+  a+='<ellipse cx="620" cy="222" rx="280" ry="120" fill="url(#tdHaze)"/>';
+  // Tall misty back skyline
+  for(let x=0;x<900;){
+    const w=20+~~(rnd()*34),h=65+~~(rnd()*125),y=235-h;
+    a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#171630"/>';
+    for(let yy=y+8;yy<226;yy+=8)for(let xx=x+4;xx<x+w-5;xx+=7)if(rnd()>.62)a+='<rect x="'+xx+'" y="'+yy+'" width="3.2" height="2" fill="'+['#ffd180','#ff758f','#6ee7ff','#ffe6b3'][~~(rnd()*4)]+'" opacity="'+(0.35+rnd()*0.45).toFixed(2)+'"/>';
+    x+=w+3;
+  }
+  // Iconic coral-red Tokyo Tower silhouette
+  a+='<path d="M620 44 L624 44 L630 112 L646 186 L674 235 L650 235 L635 196 L609 196 L594 235 L570 235 L598 186 L614 112 Z" fill="#d9444c"/>';
+  a+='<rect x="610" y="106" width="24" height="10" rx="1.5" fill="#fff0c9" opacity=".92"/>';
+  a+='<rect x="598" y="168" width="48" height="9" rx="1.5" fill="#ffbe76" opacity=".88"/>';
+  a+='<line x1="622" y1="44" x2="622" y2="20" stroke="#ff7a7a" stroke-width="2"/><circle cx="622" cy="19" r="2.2" fill="#ffe6e6"/>';
+  for(let y=66;y<188;y+=24)a+='<rect x="'+(612-(y-66)*0.12).toFixed(1)+'" y="'+y+'" width="'+(20+(y-66)*0.24).toFixed(1)+'" height="2.6" fill="#ffdfc2" opacity=".78"/>';
+  // Darker foreground towers + neon signs
+  const fg=[[390,145,42],[442,118,38],[705,126,46],[762,102,44],[818,138,52]];
+  for(const [x,y,w] of fg){
+    a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(235-y)+'" fill="#0f0e21"/>';
+    for(let yy=y+8;yy<226;yy+=7)for(let xx=x+5;xx<x+w-6;xx+=8)if(rnd()>.44)a+='<rect x="'+xx+'" y="'+yy+'" width="4" height="2.1" fill="'+['#ffca7a','#ff5e7e','#48d1ff','#fff1c2'][~~(rnd()*4)]+'" opacity=".85"/>';
+  }
+  a+='<rect x="448" y="156" width="5" height="44" rx="2" fill="#ff4d7d" opacity=".92"/>';
+  a+='<rect x="748" y="142" width="5" height="54" rx="2" fill="#4de2ff" opacity=".9"/>';
+  a+='<rect x="812" y="170" width="4" height="36" rx="2" fill="#ffbe55" opacity=".88"/>';
+  // Rain-slicked street reflection
+  a+='<rect y="235" width="900" height="65" fill="url(#tdStreet)"/>';
+  for(let i=0;i<110;i++){
+    const x=~~(rnd()*900),y=238+~~(rnd()*60),w=6+~~(rnd()*28);
+    const c=Math.abs(x-622)<60?'#ff5c66':rnd()>.55?'#49d8ff':'#ffba6b';
+    a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="1.5" fill="'+c+'" opacity="'+(0.22+rnd()*0.48).toFixed(2)+'"/>';
+  }
+  // Diagonal rain streaks
+  for(let i=0;i<72;i++){const x=~~(rnd()*920),y=~~(rnd()*245),l=12+~~(rnd()*24);a+='<line x1="'+x+'" y1="'+y+'" x2="'+(x-l*0.25).toFixed(1)+'" y2="'+(y+l)+'" stroke="#cfe6ff" stroke-width=".75" opacity="'+(0.12+rnd()*0.18).toFixed(2)+'"/>'}
+  return a;
+}
+function pacificCoastScene(){
+  let s=3071;const rnd=()=>((s=s*16807%2147483647)/2147483647);
+  let a='<defs>'+
+    '<linearGradient id="pcSky" x2="0" y2="1"><stop stop-color="#19668f"/><stop offset=".34" stop-color="#47a8bd"/><stop offset=".68" stop-color="#f7b267"/><stop offset="1" stop-color="#f4845f"/></linearGradient>'+
+    '<linearGradient id="pcSea" x2="0" y2="1"><stop stop-color="#e8946e"/><stop offset=".26" stop-color="#28899f"/><stop offset=".7" stop-color="#144f6b"/><stop offset="1" stop-color="#0d2f42"/></linearGradient>'+
+    '<linearGradient id="pcSun" x2="0" y2="1"><stop stop-color="#fff9cf"/><stop offset="1" stop-color="#ffaa64"/></linearGradient>'+
+    '<radialGradient id="pcHalo"><stop stop-color="#ffe5a3" stop-opacity=".75"/><stop offset="1" stop-color="#ff9966" stop-opacity="0"/></radialGradient></defs>';
+  a+='<rect width="900" height="300" fill="url(#pcSky)"/>';
+  a+='<circle cx="595" cy="182" r="180" fill="url(#pcHalo)"/>';
+  a+='<circle cx="595" cy="176" r="56" fill="url(#pcSun)"/>';
+  // Soft coastal clouds
+  for(let i=0;i<16;i++){const x=~~(rnd()*900),y=38+~~(rnd()*105),w=45+~~(rnd()*110);a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(3+rnd()*4).toFixed(1)+'" rx="3" fill="#ffe6c4" opacity="'+(0.22+rnd()*0.3).toFixed(2)+'"/>'}
+  // Distant coastal headland
+  a+='<path d="M0 198 Q120 156 260 176 Q360 190 438 198 Z" fill="#35586d" opacity=".72"/>';
+  a+='<path d="M690 198 Q785 138 900 152 L900 198 Z" fill="#234254"/>';
+  // Shimmering Pacific Ocean
+  a+='<rect y="198" width="900" height="102" fill="url(#pcSea)"/>';
+  for(let i=0;i<130;i++){
+    const y=202+~~(rnd()*94),spread=(y-190)*1.35,x=595+(rnd()*2-1)*spread;
+    a+='<rect x="'+(x-14).toFixed(1)+'" y="'+y+'" width="'+(12+rnd()*36).toFixed(1)+'" height="'+(1+rnd()*1.8).toFixed(1)+'" fill="#ffd599" opacity="'+(0.28+rnd()*0.52).toFixed(2)+'"/>';
+  }
+  // Sweeping highway cliff & curve on right
+  a+='<path d="M510 300 Q650 250 770 232 Q840 222 900 218 L900 300 Z" fill="#162e3d"/>';
+  a+='<path d="M555 300 Q680 256 790 237 Q850 228 900 225" fill="none" stroke="#ffd8a3" stroke-width="2" stroke-dasharray="10 9" opacity=".68"/>';
+  // Iconic swaying palm tree silhouettes
+  const palm=(px,py,h,lean)=>{
+    const tx=px+lean,ty=py-h;
+    a+='<path d="M'+px+' '+py+' Q'+(px+lean*0.35)+' '+(py-h*0.55)+' '+tx+' '+ty+'" fill="none" stroke="#102430" stroke-width="6.5" stroke-linecap="round"/>';
+    for(const [dx,dy,cx,cy] of [[-54,-8,-24,-24],[-46,18,-22,-4],[-18,-36,-6,-24],[24,-34,12,-24],[52,-12,26,-26],[44,16,22,-4],[8,24,10,8]]){
+      a+='<path d="M'+tx+' '+ty+' Q'+(tx+cx)+' '+(ty+cy)+' '+(tx+dx)+' '+(ty+dy)+'" fill="none" stroke="#102430" stroke-width="4.2" stroke-linecap="round"/>';
+    }
+  };
+  palm(732,262,158,-34);palm(820,250,186,-42);palm(496,304,116,26);
+  return a;
+}
+function neonJazzExpressScene(){
+  let s=4099;const rnd=()=>((s=s*16807%2147483647)/2147483647);
+  let a='<defs>'+
+    '<linearGradient id="njSky" x2="0" y2="1"><stop stop-color="#0d1833"/><stop offset=".48" stop-color="#1d3560"/><stop offset=".82" stop-color="#39597e"/><stop offset="1" stop-color="#7c6e5c"/></linearGradient>'+
+    '<linearGradient id="njRiver" x2="0" y2="1"><stop stop-color="#223659"/><stop offset=".5" stop-color="#132038"/><stop offset="1" stop-color="#0a1120"/></linearGradient>'+
+    '<linearGradient id="njBeam" x1="0" x2="1"><stop stop-color="#ffe7a6" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></linearGradient></defs>';
+  a+='<rect width="900" height="300" fill="url(#njSky)"/>';
+  for(let i=0;i<75;i++)a+='<circle cx="'+~~(rnd()*900)+'" cy="'+~~(rnd()*120)+'" r="'+(rnd()>.92?1.3:.55)+'" fill="#e8f1ff" opacity="'+(0.35+rnd()*0.55).toFixed(2)+'"/>';
+  // Warm jazz-club moon
+  a+='<circle cx="758" cy="76" r="24" fill="#fff0bd"/>';
+  // Distant city silhouette
+  for(let x=0;x<900;){const w=18+~~(rnd()*30),h=24+~~(rnd()*72),y=188-h;a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#182747"/>';for(let yy=y+6;yy<182;yy+=7)for(let xx=x+3;xx<x+w-4;xx+=6)if(rnd()>.66)a+='<rect x="'+xx+'" y="'+yy+'" width="2.8" height="1.6" fill="#ffcf75" opacity=".72"/>';x+=w+3}
+  // River
+  a+='<rect y="220" width="900" height="80" fill="url(#njRiver)"/>';
+  // Elevated arched steel viaduct
+  a+='<rect y="182" width="900" height="11" fill="#101a2e"/>';
+  for(let ax=20;ax<900;ax+=116){
+    a+='<path d="M'+ax+' 240 L'+ax+' 193 L'+(ax+116)+' 193 L'+(ax+116)+' 240 L'+(ax+98)+' 240 A40 36 0 0 0 '+(ax+18)+' 240 Z" fill="#142138" stroke="#2c456e" stroke-width="1"/>';
+  }
+  // Express train streaking across the viaduct with warm gold windows
+  a+='<path d="M295 162 L690 162 Q710 162 716 178 L716 183 L295 183 Z" fill="#e6ecf5"/>';
+  a+='<rect x="295" y="175" width="420" height="4.5" fill="#d99a2b"/>';
+  for(let cx=308;cx<694;cx+=19){
+    a+='<rect x="'+cx+'" y="166" width="13" height="6.8" rx="1.2" fill="#ffd97a"/>';
+  }
+  a+='<path d="M716 168 L885 152 L885 190 L716 180 Z" fill="url(#njBeam)"/>';
+  a+='<line x1="120" y1="178" x2="294" y2="178" stroke="#ff5c66" stroke-width="2.6" opacity=".72"/>';
+  a+='<line x1="60" y1="174" x2="294" y2="174" stroke="#ffd878" stroke-width="1.4" opacity=".5"/>';
+  // Golden train reflections on the dark water
+  for(let i=0;i<95;i++){
+    const x=290+~~(rnd()*460),y=228+~~(rnd()*68),w=8+~~(rnd()*28);
+    a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="1.6" fill="'+(rnd()>.35?'#ffcf75':'#63a4ff')+'" opacity="'+(0.22+rnd()*0.5).toFixed(2)+'"/>';
+  }
+  return a;
+}
+function velvetSignalScene(){
+  let s=6197;const rnd=()=>((s=s*16807%2147483647)/2147483647);
+  let a='<defs>'+
+    '<linearGradient id="vsSky" x2="0" y2="1"><stop stop-color="#0b0c1c"/><stop offset=".38" stop-color="#21183c"/><stop offset=".72" stop-color="#4e2b59"/><stop offset="1" stop-color="#23485c"/></linearGradient>'+
+    '<linearGradient id="vsWater" x2="0" y2="1"><stop stop-color="#234154"/><stop offset=".45" stop-color="#14182e"/><stop offset="1" stop-color="#080914"/></linearGradient>'+
+    '<radialGradient id="vsGlow"><stop stop-color="#6ae4e0" stop-opacity=".46"/><stop offset=".45" stop-color="#c274ff" stop-opacity=".22"/><stop offset="1" stop-color="#c274ff" stop-opacity="0"/></radialGradient></defs>';
+  a+='<rect width="900" height="300" fill="url(#vsSky)"/>';
+  for(let i=0;i<110;i++)a+='<circle cx="'+~~(rnd()*900)+'" cy="'+~~(rnd()*170)+'" r="'+(rnd()>.92?1.3:.5)+'" fill="#ede6ff" opacity="'+(0.3+rnd()*0.6).toFixed(2)+'"/>';
+  // Crescent moon
+  a+='<circle cx="385" cy="70" r="20" fill="#f7e8ff"/><circle cx="394" cy="64" r="18" fill="#1b1533"/>';
+  // Glowing radio transmission rings centered on tower tip
+  a+='<circle cx="618" cy="84" r="190" fill="url(#vsGlow)"/>';
+  for(let r=24;r<=180;r+=26){
+    a+='<circle cx="618" cy="84" r="'+r+'" fill="none" stroke="'+(r%52===0?'#c87cff':'#63ebe6')+'" stroke-width="'+(r<90?1.6:1.1)+'" opacity="'+(0.78-r/255).toFixed(2)+'"/>';
+  }
+  // Soft layered velvet hills
+  a+='<path d="M0 218 Q160 176 340 202 Q510 226 675 182 Q790 152 900 186 L900 232 L0 232 Z" fill="#17142b"/>';
+  a+='<path d="M0 226 Q240 198 480 220 Q690 236 900 208 L900 238 L0 238 Z" fill="#110f21"/>';
+  // Tall late-night broadcast tower on the ridge
+  a+='<path d="M618 84 L604 226 M618 84 L632 226" stroke="#d5c8f2" stroke-width="2" fill="none" opacity=".85"/>';
+  for(let y=108;y<220;y+=18){const hw=(y-84)*0.095;a+='<line x1="'+(618-hw).toFixed(1)+'" y1="'+y+'" x2="'+(618+hw).toFixed(1)+'" y2="'+y+'" stroke="#8e82b8" stroke-width="1.2" opacity=".72"/>'}
+  a+='<circle cx="618" cy="84" r="4" fill="#7ff7f2"/><circle cx="618" cy="84" r="2" fill="#ffffff"/>';
+  // Small glowing studio cabin windows at tower base
+  a+='<rect x="572" y="206" width="24" height="14" rx="2" fill="#1f1b38"/><rect x="576" y="210" width="6" height="4" fill="#ffbe76" opacity=".9"/><rect x="585" y="210" width="6" height="4" fill="#ffbe76" opacity=".78"/>';
+  // Dark water with subtle analog waveform reflections
+  a+='<rect y="232" width="900" height="68" fill="url(#vsWater)"/>';
+  for(let i=0;i<140;i++){
+    const x=~~(rnd()*900),y=236+~~(rnd()*60),w=6+~~(rnd()*34);
+    const c=Math.abs(x-618)<130?(rnd()>.45?'#63ebe6':'#c87cff'):'#2a3254';
+    a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="1.5" fill="'+c+'" opacity="'+(0.2+rnd()*0.52).toFixed(2)+'"/>';
+  }
+  return a;
+}
 const artworkDefs=node('div');
 artworkDefs.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
-artworkDefs.innerHTML=harbour().replace('slice">','slice"><g id="skyline">').replace('</svg>','</g></svg>');
+const SCENES=[
+  {id:'scene_neon',svg:neonBeginningsScene(),crop:'64%'},
+  {id:'scene_tokyo',svg:tokyoAfterDarkScene(),crop:'69%'},
+  {id:'scene_coast',svg:pacificCoastScene(),crop:'66%'},
+  {id:'scene_jazz',svg:neonJazzExpressScene(),crop:'64%'},
+  {id:'skyline',svg:harbour().replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''),crop:'74%'},
+  {id:'scene_velvet',svg:velvetSignalScene(),crop:'68%'}
+];
+artworkDefs.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">'+
+  SCENES.map(sc=>'<g id="'+sc.id+'">'+sc.svg+'</g>').join('')+'</svg>';
 document.body.append(artworkDefs);
 function artwork(i,cls){
+  const idx=Math.max(0,i);
+  const sc=SCENES[idx%SCENES.length];
+  const cycle=Math.floor(idx/SCENES.length);
   const el=node('div',undefined,cls);
   el.setAttribute('aria-hidden','true');
-  el.innerHTML='<svg viewBox="0 0 900 300" preserveAspectRatio="none"><use href="#skyline"/></svg>';
-  el.style.setProperty('--shift',[158,292,215,42,0][i%5]+'deg');
-  el.style.setProperty('--crop',[45,93,65,79,74][i%5]+'%');return el
+  el.innerHTML='<svg viewBox="0 0 900 300" preserveAspectRatio="none"><use href="#'+sc.id+'"/></svg>';
+  el.style.setProperty('--shift',(cycle?((cycle*137.5)%360).toFixed(0):0)+'deg');
+  el.style.setProperty('--crop',sc.crop);return el
 }
 const nav=node('nav'),header=one('header'),brand=node('h1','NetMD'),device=node('button',undefined,'device');
 brand.prepend(ico('brand'));brand.append(node('span','Studio'));header.replaceChildren(brand,nav,device);
