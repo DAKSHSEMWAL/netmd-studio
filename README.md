@@ -2,7 +2,7 @@
 
 # NetMD Studio
 
-A local app for recording audio to NetMD MiniDisc players. Includes a music library, editable recording queue, disc comparison, local encoding cache, recovery checkpoints, and Walkman playback controls.
+A local app for recording audio to NetMD MiniDisc players — complete with a warm editorial music library, album art & metadata fetcher, rate-limited `yt-dlp` importer, disc comparison, local encoding cache, session recovery, and five interactive full-screen retro hardware player decks.
 
 Experimental software, developed with a Sony MZ-N920 on Windows. Physical recording is hardware-dependent. An acknowledgment or a zero-track response does not prove the recorder finished writing its TOC. Keep stable power connected and wait for **TOC Edit / Data Save** to disappear before unplugging or opening the lid.
 
@@ -53,8 +53,31 @@ Application code: MIT. Third-party projects retain their own licenses: [netmd-js
 
 ## Fetch audio (`yt-dlp`)
 
-The **Fetch** tab imports playlists from `urls.txt` (paste, load from folder, or choose/drag any `.txt` file) with serial/optional 1–3 parallel pacing, cooldowns, `downloaded.txt` archive skipping, cookie source selection, and automatic official artist / `- Topic` matching for search URLs. Rate-limit, bot-check, and cookie-lock errors auto-pause the queue cleanly.
+The **Fetch** tab imports playlists from `urls.txt` (paste, load from folder, or choose/drag any `.txt` file) with serial or 1–3 parallel pacing, cooldowns, `downloaded.txt` archive skipping, cookie source selection, and automatic official artist / `- Topic` matching for search URLs. Command previews use portable relative paths rather than machine-specific folders. Rate-limit, bot-check, and cookie-lock errors auto-pause the queue cleanly.
 
-## Walkman MZ-N920 hardware vectors
+## Local player & interactive hardware decks
 
-Includes inline vector illustrations for the Sony NetMD MZ-N920 (`walkman-vector.svg`), clear 80-minute MiniDisc (`minidisc-80-vector.svg`), and Walkman mark (`walkman-logo.svg`), with a live scrolling LCD marquee showing the connected disc title.
+Click the bottom retro dock’s expand button (or press **`F`** while a local track is loaded) to open the full-screen player. Switch between five era-authentic hardware skins — each showing only the controls physically available on that unit:
+
+| Skin | Hardware | Highlights |
+| --- | --- | --- |
+| **PC** | 90s / 2000s Desktop | Classic beveled `NETMD PLAYER.EXE` window, Start taskbar, 10-band Web Audio EQ, spectrum visualizer, track list, and reflective / amber / ice-blue LCD backlights |
+| **MD** | Sony NetMD MZ-N920 (`walkman-vector.svg`, `minidisc-80-vector.svg`) | True-scale 80-min MiniDisc slide animation, bottom-hinged ~14° V-slot lid, live scrolling LCD title marquee, and all 8 jog-dial / arc button hotspots |
+| **EX610** | Sony Walkman WM-EX610 (`wm-ex610-front.svg`, `wm-ex610-back.svg`) | Slim aluminum clamshell door, 2-sided animated cassette with real album art (`Side A` / `Side B`), `HOLD` switch, scroll-wheel volume, hold-to-cue `FF/REW`, `REPEAT`, and `BATT` LED |
+| **SB727** | Audio-Technica Sound Burger AT-SB727 (`sound-burger-vector.svg`) | Horizontal yellow jaws clamping an oversized 12" vinyl (6 pressings including clear), under-hood tonearm sweeping strictly forward, clipped per-side tracklist label, groove needle-drop seek, and `33⅓` / `45` RPM toggle |
+| **CD** | Fosi Audio Top-Loading CD Player (`fosi-cd-vector.svg`) | Brushed aluminum deck with tilting clear circular lid, 5 optical finishes (`Album Art`, `Silver`, `Gold`, `Cobalt`, `Black`) featuring high-contrast rainbow diffraction sheen and etched matrix rings, live `T01 MM:SS` / `OPEN` OLED readout, and working orange side volume slider |
+
+### Keyboard shortcuts (full-screen hardware decks)
+- **`Space`**: Play / Pause
+- **`E`**: Eject / Load disc or open/close lid
+- **`S`**: Stop (EX610, CD)
+- **`R`**: Flip Side A ↔ B (EX610, SB727)
+- **`H`**: Toggle `HOLD` switch (EX610)
+- **`Esc`**: Exit full-screen player
+- **Mouse wheel**: Adjust volume smoothly on EX610, SB727, and CD
+
+The **Collection** view also includes an album art / metadata fetcher (iTunes / MusicBrainz Cover Art Archive), embedded local cover extraction, and inline track play buttons. The **Record** view includes a connected-disc LCD marquee, **Select all**, combined **Connect / reload disc**, and per-track encoding/transfer progress bars.
+
+## Windows launcher
+
+`Start NetMD Studio.ps1` (invoked by `Start NetMD Studio.cmd`) resolves Node.js and Chrome dynamically using `$env:USERPROFILE`, `$env:ProgramFiles`, `${env:ProgramFiles(x86)}`, and `$env:LocalAppData` with no hardcoded user paths.
